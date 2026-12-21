@@ -7,16 +7,20 @@ import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.Html;
 import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import java.text.Normalizer;
@@ -35,6 +39,7 @@ public class MainActivity extends Activity {
     final Set<String> expanded = new HashSet<>(); // group names opened in the list
     final List<Object> rows = new ArrayList<>(); // Group or Label, as shown in the list
     String query = "";
+    int mapIndex = 0, loadSeq = 0; // loadSeq drops results of a map the user already switched away from
     final Adapter adapter = new Adapter();
 
     @Override
@@ -71,22 +76,48 @@ public class MainActivity extends Activity {
             public void onTextChanged(CharSequence s, int a, int b, int c) { }
             public void afterTextChanged(Editable s) { query = fold(s.toString().trim()); rebuildRows(); }
         });
-        load();
+        Spinner picker = findViewById(R.id.mapPicker);
+        picker.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, MapData.MAP_NAMES));
+        picker.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            public void onItemSelected(AdapterView<?> p, View v, int pos, long id) { if (pos != mapIndex || data == null) { mapIndex = pos; load(); } }
+            public void onNothingSelected(AdapterView<?> p) { }
+        });
+
+        WikiPage wiki = new WikiPage(this, findViewById(R.id.wikiSearch), findViewById(R.id.wikiInfo), findViewById(R.id.wikiList),
+                new Net.Images(8 * 1024, (int) (44 * density)));
+        View[] pages = {findViewById(R.id.pageMap), findViewById(R.id.pageWiki), findViewById(R.id.pageWiki), findViewById(R.id.pageGuide)};
+        int[] tabs = {R.id.tabMap, R.id.tabChars, R.id.tabWeapons, R.id.tabGuide};
+        for (int i = 0; i < tabs.length; i++) {
+            int tab = i;
+            findViewById(tabs[i]).setOnClickListener(v -> {
+                for (View pg : pages) pg.setVisibility(View.GONE);
+                pages[tab].setVisibility(View.VISIBLE);
+                if (tab == 1 || tab == 2) wiki.show(tab == 1 ? "characters" : "weapons");
+            });
+        }
+        ((TextView) findViewById(R.id.guideText)).setText(Html.fromHtml(WikiPage.asset(this, "guide.html"), Html.FROM_HTML_MODE_COMPACT));
     }
 
     void load() {
+        int seq = ++loadSeq, id = MapData.MAP_IDS[mapIndex];
+        data = null;
+        map.data = null;
+        map.shown.clear();
+        map.invalidate();
+        rebuildRows();
         status.setText("Đang tải dữ liệu…");
         Net.POOL.execute(() -> {
             try {
-                MapData d = MapData.load();
+                MapData d = MapData.load(id);
                 runOnUiThread(() -> {
+                    if (seq != loadSeq) return;
                     data = d;
                     map.setData(d);
                     status.setText(String.format(Locale.GERMANY, "%,d điểm. Chạm vào mục để hiện trên bản đồ.", d.total));
                     rebuildRows();
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> status.setText("Lỗi tải dữ liệu: " + e.getMessage() + "\nChạm để thử lại."));
+                runOnUiThread(() -> { if (seq == loadSeq) status.setText("Lỗi tải dữ liệu: " + e.getMessage() + "\nChạm để thử lại."); });
             }
         });
     }

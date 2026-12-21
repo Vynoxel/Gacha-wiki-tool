@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "scripts": { "wiki": "node build_wiki.js" },
+  "devDependencies": { "genshin-db": "^5.2.0" }
+}

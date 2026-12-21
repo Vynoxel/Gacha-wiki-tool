@@ -17,6 +17,11 @@ cd android && ./gradlew assembleDebug
 
 APK ra ở `android/build/outputs/apk/debug/`. App Android thuần (không WebView, không thư viện ngoài): bản đồ tự vẽ trong `MapView.java`, dữ liệu đọc trong `MapData.java`. Kéo để di chuyển, chụm 2 ngón hoặc chạm đúp để zoom, nút ☰ để ẩn/hiện danh mục.
 
+App có 4 tab:
+- **Bản đồ**: 7 bản đồ (Teyvat, Enkanomiya, Vực Đá Sâu, Biển Kỷ Nguyên Cũ, Núi Thánh Viễn Cổ, Thần Điện Không Gian, Sương Nguyệt).
+- **Nhân vật / Vũ khí**: chỉ số, thiên phú, cung mệnh, tổng nguyên liệu đột phá và thiên phú; xem được offline. Dữ liệu lấy từ gói [genshin-db](https://www.npmjs.com/package/genshin-db), cập nhật bằng `cd tools && npm install && npm run wiki`, rồi build lại.
+- **Cẩm nang**: nên chọn nhân vật nào, đội hình, cơ chế gacha cho người mới (`android/src/main/assets/guide.html`).
+
 ## Chạy trên máy tính
 
 ```

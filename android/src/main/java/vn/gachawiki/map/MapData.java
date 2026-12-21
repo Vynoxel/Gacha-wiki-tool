@@ -11,10 +11,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Teyvat map (map_id 2) from the public HoYoLAB interactive-map API. */
+/** One map (Teyvat, Enkanomiya, …) from the public HoYoLAB interactive-map API. */
 final class MapData {
     static final String API = "https://sg-public-api-static.hoyolab.com/common/map_user/ys_obc/v1/map/";
-    static final String QUERY = "?map_id=2&app_sn=ys_obc&lang=vi-vn";
+    // shortcut: the API has no public map list; ids found by probing map/info, add new ones here
+    static final int[] MAP_IDS = {2, 7, 9, 34, 36, 37, 40};
+    static final String[] MAP_NAMES = {"Teyvat", "Enkanomiya", "Vực Đá Sâu - Khu Mỏ Ngầm", "Biển Kỷ Nguyên Cũ",
+            "Núi Thánh Viễn Cổ", "Thần Điện Không Gian", "Sương Nguyệt"};
     static final String TILE_BASE = "https://act-webstatic.hoyoverse.com/map_manage/map/";
 
     static final class Group { String name; final List<Label> labels = new ArrayList<>(); }
@@ -33,9 +36,10 @@ final class MapData {
         return TILE_BASE + mapId + "/" + version + "/" + x + "_" + y + "_" + (z < 0 ? "N" : "P") + Math.abs(z) + ".webp";
     }
 
-    static MapData load() throws Exception {
+    static MapData load(int mapId) throws Exception {
+        String q = "?map_id=" + mapId + "&app_sn=ys_obc&lang=vi-vn";
         MapData d = new MapData();
-        JSONObject info = Net.json(API + "info" + QUERY).getJSONObject("info");
+        JSONObject info = Net.json(API + "info" + q).getJSONObject("info");
         JSONObject v2 = info.getJSONObject("detail_v2");
         d.mapId = info.getInt("id");
         d.version = v2.getString("map_version");
@@ -46,7 +50,7 @@ final class MapData {
         float ox = v2.getJSONArray("origin").getInt(0), oy = v2.getJSONArray("origin").getInt(1);
 
         Map<Integer, Label> labels = new HashMap<>();
-        JSONArray tree = Net.json(API + "label/tree" + QUERY).getJSONArray("tree");
+        JSONArray tree = Net.json(API + "label/tree" + q).getJSONArray("tree");
         for (int i = 0; i < tree.length(); i++) {
             JSONObject g = tree.getJSONObject(i);
             Group group = new Group();
@@ -66,7 +70,7 @@ final class MapData {
         }
 
         // ~22 MB: stream it instead of building a JSONObject
-        try (JsonReader r = new JsonReader(new InputStreamReader(Net.open(API + "point/list" + QUERY), "UTF-8"))) {
+        try (JsonReader r = new JsonReader(new InputStreamReader(Net.open(API + "point/list" + q), "UTF-8"))) {
             r.beginObject();
             while (r.hasNext()) {
                 if (!r.nextName().equals("data")) { r.skipValue(); continue; }

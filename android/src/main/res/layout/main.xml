@@ -3,24 +3,55 @@
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="#1E2233">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical" android:padding="4dp">
-        <Button android:id="@+id/toggle" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="☰" android:contentDescription="Ẩn/hiện danh mục" />
-        <EditText android:id="@+id/search" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_weight="1" android:hint="Tìm: thần đồng, rương, hoa ngọt…"
-            android:inputType="text" android:imeOptions="actionSearch" android:singleLine="true" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/tabMap" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Bản đồ" />
+        <Button android:id="@+id/tabChars" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Nhân vật" />
+        <Button android:id="@+id/tabWeapons" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Vũ khí" />
+        <Button android:id="@+id/tabGuide" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:text="Cẩm nang" />
     </LinearLayout>
 
-    <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="0dp"
-        android:layout_weight="2" android:orientation="vertical" android:paddingHorizontal="8dp">
-        <CheckBox android:id="@+id/hideDone" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Ẩn điểm đã nhặt" />
-        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="#FFCC66" android:paddingVertical="4dp" android:text="Đang tải dữ liệu…" />
-        <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" />
-    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
 
-    <vn.gachawiki.map.MapView android:id="@+id/map" android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="3" />
+        <LinearLayout android:id="@+id/pageMap" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="4dp">
+                <Button android:id="@+id/toggle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="☰" android:contentDescription="Ẩn/hiện danh mục" />
+                <Spinner android:id="@+id/mapPicker" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:contentDescription="Chọn bản đồ" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="2" android:orientation="vertical" android:paddingHorizontal="8dp">
+                <EditText android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="Tìm: thần đồng, rương, hoa ngọt…" android:inputType="text" android:singleLine="true" />
+                <CheckBox android:id="@+id/hideDone" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Ẩn điểm đã nhặt" />
+                <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textColor="#FFCC66" android:paddingVertical="4dp" android:text="Đang tải dữ liệu…" />
+                <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" />
+            </LinearLayout>
+            <vn.gachawiki.map.MapView android:id="@+id/map" android:layout_width="match_parent"
+                android:layout_height="0dp" android:layout_weight="3" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/pageWiki" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:paddingHorizontal="8dp" android:visibility="gone">
+            <EditText android:id="@+id/wikiSearch" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Tìm: tên, hỏa, kiếm, 5 sao, liyue…" android:inputType="text" android:singleLine="true" />
+            <TextView android:id="@+id/wikiInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#FFCC66" android:paddingVertical="4dp" />
+            <ListView android:id="@+id/wikiList" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <ScrollView android:id="@+id/pageGuide" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <TextView android:id="@+id/guideText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:padding="12dp" android:textSize="15sp" android:lineSpacingExtra="3dp" android:textIsSelectable="true" />
+        </ScrollView>
+    </FrameLayout>
 </LinearLayout>
