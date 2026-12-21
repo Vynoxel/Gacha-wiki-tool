@@ -5,7 +5,19 @@ Bản đồ tương tác Genshin Impact (Teyvat): vị trí thần đồng, rư�
 - Tìm kiếm không dấu (`than dong`, `ruong`, `hoa ngot`…), tích mục để hiện điểm trên bản đồ.
 - Bấm vào điểm → **Đánh dấu đã nhặt**; tiến độ `đã nhặt/tổng` lưu trong trình duyệt (localStorage). Có nút ẩn điểm đã nhặt.
 
-## Chạy
+## App Android (APK)
+
+Cài file `TeyvatMap.apk` (bật "Cho phép cài từ nguồn không xác định"). App cần Internet, Android 8.0 trở lên.
+
+Tự build: cần JDK 17+ và Android SDK (đặt `ANDROID_HOME` hoặc `android/local.properties`), rồi:
+
+```
+cd android && ./gradlew assembleDebug
+```
+
+APK ra ở `android/build/outputs/apk/debug/`. App dùng chung trang `web/index.html`, phần proxy viết lại trong `MainActivity.java` nên không cần server.
+
+## Chạy trên máy tính
 
 ```
 python3 server.py

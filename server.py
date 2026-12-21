@@ -43,6 +43,6 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     import os
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "web"))
     print("Mở http://localhost:8000")
     http.server.ThreadingHTTPServer(("", 8000), Handler).serve_forever()
