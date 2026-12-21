@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ Teyvat – nguyên liệu, rương, thần đồng</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  body { margin: 0; display: flex; height: 100vh; font: 14px system-ui, sans-serif; }
+  #side { width: 300px; overflow-y: auto; background: #1e2233; color: #eee; padding: 10px; box-sizing: border-box; }
+  #map { flex: 1; background: #0b1622; }
+  #side input[type=search] { width: 100%; padding: 6px; box-sizing: border-box; margin-bottom: 6px; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+  label.row { display: flex; align-items: center; gap: 6px; padding: 3px 0 3px 8px; cursor: pointer; }
+  label.row[hidden] { display: none; }
+  label.row img { width: 22px; height: 22px; }
+  label.row span.n { margin-left: auto; color: #9aa; font-size: 12px; }
+  #status { color: #fc6; margin: 6px 0; }
+  .leaflet-popup-content button { margin-top: 6px; }
+</style>
+</head>
+<body>
+<div id="side">
+  <input type="search" id="q" placeholder="Tìm: thần đồng, rương, hoa ngọt…">
+  <label><input type="checkbox" id="hideDone"> Ẩn điểm đã nhặt</label>
+  <div id="status">Đang tải dữ liệu…</div>
+  <div id="tree"></div>
+</div>
+<div id="map"></div>
+<script>
+const TILE_BASE = "https://act-webstatic.hoyoverse.com/map_manage/map/";
+const done = new Set(JSON.parse(localStorage.getItem("done") || "[]"));
+const saveDone = () => localStorage.setItem("done", JSON.stringify([...done]));
+const fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+const map = L.map("map", { crs: L.CRS.Simple, minZoom: -4, maxZoom: 1, zoomSnap: 0.5, attributionControl: false });
+let origin, byLabel = {}, labels = {}, layers = {}, counters = {};
+
+async function api(path) {
+  const r = await fetch("/api/" + path);
+  if (!r.ok) throw new Error(path + ": HTTP " + r.status);
+  const j = await r.json();
+  if (j.retcode !== 0) throw new Error(path + ": " + j.message);
+  return j.data;
+}
+
+// API pixel coords (relative to origin) -> Leaflet latlng at zoom 0
+const toLatLng = p => L.latLng(-(p.y_pos + origin[1]), p.x_pos + origin[0]);
+
+function makeMarker(p) {
+  const lab = labels[p.label_id];
+  const m = L.marker(toLatLng(p), { icon: L.icon({ iconUrl: lab.icon, iconSize: [26, 26] }), opacity: done.has(p.id) ? 0.35 : 1 });
+  m.bindPopup(() => {
+    const btn = el("button", { textContent: done.has(p.id) ? "Bỏ đánh dấu" : "✔ Đánh dấu đã nhặt" });
+    btn.onclick = () => {
+      done.has(p.id) ? done.delete(p.id) : done.add(p.id);
+      saveDone(); m.closePopup(); refresh(p.label_id);
+    };
+    return el("div", {}, el("b", { textContent: lab.name }), el("br"), btn);
+  });
+  m.pid = p.id;
+  return m;
+}
+
+function refresh(labelId) {
+  const pts = byLabel[labelId] || [];
+  counters[labelId].textContent = pts.filter(p => done.has(p.id)).length + "/" + pts.length;
+  const g = layers[labelId];
+  if (!g) return;
+  const hide = document.getElementById("hideDone").checked;
+  g.eachLayer(m => {
+    m.setOpacity(done.has(m.pid) ? 0.35 : 1);
+    if (hide && done.has(m.pid)) m.remove(); else if (map.hasLayer(g)) m.addTo(map);
+  });
+}
+
+function toggle(labelId, on) {
+  if (on) {
+    layers[labelId] ||= L.layerGroup((byLabel[labelId] || []).map(makeMarker));
+    layers[labelId].addTo(map);
+    refresh(labelId);
+  } else if (layers[labelId]) {
+    map.removeLayer(layers[labelId]);
+  }
+}
+
+async function main() {
+  const [info, tree, pts] = await Promise.all([api("info"), api("label/tree"), api("point/list")]);
+  const d = info.info.detail_v2;
+  origin = d.origin;
+  const [w, h] = d.total_size;
+  const bounds = L.latLngBounds([-h, 0], [0, w]);
+  const tiles = L.tileLayer("", { bounds, minZoom: -4, maxZoom: 1, minNativeZoom: d.min_zoom, maxNativeZoom: d.max_zoom });
+  tiles.getTileUrl = c => `${TILE_BASE}${info.info.id}/${d.map_version}/${c.x}_${c.y}_${c.z < 0 ? "N" : "P"}${Math.abs(c.z)}.webp`;
+  tiles.addTo(map);
+  map.setMaxBounds(bounds.pad(0.1));
+
+  for (const p of pts.point_list) (byLabel[p.label_id] ||= []).push(p);
+  const all = pts.point_list.map(toLatLng);
+  map.fitBounds(L.latLngBounds(all));
+
+  const treeEl = document.getElementById("tree");
+  for (const group of tree.tree) {
+    const det = el("details", {}, el("summary", { textContent: group.name }));
+    for (const lab of group.children) {
+      if (!byLabel[lab.id]) continue; // labels with no points on this map
+      labels[lab.id] = lab;
+      const cb = el("input", { type: "checkbox", onchange: e => toggle(lab.id, e.target.checked) });
+      counters[lab.id] = el("span", { className: "n" });
+      const row = el("label", { className: "row" }, cb, el("img", { src: lab.icon, alt: "" }), el("span", { textContent: lab.name }), counters[lab.id]);
+      row.dataset.key = fold(group.name + " " + lab.name);
+      det.append(row);
+      refresh(lab.id);
+    }
+    if (det.querySelector("label")) treeEl.append(det);
+  }
+  document.getElementById("status").textContent = pts.point_list.length.toLocaleString("vi") + " điểm. Tích vào mục để hiện trên bản đồ.";
+}
+
+document.getElementById("q").oninput = e => {
+  const q = fold(e.target.value.trim());
+  for (const row of document.querySelectorAll("label.row")) row.hidden = q && !row.dataset.key.includes(q);
+  for (const det of document.querySelectorAll("#tree details")) {
+    det.open = !!q;
+    det.hidden = q && !det.querySelector("label.row:not([hidden])");
+  }
+};
+document.getElementById("hideDone").onchange = () => Object.keys(layers).forEach(refresh);
+
+main().catch(e => { document.getElementById("status").textContent = "Lỗi tải dữ liệu: " + e.message; });
+</script>
+</body>
+</html>
