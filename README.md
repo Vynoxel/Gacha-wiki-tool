@@ -1,0 +1,1 @@
+# Gacha-wiki-tool
