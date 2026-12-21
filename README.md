@@ -15,7 +15,7 @@ Tự build: cần JDK 17+ và Android SDK (đặt `ANDROID_HOME` hoặc `android
 cd android && ./gradlew assembleDebug
 ```
 
-APK ra ở `android/build/outputs/apk/debug/`. App dùng chung trang `web/index.html`, phần proxy viết lại trong `MainActivity.java` nên không cần server.
+APK ra ở `android/build/outputs/apk/debug/`. App Android thuần (không WebView, không thư viện ngoài): bản đồ tự vẽ trong `MapView.java`, dữ liệu đọc trong `MapData.java`. Kéo để di chuyển, chụm 2 ngón hoặc chạm đúp để zoom, nút ☰ để ẩn/hiện danh mục.
 
 ## Chạy trên máy tính
 

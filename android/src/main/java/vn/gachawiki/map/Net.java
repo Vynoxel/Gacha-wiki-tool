@@ -1,0 +1,78 @@
+package vn.gachawiki.map;
+
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.LruCache;
+
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+final class Net {
+    static final ExecutorService POOL = Executors.newFixedThreadPool(6);
+    static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    static InputStream open(String url) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(20000);
+        c.setReadTimeout(60000);
+        if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
+        return c.getInputStream();
+    }
+
+    /** API envelope {retcode, message, data} -> data. */
+    static JSONObject json(String url) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try (InputStream in = open(url)) {
+            byte[] buf = new byte[65536];
+            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+        }
+        JSONObject root = new JSONObject(out.toString("UTF-8"));
+        if (root.getInt("retcode") != 0) throw new Exception(root.optString("message"));
+        return root.getJSONObject("data");
+    }
+
+    /** Async bitmap cache. get() runs on the main thread only. */
+    static final class Images {
+        final LruCache<String, Bitmap> cache;
+        final Set<String> pending = new HashSet<>();
+        final int sizePx; // >0: scale to a square icon; 0: keep (map tiles)
+
+        Images(int maxKb, int sizePx) {
+            this.sizePx = sizePx;
+            cache = new LruCache<String, Bitmap>(maxKb) {
+                @Override protected int sizeOf(String k, Bitmap b) { return b.getByteCount() / 1024; }
+            };
+        }
+
+        Bitmap get(String url, Runnable onLoaded) {
+            Bitmap b = cache.get(url);
+            if (b != null || !pending.add(url)) return b;
+            // shortcut: FIFO queue, so tiles you panned past still download; switch to LIFO if panning feels slow
+            POOL.execute(() -> {
+                Bitmap bm = null;
+                try (InputStream in = open(url)) {
+                    BitmapFactory.Options o = new BitmapFactory.Options();
+                    if (sizePx == 0) o.inPreferredConfig = Bitmap.Config.RGB_565; // tiles: half the memory
+                    bm = BitmapFactory.decodeStream(in, null, o);
+                    if (bm != null && sizePx > 0) bm = Bitmap.createScaledBitmap(bm, sizePx, sizePx, true);
+                } catch (Exception ignored) { } // retried on next redraw
+                Bitmap res = bm;
+                MAIN.post(() -> {
+                    pending.remove(url);
+                    if (res != null) { cache.put(url, res); onLoaded.run(); }
+                });
+            });
+            return null;
+        }
+    }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#1E2233">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:padding="4dp">
+        <Button android:id="@+id/toggle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="☰" android:contentDescription="Ẩn/hiện danh mục" />
+        <EditText android:id="@+id/search" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:hint="Tìm: thần đồng, rương, hoa ngọt…"
+            android:inputType="text" android:imeOptions="actionSearch" android:singleLine="true" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="2" android:orientation="vertical" android:paddingHorizontal="8dp">
+        <CheckBox android:id="@+id/hideDone" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Ẩn điểm đã nhặt" />
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#FFCC66" android:paddingVertical="4dp" android:text="Đang tải dữ liệu…" />
+        <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </LinearLayout>
+
+    <vn.gachawiki.map.MapView android:id="@+id/map" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="3" />
+</LinearLayout>

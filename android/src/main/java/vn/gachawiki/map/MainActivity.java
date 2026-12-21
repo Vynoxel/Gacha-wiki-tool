@@ -1,102 +1,187 @@
 package vn.gachawiki.map;
 
 import android.app.Activity;
-import android.net.Uri;
+import android.app.AlertDialog;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Typeface;
 import android.os.Bundle;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.TextView;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Arrays;
-import java.util.HashMap;
+import java.text.Normalizer;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Locale;
+import java.util.Set;
 
-/** Same job as server.py: serves web/index.html and proxies the HoYoLAB map API (which sends no CORS headers). */
 public class MainActivity extends Activity {
-    static final String HOST = "app.local"; // fake origin; never hits the network
-    static final String API = "https://sg-public-api-static.hoyolab.com/common/map_user/ys_obc/v1/map/";
-    static final List<String> ALLOWED = Arrays.asList("label/tree", "point/list", "info");
-    static final Map<String, byte[]> cache = new HashMap<>(); // shortcut: lives until the app process dies
-
-    WebView web;
+    MapData data;
+    MapView map;
+    TextView status;
+    SharedPreferences prefs;
+    final Set<String> done = new HashSet<>(); // collected point ids
+    final Set<String> expanded = new HashSet<>(); // group names opened in the list
+    final List<Object> rows = new ArrayList<>(); // Group or Label, as shown in the list
+    String query = "";
+    final Adapter adapter = new Adapter();
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        web = new WebView(this);
-        WebSettings s = web.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true); // localStorage keeps the "collected" marks
-        web.setWebViewClient(new WebViewClient() {
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
-                Uri u = req.getUrl();
-                return HOST.equals(u.getHost()) ? serve(u) : null;
+        setContentView(R.layout.main);
+        View root = findViewById(R.id.root);
+        root.setOnApplyWindowInsetsListener((v, in) -> { // Android 15 draws edge-to-edge: keep clear of system bars
+            v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+            return in.consumeSystemWindowInsets();
+        });
+
+        prefs = getSharedPreferences("map", MODE_PRIVATE);
+        done.addAll(prefs.getStringSet("done", new HashSet<>()));
+        float density = getResources().getDisplayMetrics().density;
+        map = findViewById(R.id.map);
+        map.tiles = new Net.Images((int) (Runtime.getRuntime().maxMemory() / 1024 / 4), 0);
+        map.icons = new Net.Images(8 * 1024, (int) (28 * density));
+        map.done = done;
+        map.onTap = this::showPoint;
+
+        status = findViewById(R.id.status);
+        status.setOnClickListener(v -> { if (data == null) load(); }); // tap to retry after an error
+        ListView list = findViewById(R.id.list);
+        list.setAdapter(adapter);
+        list.setOnItemClickListener((p, v, pos, id) -> onRowClick(rows.get(pos)));
+
+        View panel = findViewById(R.id.panel);
+        findViewById(R.id.toggle).setOnClickListener(v -> panel.setVisibility(panel.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
+        CheckBox hide = findViewById(R.id.hideDone);
+        hide.setOnCheckedChangeListener((b, on) -> { map.hideDone = on; map.invalidate(); });
+        ((EditText) findViewById(R.id.search)).addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            public void afterTextChanged(Editable s) { query = fold(s.toString().trim()); rebuildRows(); }
+        });
+        load();
+    }
+
+    void load() {
+        status.setText("Đang tải dữ liệu…");
+        Net.POOL.execute(() -> {
+            try {
+                MapData d = MapData.load();
+                runOnUiThread(() -> {
+                    data = d;
+                    map.setData(d);
+                    status.setText(String.format(Locale.GERMANY, "%,d điểm. Chạm vào mục để hiện trên bản đồ.", d.total));
+                    rebuildRows();
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> status.setText("Lỗi tải dữ liệu: " + e.getMessage() + "\nChạm để thử lại."));
             }
         });
-        setContentView(web);
-        if (state != null) web.restoreState(state);
-        else web.loadUrl("https://" + HOST + "/index.html");
     }
 
-    @Override
-    protected void onSaveInstanceState(Bundle out) {
-        super.onSaveInstanceState(out);
-        web.saveState(out);
+    static String fold(String s) {
+        return Normalizer.normalize(s.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
+                .replaceAll("\\p{Mn}", "").replace('đ', 'd');
     }
 
-    WebResourceResponse serve(Uri u) {
-        String path = u.getPath() == null ? "/" : u.getPath();
-        try {
-            if (path.equals("/") || path.equals("/index.html"))
-                return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
-            String endpoint = path.startsWith("/api/") ? path.substring(5) : "";
-            if (!ALLOWED.contains(endpoint)) return error(404, "Not Found");
-            String lang = u.getQueryParameter("lang");
-            if (lang == null) lang = "vi-vn";
-            if (!lang.matches("[a-z-]{2,10}")) return error(400, "Bad Request");
-            String upstream = API + endpoint + "?map_id=2&app_sn=ys_obc&lang=" + lang;
-            byte[] body;
-            synchronized (cache) { body = cache.get(upstream); }
-            if (body == null) {
-                body = download(upstream);
-                synchronized (cache) { cache.put(upstream, body); }
+    void rebuildRows() {
+        rows.clear();
+        if (data != null) {
+            for (MapData.Group g : data.groups) {
+                List<MapData.Label> match = new ArrayList<>();
+                for (MapData.Label l : g.labels) if (fold(g.name + " " + l.name).contains(query)) match.add(l);
+                if (match.isEmpty()) continue;
+                rows.add(g);
+                if (!query.isEmpty() || expanded.contains(g.name)) rows.addAll(match);
             }
-            return new WebResourceResponse("application/json", "utf-8", new ByteArrayInputStream(body));
-        } catch (Exception e) {
-            return error(502, "Bad Gateway");
+        }
+        adapter.notifyDataSetChanged();
+    }
+
+    void onRowClick(Object row) {
+        if (row instanceof MapData.Group) {
+            String name = ((MapData.Group) row).name;
+            if (!expanded.remove(name)) expanded.add(name);
+            rebuildRows();
+        } else {
+            MapData.Label l = (MapData.Label) row;
+            if (!map.shown.remove(l)) map.shown.add(l);
+            map.invalidate();
+            adapter.notifyDataSetChanged();
         }
     }
 
-    static byte[] download(String url) throws Exception {
-        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-        c.setConnectTimeout(20000);
-        c.setReadTimeout(60000);
-        try (InputStream in = c.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-            if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
-            byte[] buf = new byte[65536];
-            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
-            return out.toByteArray();
-        } finally {
-            c.disconnect();
+    void showPoint(MapData.Pt p) {
+        String id = String.valueOf(p.id);
+        boolean isDone = done.contains(id);
+        new AlertDialog.Builder(this)
+                .setTitle(p.label.name)
+                .setMessage(p.label.group)
+                .setPositiveButton(isDone ? "Bỏ đánh dấu" : "✔ Đánh dấu đã nhặt", (d, w) -> {
+                    if (isDone) done.remove(id); else done.add(id);
+                    prefs.edit().putStringSet("done", new HashSet<>(done)).apply(); // must store a copy
+                    map.invalidate();
+                    adapter.notifyDataSetChanged();
+                })
+                .setNegativeButton("Đóng", null)
+                .show();
+    }
+
+    class Adapter extends BaseAdapter {
+        public int getCount() { return rows.size(); }
+        public Object getItem(int i) { return rows.get(i); }
+        public long getItemId(int i) { return i; }
+        @Override public int getViewTypeCount() { return 2; }
+        @Override public int getItemViewType(int i) { return rows.get(i) instanceof MapData.Group ? 0 : 1; }
+
+        public View getView(int i, View v, ViewGroup parent) {
+            float dp = getResources().getDisplayMetrics().density;
+            Object row = rows.get(i);
+            if (row instanceof MapData.Group) {
+                TextView t = v != null ? (TextView) v : new TextView(MainActivity.this);
+                t.setTypeface(Typeface.DEFAULT_BOLD);
+                t.setPadding(0, (int) (10 * dp), 0, (int) (10 * dp));
+                MapData.Group g = (MapData.Group) row;
+                boolean open = !query.isEmpty() || expanded.contains(g.name);
+                t.setText((open ? "▼  " : "▶  ") + g.name);
+                return t;
+            }
+            LinearLayout r = (LinearLayout) v;
+            if (r == null) {
+                r = new LinearLayout(MainActivity.this);
+                r.setGravity(Gravity.CENTER_VERTICAL);
+                r.setPadding((int) (8 * dp), (int) (4 * dp), 0, (int) (4 * dp));
+                CheckBox cb = new CheckBox(MainActivity.this);
+                cb.setClickable(false); // the row handles the click
+                cb.setFocusable(false);
+                r.addView(cb);
+                r.addView(new ImageView(MainActivity.this), (int) (24 * dp), (int) (24 * dp));
+                TextView name = new TextView(MainActivity.this);
+                name.setPadding((int) (8 * dp), 0, 0, 0);
+                r.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                r.addView(new TextView(MainActivity.this));
+            }
+            MapData.Label l = (MapData.Label) row;
+            int got = 0;
+            for (MapData.Pt p : l.points) if (done.contains(String.valueOf(p.id))) got++;
+            ((CheckBox) r.getChildAt(0)).setChecked(map.shown.contains(l));
+            Bitmap icon = map.icons.get(l.icon, () -> { notifyDataSetChanged(); map.invalidate(); });
+            ((ImageView) r.getChildAt(1)).setImageBitmap(icon);
+            ((TextView) r.getChildAt(2)).setText(l.name);
+            ((TextView) r.getChildAt(3)).setText(got + "/" + l.points.size());
+            return r;
         }
-    }
-
-    static WebResourceResponse error(int code, String reason) {
-        return new WebResourceResponse("text/plain", "utf-8", code, reason, null, new ByteArrayInputStream(new byte[0]));
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (web.canGoBack()) web.goBack();
-        else super.onBackPressed();
     }
 }
