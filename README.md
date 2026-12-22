@@ -17,18 +17,18 @@ cd android && ./gradlew assembleDebug
 
 APK ra ở `android/build/outputs/apk/debug/`.
 
-**Gói offline (~100–300 MB, không lưu trong git):** `python3 tools/build_offline.py` tải toàn bộ ô bản đồ (mọi mức zoom, 7 bản đồ), dữ liệu điểm và ảnh biểu tượng vào `android/offline-assets/`, rồi build lại. Có gói này thì app xem bản đồ và ảnh không cần mạng; dữ liệu điểm vẫn ưu tiên lấy mới từ mạng, mất mạng thì dùng bản trong gói. Build không có gói thì app vẫn chạy, chỉ cần mạng.
+**Gói offline (~100–300 MB, không lưu trong git):** `python3 tools/build_offline.py` tải toàn bộ ô bản đồ (mọi mức zoom, 7 bản đồ), dữ liệu điểm, ảnh biểu tượng và tranh nhân vật (cần `pip install pillow`) vào `android/offline-assets/`, rồi build lại. Có gói này thì app xem bản đồ và ảnh không cần mạng; dữ liệu điểm vẫn ưu tiên lấy mới từ mạng, mất mạng thì dùng bản trong gói. Build không có gói thì app vẫn chạy, chỉ cần mạng.
 
-**Gợi ý build từng nhân vật** (thánh di vật, chỉ số chính/phụ, vũ khí, thiên phú): `cd tools && npm run builds` chụp lại dữ liệu từ API công khai của genshin-builds.com vào `tools/builds.json`, rồi `npm run wiki`. App Android thuần (không WebView, không thư viện ngoài): bản đồ tự vẽ trong `MapView.java`, dữ liệu đọc trong `MapData.java`. Kéo để di chuyển, chụm 2 ngón hoặc chạm đúp để zoom, nút ☰ để ẩn/hiện danh mục.
+**Gợi ý build từng nhân vật** (thánh di vật, chỉ số chính/phụ, vũ khí, thiên phú): `cd tools && npm run builds` chụp lại dữ liệu từ API công khai của genshin-builds.com vào `tools/builds.json`, rồi `npm run wiki`. App Android thuần (không WebView, không thư viện ngoài): bản đồ tự vẽ trong `MapView.java`, dữ liệu đọc trong `MapData.java`. Kéo để di chuyển, chụm 2 ngón hoặc chạm đúp để zoom, chạm thanh tiêu đề của bảng dưới để ẩn/hiện danh mục.
 
-App có 4 tab:
+App có 5 tab (Vũ khí và Thánh di vật nằm chung trong Kho đồ):
 - **Bản đồ**: 7 bản đồ (Teyvat, Enkanomiya, Vực Đá Sâu, Biển Kỷ Nguyên Cũ, Núi Thánh Viễn Cổ, Thần Điện Không Gian, Sương Nguyệt).
 - **Nhân vật / Vũ khí**: chỉ số, thiên phú, cung mệnh, tổng nguyên liệu đột phá và thiên phú; xem được offline. Dữ liệu lấy từ gói [genshin-db](https://www.npmjs.com/package/genshin-db), cập nhật bằng `cd tools && npm install && npm run wiki`, rồi build lại.
 - **Di vật**: 65 bộ thánh di vật, hiệu ứng 2/4 món và tên từng món. Tab Nhân vật/Vũ khí có nút lọc theo nguyên tố/loại vũ khí.
 - **Đội hình**: các đội meta (nguồn và phiên bản ghi trong `tools/meta_teams.json`). Nhập UID để đọc các nhân vật đang trưng bày trong hồ sơ (qua [Enka.Network](https://enka.network)), app xếp hạng đội ráp được, gợi ý thay người cùng nguyên tố. Cập nhật meta: sửa `tools/meta_teams.json` rồi `npm run wiki`. Kiểm tra: `cd android && ./gradlew testDebugUnitTest`.
 - **Cẩm nang**: nên chọn nhân vật nào, đội hình, cơ chế gacha cho người mới (`android/src/main/assets/guide.html`).
 
-**Tên app:** sửa `android/app_name.txt` rồi build lại (tên dưới biểu tượng ở màn hình chính). Tên hiện ở đầu app đổi được ngay trong app: nút Cài đặt góc trên phải.
+**Tên app:** sửa `android/app_name.txt` rồi build lại (tên dưới biểu tượng ở màn hình chính). Tên hiện ở đầu app đổi được ngay trong app: tab Cẩm nang, nút góc trên phải.
 
 **Ảnh giao diện (không cần máy ảo):** `cd android && ./gradlew recordPaparazziDebug`, ảnh ra ở `android/src/test/snapshots/images/`.
 

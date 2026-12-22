@@ -3,102 +3,95 @@
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@color/bg">
 
-    <!-- header: app name (user-editable) above the page title -->
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:gravity="center_vertical"
-        android:paddingStart="20dp" android:paddingEnd="8dp" android:paddingTop="12dp" android:paddingBottom="8dp">
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView android:id="@+id/appTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="@color/gold" android:textSize="12sp" android:letterSpacing="0.12"
-                android:fontFamily="sans-serif-medium" android:singleLine="true" />
-            <TextView android:id="@+id/pageTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="@color/text" android:textSize="24sp" android:fontFamily="sans-serif-medium" />
-        </LinearLayout>
-        <ImageButton android:id="@+id/settings" android:layout_width="48dp" android:layout_height="48dp"
-            android:src="@drawable/ic_tune" android:tint="@color/muted" android:contentDescription="Cài đặt"
-            android:background="?android:attr/selectableItemBackgroundBorderless" />
-    </LinearLayout>
-
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
 
-        <LinearLayout android:id="@+id/pageMap" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:orientation="vertical">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="16dp">
-                <Spinner android:id="@+id/mapPicker" android:layout_width="0dp" android:layout_height="44dp"
-                    android:layout_weight="1" android:background="@drawable/btn_ghost" android:paddingHorizontal="6dp"
-                    android:popupBackground="@color/surface2" android:contentDescription="Chọn bản đồ" />
-                <TextView android:id="@+id/toggle" android:layout_width="wrap_content" android:layout_height="44dp"
-                    android:layout_marginStart="8dp" android:background="@drawable/btn_ghost" android:gravity="center"
-                    android:drawableStart="@drawable/ic_layers" android:drawableTint="@color/gold" android:drawablePadding="6dp"
-                    android:paddingHorizontal="12dp" android:text="Danh mục" android:textColor="@color/text"
-                    android:fontFamily="sans-serif-medium" android:contentDescription="Ẩn hoặc hiện danh mục" />
-            </LinearLayout>
-            <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="0dp"
-                android:layout_weight="2" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="10dp">
-                <EditText android:id="@+id/search" style="@style/Search" android:hint="Tìm: thần đồng, rương, hoa ngọt…" />
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="6dp">
-                    <TextView android:id="@+id/status" android:layout_width="0dp" android:layout_height="wrap_content"
-                        android:layout_weight="1" android:textColor="@color/muted" android:textSize="12sp" android:text="Đang tải dữ liệu…" />
-                    <Switch android:id="@+id/hideDone" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="Ẩn đã nhặt" android:textColor="@color/muted" android:textSize="12sp" android:switchPadding="6dp" />
+        <!-- map fills the page; controls float over it, categories live in a bottom sheet -->
+        <FrameLayout android:id="@+id/pageMap" android:layout_width="match_parent" android:layout_height="match_parent">
+            <vn.gachawiki.map.MapView android:id="@+id/map" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:contentDescription="Bản đồ" />
+            <TextView android:id="@+id/mapPicker" android:layout_width="wrap_content" android:layout_height="44dp"
+                android:layout_margin="12dp" android:background="@drawable/btn_dark" android:elevation="4dp"
+                android:gravity="center" android:paddingStart="16dp" android:paddingEnd="16dp" android:textColor="@color/text"
+                android:textSize="15sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom"
+                android:orientation="vertical" android:background="@drawable/sheet" android:elevation="8dp" android:clickable="true">
+                <LinearLayout android:id="@+id/toggle" android:layout_width="match_parent" android:layout_height="56dp"
+                    android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="20dp"
+                    android:contentDescription="Ẩn hoặc hiện danh mục">
+                    <TextView android:id="@+id/status" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold" android:text="Đang tải bản đồ…" />
+                    <ImageView android:id="@+id/chevron" android:layout_width="24dp" android:layout_height="24dp"
+                        android:src="@drawable/ic_chevron" android:tint="@color/muted" android:rotation="180" />
                 </LinearLayout>
-                <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"
-                    android:divider="@android:color/transparent" android:dividerHeight="6dp" android:paddingTop="8dp"
-                    android:clipToPadding="false" android:scrollbars="none" />
+                <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+                        android:paddingStart="16dp" android:paddingEnd="16dp">
+                        <EditText android:id="@+id/search" style="@style/Search" android:layout_width="0dp" android:layout_weight="1"
+                            android:hint="Rương, thần đồng, hoa ngọt" />
+                        <Switch android:id="@+id/hideDone" android:layout_width="wrap_content" android:layout_height="48dp"
+                            android:layout_marginStart="12dp" android:text="Ẩn đã nhặt" android:textColor="@color/muted"
+                            android:textSize="12sp" android:switchPadding="6dp" />
+                    </LinearLayout>
+                    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none"
+                        android:clipToPadding="false" android:paddingStart="16dp" android:paddingEnd="16dp">
+                        <LinearLayout android:id="@+id/groups" android:layout_width="wrap_content" android:layout_height="48dp" android:gravity="center_vertical" />
+                    </HorizontalScrollView>
+                    <GridView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="236dp" android:numColumns="4"
+                        android:horizontalSpacing="4dp" android:verticalSpacing="4dp"
+                        android:paddingStart="12dp" android:paddingEnd="12dp" android:clipToPadding="false" android:scrollbars="none"
+                        android:listSelector="@android:color/transparent" />
+                </LinearLayout>
             </LinearLayout>
-            <vn.gachawiki.map.MapView android:id="@+id/map" android:layout_width="match_parent"
-                android:layout_height="0dp" android:layout_weight="3" />
-        </LinearLayout>
+        </FrameLayout>
 
         <LinearLayout android:id="@+id/pageWiki" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:orientation="vertical" android:paddingHorizontal="16dp" android:visibility="gone">
-            <EditText android:id="@+id/wikiSearch" style="@style/Search" android:hint="Tìm tên, nguyên tố, vùng, 5 sao…" />
-            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:scrollbars="none" android:paddingTop="10dp">
-                <LinearLayout android:id="@+id/wikiChips" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:orientation="horizontal" />
+            android:orientation="vertical" android:visibility="gone">
+            <TextView android:id="@+id/wikiTitle" style="@style/PageTitle" android:text="Nhân vật" />
+            <LinearLayout android:id="@+id/wikiKinds" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:paddingStart="20dp" android:visibility="gone" />
+            <EditText android:id="@+id/wikiSearch" style="@style/Search" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:hint="Tìm tên, vùng, 5 sao" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none"
+                android:clipToPadding="false" android:paddingStart="16dp" android:paddingEnd="16dp">
+                <LinearLayout android:id="@+id/wikiChips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" />
             </HorizontalScrollView>
-            <TextView android:id="@+id/wikiInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textColor="@color/muted" android:textSize="12sp" android:paddingTop="10dp" android:paddingBottom="4dp" />
-            <ListView android:id="@+id/wikiList" android:layout_width="match_parent" android:layout_height="match_parent"
-                android:divider="@android:color/transparent" android:dividerHeight="8dp" android:paddingBottom="12dp"
-                android:clipToPadding="false" android:scrollbars="none" />
+            <GridView android:id="@+id/wikiList" android:layout_width="match_parent" android:layout_height="match_parent" android:numColumns="3"
+                android:horizontalSpacing="10dp" android:verticalSpacing="16dp" android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:paddingTop="6dp" android:paddingBottom="20dp" android:clipToPadding="false" android:scrollbars="none"
+                android:listSelector="@android:color/transparent" />
         </LinearLayout>
 
-        <LinearLayout android:id="@+id/pageTeams" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:orientation="vertical" android:paddingHorizontal="16dp" android:visibility="gone">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:gravity="center_vertical">
-                <EditText android:id="@+id/uid" style="@style/Search" android:layout_width="0dp" android:layout_weight="1"
-                    android:hint="UID Genshin (9–10 số)" android:inputType="number" android:maxLength="10" />
-                <TextView android:id="@+id/uidGo" android:layout_width="wrap_content" android:layout_height="48dp"
-                    android:layout_marginStart="8dp" android:background="@drawable/btn_gold" android:gravity="center"
-                    android:paddingHorizontal="18dp" android:text="Phân tích" android:textColor="@color/bg"
-                    android:fontFamily="sans-serif-medium" android:textSize="15sp" />
-            </LinearLayout>
-            <TextView android:id="@+id/mineGo" android:layout_width="match_parent" android:layout_height="44dp"
-                android:layout_marginTop="8dp" android:background="@drawable/btn_ghost" android:gravity="center"
-                android:drawableStart="@drawable/ic_team" android:drawableTint="@color/gold" android:drawablePadding="8dp"
-                android:paddingHorizontal="14dp" android:textColor="@color/text" android:fontFamily="sans-serif-medium"
-                android:text="Gợi ý theo nhân vật tôi có" />
-            <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none">
+        <ScrollView android:id="@+id/pageTeams" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone" android:scrollbars="none">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/PageTitle" android:text="Đội hình" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <EditText android:id="@+id/uid" style="@style/Search" android:layout_width="0dp" android:layout_weight="1"
+                        android:drawableStart="@null" android:hint="Nhập UID để lấy nhân vật" android:inputType="number" android:maxLength="10" />
+                    <Button android:id="@+id/uidGo" android:layout_width="wrap_content" android:layout_height="46dp" android:layout_marginStart="8dp"
+                        android:background="@drawable/btn_solid" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="Xem đội"
+                        android:textAllCaps="false" android:textStyle="bold" android:textColor="@color/bg" android:textSize="15sp" android:stateListAnimator="@null" />
+                </LinearLayout>
                 <LinearLayout android:id="@+id/teamsList" android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:paddingTop="4dp" android:paddingBottom="16dp" />
-            </ScrollView>
-        </LinearLayout>
+                    android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="14dp" android:paddingBottom="28dp" />
+            </LinearLayout>
+        </ScrollView>
 
         <ScrollView android:id="@+id/pageGuide" android:layout_width="match_parent" android:layout_height="match_parent"
             android:visibility="gone" android:scrollbars="none">
-            <TextView android:id="@+id/guideText" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_margin="16dp" android:background="@drawable/field" android:padding="18dp"
-                android:textColor="@color/text" android:textSize="15sp" android:lineSpacingExtra="4dp" android:textIsSelectable="true" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingEnd="8dp">
+                    <TextView android:id="@+id/appTitle" style="@style/PageTitle" android:layout_width="0dp" android:layout_weight="1" />
+                    <ImageButton android:id="@+id/settings" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_tune"
+                        android:tint="@color/text" android:contentDescription="Đổi tên app" android:background="?android:attr/selectableItemBackgroundBorderless" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/guide" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="32dp" />
+            </LinearLayout>
         </ScrollView>
     </FrameLayout>
 
-    <!-- bottom navigation, items added by MainActivity -->
-    <LinearLayout android:id="@+id/nav" android:layout_width="match_parent" android:layout_height="68dp"
-        android:orientation="horizontal" android:background="@color/surface" android:elevation="8dp" />
+    <View android:layout_width="match_parent" android:layout_height="1px" android:background="@color/surface2" />
+    <!-- items added by MainActivity -->
+    <LinearLayout android:id="@+id/nav" android:layout_width="match_parent" android:layout_height="60dp" />
 </LinearLayout>

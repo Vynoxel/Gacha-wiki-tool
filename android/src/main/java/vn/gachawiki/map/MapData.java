@@ -36,10 +36,12 @@ final class MapData {
         return TILE_BASE + mapId + "/" + version + "/" + x + "_" + y + "_" + (z < 0 ? "N" : "P") + Math.abs(z) + ".webp";
     }
 
-    static MapData load(int mapId) throws Exception {
+    interface Source { java.io.InputStream open(String url) throws Exception; }
+
+    static MapData load(int mapId, Source net) throws Exception {
         String q = "?map_id=" + mapId + "&app_sn=ys_obc&lang=vi-vn";
         MapData d = new MapData();
-        JSONObject info = Net.json(API + "info" + q).getJSONObject("info");
+        JSONObject info = Net.json(net.open(API + "info" + q)).getJSONObject("info");
         JSONObject v2 = info.getJSONObject("detail_v2");
         d.mapId = info.getInt("id");
         d.version = v2.getString("map_version");
@@ -50,7 +52,7 @@ final class MapData {
         float ox = v2.getJSONArray("origin").getInt(0), oy = v2.getJSONArray("origin").getInt(1);
 
         Map<Integer, Label> labels = new HashMap<>();
-        JSONArray tree = Net.json(API + "label/tree" + q).getJSONArray("tree");
+        JSONArray tree = Net.json(net.open(API + "label/tree" + q)).getJSONArray("tree");
         for (int i = 0; i < tree.length(); i++) {
             JSONObject g = tree.getJSONObject(i);
             Group group = new Group();
@@ -70,7 +72,7 @@ final class MapData {
         }
 
         // ~22 MB: stream it instead of building a JSONObject
-        try (JsonReader r = new JsonReader(new InputStreamReader(Net.open(API + "point/list" + q), "UTF-8"))) {
+        try (JsonReader r = new JsonReader(new InputStreamReader(net.open(API + "point/list" + q), "UTF-8"))) {
             r.beginObject();
             while (r.hasNext()) {
                 if (!r.nextName().equals("data")) { r.skipValue(); continue; }

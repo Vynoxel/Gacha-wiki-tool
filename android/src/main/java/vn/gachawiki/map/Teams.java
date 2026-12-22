@@ -14,50 +14,72 @@ import java.util.Set;
 final class Teams {
     static final int TRAVELER_A = 10000005, TRAVELER_B = 10000007; // every account has the Traveler
 
-    /** owned: character id -> level. Returns readable suggestions, best first. */
-    static List<String> suggest(JSONObject wiki, Map<Integer, Integer> owned, int limit) {
+    /** One place in a team. want: who the team asks for; id: who fills it (another character when substituted, 0 when nobody can). */
+    static final class Slot {
+        final int want;
+        int id;
+        Slot(int want, int id) { this.want = want; this.id = id; }
+        boolean missing() { return id == 0; }
+        boolean substituted() { return id != 0 && id != want; }
+    }
+
+    static final class Team {
+        String tier;
+        final List<Slot> slots = new ArrayList<>(); // first one is the core
+        int missing, subs;
+    }
+
+    static List<Team> all(JSONObject wiki, String tier) {
+        List<Team> out = new ArrayList<>();
+        JSONArray teams = wiki.optJSONArray("teams");
+        for (int t = 0; t < teams.length(); t++) {
+            if (!teams.optJSONObject(t).optString("tier").equals(tier)) continue;
+            Team team = new Team();
+            team.tier = tier;
+            JSONArray m = teams.optJSONObject(t).optJSONArray("m");
+            for (int i = 0; i < m.length(); i++) {
+                int id = m.optJSONObject(i).optJSONArray("ids").optInt(0);
+                team.slots.add(new Slot(id, id));
+            }
+            out.add(team);
+        }
+        return out;
+    }
+
+    /** owned: character id -> level (0 = unknown). Teams this roster can field, best first. */
+    static List<Team> suggest(JSONObject wiki, Map<Integer, Integer> owned, int limit) {
         Map<Integer, JSONObject> chars = new HashMap<>();
         JSONArray cs = wiki.optJSONArray("characters");
         for (int i = 0; i < cs.length(); i++) chars.put(cs.optJSONObject(i).optInt("id"), cs.optJSONObject(i));
 
-        List<Object[]> ranked = new ArrayList<>(); // {missing, substituted, tierRank, text}
+        List<Team> ranked = new ArrayList<>();
         JSONArray teams = wiki.optJSONArray("teams");
         for (int t = 0; t < teams.length(); t++) {
-            JSONObject team = teams.optJSONObject(t);
-            JSONArray m = team.optJSONArray("m");
+            Team team = new Team();
+            team.tier = teams.optJSONObject(t).optString("tier");
+            JSONArray m = teams.optJSONObject(t).optJSONArray("m");
+            if (ownedId(m.optJSONObject(0).optJSONArray("ids"), owned) == null) continue; // no core, no team
             Set<Integer> used = new HashSet<>();
-            List<JSONObject> lacking = new ArrayList<>();
-            StringBuilder have = new StringBuilder(), fix = new StringBuilder();
-            if (ownedId(m.optJSONObject(0).optJSONArray("ids"), owned) == null) continue; // first member is the core: no core, no team
             for (int i = 0; i < m.length(); i++) {
-                JSONObject mem = m.optJSONObject(i);
-                Integer id = ownedId(mem.optJSONArray("ids"), owned);
-                if (id == null) { lacking.add(mem); continue; }
-                used.add(id);
-                have.append(have.length() > 0 ? ", " : "").append(mem.optString("n")).append(level(owned, id));
+                JSONArray ids = m.optJSONObject(i).optJSONArray("ids");
+                Integer id = ownedId(ids, owned);
+                team.slots.add(new Slot(id == null ? ids.optInt(0) : id, id == null ? 0 : id));
+                if (id != null) used.add(id);
             }
-            int missing = 0, subs = 0;
-            for (JSONObject mem : lacking) {
-                JSONObject want = chars.get(mem.optJSONArray("ids").optInt(0));
-                String element = want == null ? "" : want.optString("e");
-                Integer sub = bestSameElement(element, owned, used, chars);
-                if (sub == null) { missing++; fix.append("\n   ✗ Thiếu ").append(mem.optString("n")).append(" (").append(element).append(")"); continue; }
-                subs++;
+            for (Slot s : team.slots) {
+                if (!s.missing()) continue;
+                JSONObject want = chars.get(s.want);
+                Integer sub = bestSameElement(want == null ? "" : want.optString("e"), owned, used, chars);
+                if (sub == null) { team.missing++; continue; }
+                s.id = sub;
                 used.add(sub);
-                fix.append("\n   ↻ Thay ").append(mem.optString("n")).append(" → ").append(chars.get(sub).optString("n"))
-                        .append(level(owned, sub)).append(" (cùng ").append(element).append(")");
+                team.subs++;
             }
-            if (missing > 1 || missing + subs > 2) continue; // past that it is no longer the meta team
-            String head = (missing == 0 && subs == 0 ? "✅ " : missing == 0 ? "🟡 " : "🔸 ") + team.optString("tier") + " · " + team.optString("name");
-            ranked.add(new Object[]{missing, subs, tierRank(team.optString("tier")), head + "\n   Có: " + (have.length() == 0 ? "—" : have) + fix});
+            if (team.missing > 1 || team.missing + team.subs > 2) continue; // past that it is no longer the same team
+            ranked.add(team);
         }
-        ranked.sort((a, b) -> {
-            for (int i = 0; i < 3; i++) if (!a[i].equals(b[i])) return (Integer) a[i] - (Integer) b[i];
-            return 0;
-        });
-        List<String> out = new ArrayList<>();
-        for (int i = 0; i < Math.min(limit, ranked.size()); i++) out.add((String) ranked.get(i)[3]);
-        return out;
+        ranked.sort((a, b) -> a.missing != b.missing ? a.missing - b.missing : a.subs != b.subs ? a.subs - b.subs : tierRank(a.tier) - tierRank(b.tier));
+        return ranked.subList(0, Math.min(limit, ranked.size()));
     }
 
     static Integer ownedId(JSONArray ids, Map<Integer, Integer> owned) {
@@ -76,11 +98,6 @@ final class Teams {
             if (best == null || e.getValue() > owned.get(best)) best = e.getKey();
         }
         return best;
-    }
-
-    static String level(Map<Integer, Integer> owned, int id) {
-        Integer lv = owned.get(id);
-        return lv == null || lv == 0 ? "" : " Lv" + lv; // 0: marked "Tôi có", level unknown
     }
 
     static int tierRank(String tier) { return "SS".equals(tier) ? 0 : "S".equals(tier) ? 1 : "A".equals(tier) ? 2 : 3; }

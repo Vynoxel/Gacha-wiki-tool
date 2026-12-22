@@ -4,12 +4,15 @@ android/offline-assets/net/<sha1(url)>, which the app reads before going to the 
 """
 import concurrent.futures
 import hashlib
+import io
 import json
 import os
 import sys
 import time
 import urllib.error
 import urllib.request
+
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "android", "offline-assets", "net")
@@ -21,6 +24,15 @@ UA = {"User-Agent": "GachaWikiTool/1.0 (offline pack builder)"}
 
 def path_for(url):
     return os.path.join(OUT, hashlib.sha1(url.encode("utf-8")).hexdigest())  # same key as Net.assetKey
+
+
+def shrink(png):
+    """Splash art: 2048x1024 PNG (~1 MB) -> centre 1024x1024 WebP (~100 KB), which is all the app shows."""
+    im = Image.open(io.BytesIO(png)).convert("RGBA")
+    w, h = im.size
+    out = io.BytesIO()
+    im.crop(((w - h) // 2, 0, (w + h) // 2, h)).save(out, "WEBP", quality=82)
+    return out.getvalue()
 
 
 def fetch(url):
@@ -43,14 +55,20 @@ def fetch(url):
             if attempt == 4:
                 raise
         time.sleep(2 ** attempt)
+    if "UI_Gacha_AvatarImg_" in url:
+        body = shrink(body)
     with open(p + ".part", "wb") as f:
         f.write(body)
     os.replace(p + ".part", p)  # no half-written files if interrupted
     return body
 
 
+def api_url(endpoint, map_id):
+    return API + endpoint + "?map_id=%d&app_sn=ys_obc&lang=vi-vn" % map_id  # exactly as MapData builds it
+
+
 def api(endpoint, map_id):
-    url = API + endpoint + "?map_id=%d&app_sn=ys_obc&lang=vi-vn" % map_id  # exactly as MapData builds it
+    url = api_url(endpoint, map_id)
     body = json.loads(fetch(url))
     if body.get("retcode") != 0:
         os.remove(path_for(url))
@@ -75,7 +93,9 @@ def main():
                     urls.append("%s%d/%s/%d_%d_%s%d.webp" % (TILE, info["id"], v2["map_version"], x, y, "N" if z < 0 else "P", abs(z)))
     wiki = json.load(open(os.path.join(HERE, "..", "android", "src", "main", "assets", "wiki.json"), encoding="utf-8"))
     urls += [o["i"] for kind in ("characters", "weapons", "artifacts") for o in wiki[kind]]
-    urls = list(dict.fromkeys(urls))
+    urls += wiki["matIcon"].values()
+    splash = [o["i"].replace("UI_AvatarIcon_", "UI_Gacha_AvatarImg_") for o in wiki["characters"]]  # as WikiPage.splash()
+    urls = list(dict.fromkeys(urls + splash))
 
     def safe(url):
         try:
@@ -92,6 +112,10 @@ def main():
             failed += isinstance(body, Exception)
             if done % 2000 == 0:
                 print("%d/%d" % (done, len(urls)), flush=True)
+    keep = {path_for(u) for u in urls} | {path_for(api_url(e, i)) for i in MAP_IDS for e in ("info", "label/tree", "point/list")}
+    for f in os.listdir(OUT):  # drop files left over from older data, so the APK does not grow forever
+        if os.path.join(OUT, f) not in keep:
+            os.remove(os.path.join(OUT, f))
     size = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT))
     print("%d files (%d not on server, %d failed), %.0f MB in %s" % (done - missing - failed, missing, failed, size / 1e6, OUT))
     return 1 if failed else 0

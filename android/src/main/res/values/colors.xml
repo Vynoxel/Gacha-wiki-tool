@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- keep in step with Ui.java -->
-    <color name="bg">#FF0E1320</color>
-    <color name="surface">#FF181F30</color>
-    <color name="surface2">#FF222B40</color>
-    <color name="stroke">#FF2E3852</color>
-    <color name="gold">#FFE8C27A</color>
-    <color name="text">#FFECEFF6</color>
-    <color name="muted">#FF98A2B6</color>
+    <!-- Neutral on purpose: colour comes from the artwork. Keep in step with Ui.java -->
+    <color name="bg">#FF121214</color>
+    <color name="surface">#FF1D1D20</color>
+    <color name="surface2">#FF2A2A2E</color>
+    <color name="text">#FFF4F2EE</color>
+    <color name="muted">#FFA3A1A6</color>
 </resources>

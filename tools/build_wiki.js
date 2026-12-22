@@ -17,10 +17,14 @@ const pickBuild = b => b && {
 const TRAVELER_EL = { anemo: 'Phong', geo: 'Nham', electro: 'Lôi', dendro: 'Thảo', hydro: 'Thủy', pyro: 'Hỏa', cryo: 'Băng' };
 
 // [[name, count], ...] summed over every stage, e.g. ascend1..6
+const matIcon = {}; // material name -> icon url
 function sumCosts(costs, times = 1) {
   const m = new Map();
   for (const stage of Object.values(costs || {}))
-    for (const it of stage) m.set(it.name, (m.get(it.name) || 0) + it.count * times);
+    for (const it of stage) {
+      m.set(it.name, (m.get(it.name) || 0) + it.count * times);
+      matIcon[it.name] = 'https://gi.yatta.moe/assets/UI/UI_ItemIcon_' + it.id + '.png'; // enka lacks the newest materials
+    }
   return [...m];
 }
 // percent substats come as fractions (0.459), flat ones (Tinh Thông) as whole numbers
@@ -139,5 +143,5 @@ console.assert(artifacts.length > 50 && artifacts.every(a => a.n && a.i), 'artif
 console.assert(characters.length > 100 && weapons.length > 200, 'genshin-db returned too little data');
 console.assert(characters.every(c => c.n && c.e && c.r), 'character missing name/element/rarity');
 const out = path.join(__dirname, '../android/src/main/assets/wiki.json');
-fs.writeFileSync(out, JSON.stringify({ source: 'genshin-db ' + require('genshin-db/package.json').version, characters, weapons, artifacts, metaSource: meta.source, teams, buildSource: builds.source }));
+fs.writeFileSync(out, JSON.stringify({ source: 'genshin-db ' + require('genshin-db/package.json').version, characters, weapons, artifacts, metaSource: meta.source, teams, buildSource: builds.source, matIcon }));
 console.log(`${characters.length} nhân vật, ${weapons.length} vũ khí, ${artifacts.length} thánh di vật, ${teams.length} đội -> ${out} (${(fs.statSync(out).size / 1024) | 0} KB)`);

@@ -14,8 +14,11 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -63,9 +66,11 @@ final class Net {
         return c.getInputStream();
     }
 
-    static String text(String url) throws Exception {
+    static String text(String url) throws Exception { return text(open(url)); }
+
+    static String text(InputStream from) throws Exception {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try (InputStream in = open(url)) {
+        try (InputStream in = from) {
             byte[] buf = new byte[65536];
             for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
         }
@@ -73,17 +78,17 @@ final class Net {
     }
 
     /** API envelope {retcode, message, data} -> data. */
-    static JSONObject json(String url) throws Exception {
-        JSONObject root = new JSONObject(text(url));
+    static JSONObject json(InputStream in) throws Exception {
+        JSONObject root = new JSONObject(text(in));
         if (root.getInt("retcode") != 0) throw new Exception(root.optString("message"));
         return root.getJSONObject("data");
     }
 
     /** Async bitmap cache. get() runs on the main thread only. */
-    static final class Images {
+    static class Images {
         final LruCache<String, Bitmap> cache;
-        final Set<String> pending = new HashSet<>();
-        final int sizePx; // >0: scale to a square icon; 0: keep (map tiles)
+        final Map<String, List<Runnable>> pending = new HashMap<>(); // url -> everyone waiting for it
+        final int sizePx; // >0: scale to a square icon; 0: opaque map tiles; <0: keep as is
 
         Images(int maxKb, int sizePx) {
             this.sizePx = sizePx;
@@ -94,7 +99,13 @@ final class Net {
 
         Bitmap get(String url, Runnable onLoaded) {
             Bitmap b = cache.get(url);
-            if (b != null || !pending.add(url)) return b;
+            if (b != null) return b;
+            List<Runnable> waiting = pending.get(url);
+            if (waiting != null) {
+                if (!waiting.contains(onLoaded)) waiting.add(onLoaded);
+                return null;
+            }
+            pending.put(url, new ArrayList<>(Collections.singletonList(onLoaded)));
             // shortcut: FIFO queue, so tiles you panned past still download; switch to LIFO if panning feels slow
             POOL.execute(() -> {
                 Bitmap bm = null;
@@ -106,8 +117,10 @@ final class Net {
                 } catch (Exception ignored) { } // retried on next redraw
                 Bitmap res = bm;
                 Main.H.post(() -> {
-                    pending.remove(url);
-                    if (res != null) { cache.put(url, res); onLoaded.run(); }
+                    List<Runnable> all = pending.remove(url);
+                    if (res == null) return;
+                    cache.put(url, res);
+                    for (Runnable r : all) r.run();
                 });
             });
             return null;

@@ -1,6 +1,7 @@
 package vn.gachawiki.map;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,7 +11,6 @@ import android.widget.TextView;
 import app.cash.paparazzi.DeviceConfig;
 import app.cash.paparazzi.Paparazzi;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Rule;
 import org.junit.Test;
@@ -20,7 +20,6 @@ import java.lang.reflect.Constructor;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /** Screenshots of the real views (no emulator needed): ./gradlew recordPaparazziDebug, images in src/test/snapshots. */
@@ -45,102 +44,109 @@ public class ShotTest {
         return new JSONObject(new String(Files.readAllBytes(Paths.get("src/main/assets/wiki.json")), "UTF-8"));
     }
 
-    /** Icons from the offline pack, if it was built, so shots show real art. */
-    static void preload(Net.Images cache, String url) {
-        try {
-            File f = new File("offline-assets/" + Net.assetKey(url));
-            if (f.exists()) cache.cache.put(url, android.graphics.Bitmap.createScaledBitmap(BitmapFactory.decodeFile(f.getPath()), Math.max(cache.sizePx, 1), Math.max(cache.sizePx, 1), true));
-        } catch (Exception ignored) { }
+    /** Picture cache that reads the offline pack (if built) at once, so shots show the real art. */
+    static Net.Images images(int size) {
+        return new Net.Images(1 << 20, size) {
+            @Override Bitmap get(String url, Runnable onLoaded) {
+                try {
+                    Bitmap b = cache.get(url);
+                    if (b == null) cache.put(url, b = BitmapFactory.decodeFile("offline-assets/" + Net.assetKey(url)));
+                    return b;
+                } catch (Exception e) {
+                    return null;
+                }
+            }
+        };
     }
 
-    View screen(int page, String title) {
+    final Net.Images icons = images(-1);
+
+    View screen(int tab) {
         Context c = paparazzi.getContext();
         View root = LayoutInflater.from(c).inflate(R.layout.main, null);
-        ((TextView) root.findViewById(R.id.appTitle)).setText("CẨM NANG TEYVAT");
-        ((TextView) root.findViewById(R.id.pageTitle)).setText(title);
-        int[] pages = {R.id.pageMap, R.id.pageWiki, R.id.pageTeams, R.id.pageGuide};
-        for (int i = 0; i < pages.length; i++) root.findViewById(pages[i]).setVisibility(i == page ? View.VISIBLE : View.GONE);
+        for (int p : MainActivity.TAB_PAGES) root.findViewById(p).setVisibility(View.GONE);
+        root.findViewById(MainActivity.TAB_PAGES[tab]).setVisibility(View.VISIBLE);
         LinearLayout nav = root.findViewById(R.id.nav);
-        int sel = new int[]{0, 1, 4, 5}[page];
-        for (int i = 0; i < MainActivity.TAB_LABELS.length; i++) {
-            LinearLayout item = MainActivity.navItem(c, MainActivity.TAB_ICONS[i], MainActivity.TAB_LABELS[i]);
-            MainActivity.selectNav(item, i == sel);
-            nav.addView(item, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1));
-        }
+        for (int i = 0; i < MainActivity.TAB_LABELS.length; i++) nav.addView(MainActivity.navItem(c, i), new LinearLayout.LayoutParams(0, Ui.FILL, 1));
+        MainActivity.selectNav(nav, tab);
         return root;
     }
 
-    WikiPage wikiPage(View root, String kind) throws Exception {
-        Context c = paparazzi.getContext();
-        Net.Images icons = new Net.Images(16 * 1024, Ui.dp(c, 56));
-        WikiPage w = new WikiPage(c, root.findViewById(R.id.wikiSearch), root.findViewById(R.id.wikiInfo), root.findViewById(R.id.wikiChips), root.findViewById(R.id.wikiList), icons);
-        w.wiki = wiki();
-        JSONArray items = w.wiki.getJSONArray(kind);
-        for (int i = 0; i < items.length(); i++) { preload(icons, items.getJSONObject(i).getString("i")); preload(w.big, items.getJSONObject(i).getString("i")); }
-        w.show(kind);
+    WikiPage wikiPage(View root) throws Exception {
+        WikiPage w = new WikiPage(paparazzi.getContext(), root.findViewById(R.id.pageWiki), icons, images(-1));
+        w.setData(wiki());
+        for (String n : new String[]{"Xiangling", "Bennett", "Sucrose", "Barbara", "Kaeya", "Fischl", "Xingqiu", "Alhaitham", "Furina"})
+            w.owned.add(String.valueOf(w.find("characters", n).getInt("id")));
         return w;
     }
 
     @Test public void characters() throws Exception {
-        View root = screen(1, "Nhân vật");
-        wikiPage(root, "characters");
+        View root = screen(1);
+        wikiPage(root).show("characters");
         paparazzi.snapshot(root, "characters", 0);
     }
 
-    @Test public void characterDetail() throws Exception {
-        View root = screen(1, "Nhân vật");
-        WikiPage w = wikiPage(root, "characters");
-        JSONObject x = null;
-        for (int i = 0; i < w.items.length(); i++) if (w.items.getJSONObject(i).getString("n").equals("Xiangling")) x = w.items.getJSONObject(i);
-        w.owned.add(String.valueOf(x.getInt("id")));
-        for (int i = 0; i < w.items.length(); i++) if (w.items.getJSONObject(i).getString("n").equals("Bennett")) w.owned.add(String.valueOf(w.items.getJSONObject(i).getInt("id")));
-        paparazzi.snapshot(w.detailView(x, () -> { }), "detail", 0);
-    }
-
     @Test public void weapons() throws Exception {
-        View root = screen(1, "Vũ khí");
-        wikiPage(root, "weapons");
+        View root = screen(3);
+        wikiPage(root).show("weapons");
         paparazzi.snapshot(root, "weapons", 0);
     }
 
+    /** The whole scrolled page: lay the content out at full height. */
+    void detail(String kind, String name, String tab, String shot) throws Exception {
+        WikiPage w = wikiPage(screen(1));
+        View v = w.detailView(w.find(kind, name), kind, tab, () -> { });
+        paparazzi.snapshot(v, shot, 0);
+        ((android.widget.ScrollView) ((android.view.ViewGroup) v).getChildAt(0)).scrollTo(0, Ui.dp(paparazzi.getContext(), 400));
+        paparazzi.snapshot(v, shot + "2", 0);
+    }
+
+    @Test public void detailBuild() throws Exception { detail("characters", "Xiangling", "Build", "build"); }
+    @Test public void detailTeams() throws Exception { detail("characters", "Furina", "Đội hình", "castteams"); }
+    @Test public void detailMaterials() throws Exception { detail("characters", "Hu Tao", "Nguyên liệu", "materials"); }
+    @Test public void detailArtifact() throws Exception { detail("artifacts", "Dấu Ấn Ngăn Cách", "", "artifact"); }
+
     @Test public void teams() throws Exception {
-        Context c = paparazzi.getContext();
-        View root = screen(2, "Đội hình");
-        JSONObject w = wiki();
-        Map<Integer, Integer> owned = new HashMap<>();
-        JSONArray cs = w.getJSONArray("characters");
-        for (int i = 0; i < cs.length(); i++)
-            if (List.of("Xiangling", "Bennett", "Sucrose", "Barbara", "Kaeya", "Fischl", "Xingqiu").contains(cs.getJSONObject(i).getString("n")))
-                owned.put(cs.getJSONObject(i).getInt("id"), 80);
-        LinearLayout list = root.findViewById(R.id.teamsList);
-        ((TextView) root.findViewById(R.id.mineGo)).setText("Gợi ý theo nhân vật tôi có (" + owned.size() + ")");
-        for (Object[] b : MainActivity.ownedBlocks(w, owned, null).subList(0, 5))
-            list.addView(MainActivity.teamCard(c, (String) b[0], (Integer) b[1], (CharSequence) b[2], (CharSequence) b[3]), Ui.gap(c, 12));
+        View root = screen(2);
+        WikiPage w = wikiPage(root);
+        Map<Integer, Integer> roster = new HashMap<>();
+        for (String id : w.owned) roster.put(Integer.parseInt(id), 80);
+        w.renderTeams(root.findViewById(R.id.teamsList), roster, "", 0);
         paparazzi.snapshot(root, "teams", 0);
     }
 
-    @Test public void mapPanel() {
+    @Test public void guide() throws Exception {
+        View root = screen(4);
+        ((TextView) root.findViewById(R.id.appTitle)).setText("Cẩm Nang Teyvat");
+        wikiPage(root).guide(root.findViewById(R.id.guide), new String(Files.readAllBytes(Paths.get("src/main/assets/guide.html")), "UTF-8"));
+        paparazzi.snapshot(root, "guide", 0);
+    }
+
+    /** Real map, tiles and points from the offline pack; skipped when the pack is not built. */
+    @Test public void map() throws Exception {
+        File points = new File("offline-assets/" + Net.assetKey(MapData.API + "point/list?map_id=2&app_sn=ys_obc&lang=vi-vn"));
+        org.junit.Assume.assumeTrue(points.exists());
         Context c = paparazzi.getContext();
-        View root = screen(0, "Bản đồ");
-        ((TextView) root.findViewById(R.id.status)).setText("90.472 điểm · chạm mục để hiện");
-        android.widget.ListView list = root.findViewById(R.id.list);
-        MapData.Group g = new MapData.Group();
-        g.name = "Vật Thu Thập Quý Hiếm";
-        String[] names = {"Phong Thần Đồng", "Nham Thần Đồng", "Lôi Thần Đồng", "Thảo Thần Đồng"};
-        int[] got = {66, 40, 12, 0};
-        for (int i = 0; i < names.length; i++) {
-            MapData.Label l = new MapData.Label();
-            l.name = names[i];
-            for (int k = 0; k < 66 + i * 50; k++) l.points.add(null);
-            g.labels.add(l);
-        }
-        list.setAdapter(new android.widget.BaseAdapter() {
-            public int getCount() { return 1 + g.labels.size(); }
+        MapData d = MapData.load(2, url -> new java.io.FileInputStream("offline-assets/" + Net.assetKey(url)));
+        View root = screen(0);
+        MapView m = root.findViewById(R.id.map);
+        m.tiles = images(0);
+        m.icons = icons;
+        MapData.Group g = d.groups.get(1);
+        m.shown.add(g.labels.get(0));
+        m.shown.add(g.labels.get(1));
+        m.data = d;
+        m.scale = 1 / 4f;
+        m.offX = 21800;
+        m.offY = 15200;
+        ((TextView) root.findViewById(R.id.mapPicker)).setText("Teyvat  ▾");
+        ((TextView) root.findViewById(R.id.status)).setText("Đang hiện 2 mục");
+        for (int i = 0; i < d.groups.size(); i++) ((LinearLayout) root.findViewById(R.id.groups)).addView(Ui.choice(c, d.groups.get(i).name, i == 1, 0));
+        ((android.widget.GridView) root.findViewById(R.id.list)).setAdapter(new android.widget.BaseAdapter() {
+            public int getCount() { return g.labels.size(); }
             public Object getItem(int i) { return i; }
             public long getItemId(int i) { return i; }
-            public View getView(int i, View v, android.view.ViewGroup p) {
-                return i == 0 ? MainActivity.groupRow(c, null, g, true) : MainActivity.labelRow(c, null, g.labels.get(i - 1), null, i <= 2, got[i - 1]);
-            }
+            public View getView(int i, View v, android.view.ViewGroup p) { return MainActivity.labelCell(c, g.labels.get(i), icons, i < 2, i == 0 ? 12 : 0); }
         });
         paparazzi.snapshot(root, "map", 0);
     }

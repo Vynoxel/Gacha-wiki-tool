@@ -1,33 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
-        <item name="android:colorAccent">@color/gold</item>
-        <item name="android:colorPrimary">@color/surface</item>
+        <item name="android:fontFamily">@font/bevn</item>
+        <item name="android:colorAccent">@color/text</item>
+        <item name="android:colorPrimary">@color/bg</item>
         <item name="android:colorPrimaryDark">@color/bg</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
-        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/bg</item>
         <item name="android:textColorPrimary">@color/text</item>
         <item name="android:textColorSecondary">@color/muted</item>
         <item name="android:textColorHint">@color/muted</item>
         <item name="android:alertDialogTheme">@style/DialogTheme</item>
     </style>
 
+    <!-- full-screen detail page: artwork runs under the status bar -->
+    <style name="DetailTheme" parent="AppTheme">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
     <style name="DialogTheme" parent="android:Theme.Material.Dialog.Alert">
-        <item name="android:colorAccent">@color/gold</item>
+        <item name="android:fontFamily">@font/bevn</item>
+        <item name="android:colorAccent">@color/text</item>
         <item name="android:colorBackground">@color/surface</item>
         <item name="android:textColorPrimary">@color/text</item>
         <item name="android:textColorSecondary">@color/muted</item>
     </style>
 
+    <style name="PageTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingTop">18dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
     <style name="Search">
         <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_height">46dp</item>
         <item name="android:background">@drawable/field</item>
         <item name="android:drawableStart">@drawable/ic_search</item>
         <item name="android:drawablePadding">10dp</item>
-        <item name="android:paddingHorizontal">14dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
         <item name="android:textColor">@color/text</item>
         <item name="android:textColorHint">@color/muted</item>
         <item name="android:textSize">15sp</item>

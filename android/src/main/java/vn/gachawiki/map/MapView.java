@@ -51,14 +51,14 @@ public class MapView extends View {
 
     public MapView(Context c, AttributeSet a) {
         super(c, a);
-        setBackgroundColor(Color.rgb(11, 22, 34));
-        dotPaint.setColor(Color.rgb(255, 204, 102));
+        setBackgroundColor(Color.rgb(16, 23, 31)); // same as the empty sea around the tiles
+        dotPaint.setColor(0xE6121214);
     }
 
     void setData(MapData d) {
         data = d;
-        post(() -> { // fit the whole map once the view has a size
-            scale = Math.min(getWidth() / (float) d.width, getHeight() / (float) d.height);
+        post(() -> { // cover the view once it has a size, no empty bands
+            scale = Math.max(getWidth() / (float) d.width, getHeight() / (float) d.height);
             offX = (d.width - getWidth() / scale) / 2;
             offY = (d.height - getHeight() / scale) / 2;
             invalidate();
@@ -87,6 +87,9 @@ public class MapView extends View {
         if (z > data.minZoom) drawTiles(c, z - 1, false); // cached coarser tiles under the ones still loading
         drawTiles(c, z, true);
 
+        // Pins grow with zoom, and pins that would cover each other are drawn once: zoom in to see them all.
+        float size = pinPx();
+        Set<Long> taken = new HashSet<>();
         for (MapData.Label l : shown) {
             Bitmap icon = icons.get(l.icon, redraw);
             for (MapData.Pt p : l.points) {
@@ -94,12 +97,24 @@ public class MapView extends View {
                 if (isDone && hideDone) continue;
                 float sx = (p.x - offX) * scale, sy = (p.y - offY) * scale;
                 if (sx < -iconPx || sy < -iconPx || sx > getWidth() + iconPx || sy > getHeight() + iconPx) continue;
-                if (icon == null) { c.drawCircle(sx, sy, iconPx / 4, dotPaint); continue; }
+                // cells are anchored to the map, so pins do not flicker while panning
+                long cell = (long) Math.floor(p.x * scale / size) << 32 | ((long) Math.floor(p.y * scale / size) & 0xffffffffL);
+                if (!taken.add(cell)) continue;
+                dotPaint.setAlpha(isDone ? 90 : 230);
+                c.drawCircle(sx, sy, size / 2, dotPaint);
+                if (icon == null) continue;
                 iconPaint.setAlpha(isDone ? 90 : 255);
-                rect.set(sx - iconPx / 2, sy - iconPx / 2, sx + iconPx / 2, sy + iconPx / 2);
+                float half = size * 0.4f;
+                rect.set(sx - half, sy - half, sx + half, sy + half);
                 c.drawBitmap(icon, null, rect, iconPaint);
             }
         }
+    }
+
+    /** 20dp zoomed out to 34dp zoomed in. */
+    float pinPx() {
+        double level = Math.log(scale) / Math.log(2); // tile zoom, about -4..1
+        return iconPx * (float) Math.max(0.7, Math.min(1.2, 1.1 + level * 0.1));
     }
 
     void drawTiles(Canvas c, int z, boolean load) {
