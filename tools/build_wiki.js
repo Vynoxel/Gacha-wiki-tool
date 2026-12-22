@@ -24,7 +24,7 @@ const characters = g.characters('names', all).map(name => {
   const k = g.constellations(name, o);
   const s = c.stats(90);
   return {
-    n: c.name, t: c.title, r: c.rarity, e: c.elementText, w: c.weaponText, rg: c.region,
+    id: c.id, n: c.name, t: c.title, r: c.rarity, e: c.elementText, w: c.weaponText, rg: c.region,
     a: c.affiliation, b: c.birthday, k: c.constellation, d: c.description, v: c.version,
     i: ICON + c.images.filename_icon + '.png',
     st: `HP ${Math.round(s.hp)} · Tấn công ${Math.round(s.attack)} · Phòng ngự ${Math.round(s.defense)} · ${c.substatText} ${stat(s.specialized)}`,
@@ -49,8 +49,34 @@ const weapons = g.weapons('names', all).map(name => {
   };
 });
 
+const artifacts = g.artifacts('names', all).map(name => {
+  const a = g.artifacts(name, o);
+  const pieces = ['flower', 'plume', 'sands', 'goblet', 'circlet'].filter(x => a[x]);
+  return {
+    n: a.name, r: Math.max(...a.rarityList), v: a.version,
+    i: ICON + a.images['filename_' + pieces[0]] + '.png',
+    st: 'Độ hiếm ' + a.rarityList.join('★, ') + '★',
+    ef2: a.effect2Pc || '', ef4: a.effect4Pc || '', ef1: a.effect1Pc || '',
+    pc: pieces.map(x => [a[x].relicText, a[x].name]),
+  };
+});
+
+// meta teams: English names -> ids + Vietnamese names; Traveler matches either twin
+const byEn = new Map(g.characters('names', all).map(n => [n, g.characters(n, { queryLanguages: ['English'] })]));
+const meta = require('./meta_teams.json');
+const teams = meta.teams.map(([tier, name, members]) => ({
+  tier, name,
+  m: members.map(en => {
+    if (en === 'Traveler') return { n: 'Nhà Lữ Hành', ids: [10000005, 10000007] };
+    const c = byEn.get(en);
+    if (!c) throw new Error('meta_teams.json: unknown character ' + en);
+    return { n: characters.find(x => x.id === c.id).n, ids: [c.id] };
+  }),
+}));
+
+console.assert(artifacts.length > 50 && artifacts.every(a => a.n && a.i), 'artifact data incomplete');
 console.assert(characters.length > 100 && weapons.length > 200, 'genshin-db returned too little data');
 console.assert(characters.every(c => c.n && c.e && c.r), 'character missing name/element/rarity');
 const out = path.join(__dirname, '../android/src/main/assets/wiki.json');
-fs.writeFileSync(out, JSON.stringify({ source: 'genshin-db ' + require('genshin-db/package.json').version, characters, weapons }));
-console.log(`${characters.length} nhân vật, ${weapons.length} vũ khí -> ${out} (${(fs.statSync(out).size / 1024) | 0} KB)`);
+fs.writeFileSync(out, JSON.stringify({ source: 'genshin-db ' + require('genshin-db/package.json').version, characters, weapons, artifacts, metaSource: meta.source, teams }));
+console.log(`${characters.length} nhân vật, ${weapons.length} vũ khí, ${artifacts.length} thánh di vật, ${teams.length} đội -> ${out} (${(fs.statSync(out).size / 1024) | 0} KB)`);

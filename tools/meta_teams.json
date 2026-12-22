@@ -1,0 +1,26 @@
+{
+  "source": "genshin-builds.com/en/teams (v7.3, xem ngày 22/12/2026)",
+  "teams": [
+    ["SS", "Anastasya Stellar-Conduct (Danica)", ["Anastasya", "Odette", "Alyosha", "Danica"]],
+    ["SS", "Mitya Stellar-Conduct", ["Mitya", "Anastasya", "Sucrose", "Valeriy"]],
+    ["SS", "Sandrone + Mitya", ["Sandrone", "Mitya", "Odette", "Alyosha"]],
+    ["SS", "Cyno + Mitya (Valeriy)", ["Cyno", "Mitya", "Odette", "Valeriy"]],
+    ["SS", "Vesna Stellar-Swirl", ["Vesna", "Odette", "Vodyanitsa", "Traveler"]],
+    ["SS", "Sandrone + Yae Miko", ["Sandrone", "Yae Miko", "Odette", "Alyosha"]],
+    ["SS", "Sandrone + Yae (Zhongli, Qiqi)", ["Sandrone", "Yae Miko", "Zhongli", "Qiqi"]],
+    ["SS", "Varka (Nicole)", ["Varka", "Prune", "Nicole", "Bennett"]],
+    ["SS", "Varka (Ifa, Durin)", ["Varka", "Ifa", "Durin", "Bennett"]],
+    ["SS", "Zibai + Linnea", ["Zibai", "Linnea", "Columbina", "Gorou"]],
+    ["SS", "Zibai + Illuga", ["Zibai", "Illuga", "Columbina", "Gorou"]],
+    ["SS", "Nefer Lunar (Columbina)", ["Nefer", "Lauma", "Yaoyao", "Columbina"]],
+    ["SS", "Nefer Lunar (Aino)", ["Nefer", "Lauma", "Yaoyao", "Aino"]],
+    ["SS", "Flins Lunar-Charged (Jahoda)", ["Flins", "Aino", "Jahoda", "Ineffa"]],
+    ["SS", "Flins Lunar-Charged (Xilonen)", ["Flins", "Aino", "Xilonen", "Ineffa"]],
+    ["SS", "Hu Tao Vaporize", ["Hu Tao", "Aino", "Furina", "Citlali"]],
+    ["SS", "Neuvillette (Ineffa)", ["Neuvillette", "Furina", "Xilonen", "Ineffa"]],
+    ["B", "Đội Quốc Gia (4★, cẩm nang)", ["Xiangling", "Bennett", "Xingqiu", "Sucrose"]],
+    ["B", "Đội Lôi Taser (4★, cẩm nang)", ["Fischl", "Beidou", "Xingqiu", "Sucrose"]],
+    ["B", "Đội Đóng Băng (4★, cẩm nang)", ["Kaeya", "Xingqiu", "Diona", "Sucrose"]],
+    ["B", "Đội Thảo Nở Rộ (4★, cẩm nang)", ["Collei", "Xingqiu", "Kuki Shinobu", "Traveler"]]
+  ]
+}

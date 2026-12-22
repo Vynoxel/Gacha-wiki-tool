@@ -5,13 +5,17 @@
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
         <Button android:id="@+id/tabMap" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:text="Bản đồ" />
+            android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="0dp" android:text="Bản đồ" />
         <Button android:id="@+id/tabChars" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:text="Nhân vật" />
+            android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="0dp" android:text="Nhân vật" />
         <Button android:id="@+id/tabWeapons" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:text="Vũ khí" />
+            android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="0dp" android:text="Vũ khí" />
+        <Button android:id="@+id/tabArtifacts" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="0dp" android:text="Di vật" />
+        <Button android:id="@+id/tabTeams" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="0dp" android:text="Đội hình" />
         <Button android:id="@+id/tabGuide" style="?android:attr/buttonBarButtonStyle" android:layout_width="0dp"
-            android:layout_height="wrap_content" android:layout_weight="1" android:text="Cẩm nang" />
+            android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:paddingHorizontal="0dp" android:text="Cẩm nang" />
     </LinearLayout>
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
@@ -43,9 +47,30 @@
             android:orientation="vertical" android:paddingHorizontal="8dp" android:visibility="gone">
             <EditText android:id="@+id/wikiSearch" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:hint="Tìm: tên, hỏa, kiếm, 5 sao, liyue…" android:inputType="text" android:singleLine="true" />
+            <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:scrollbars="none">
+                <LinearLayout android:id="@+id/wikiChips" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:orientation="horizontal" />
+            </HorizontalScrollView>
             <TextView android:id="@+id/wikiInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:textColor="#FFCC66" android:paddingVertical="4dp" />
             <ListView android:id="@+id/wikiList" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/pageTeams" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:paddingHorizontal="8dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <EditText android:id="@+id/uid" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:hint="Nhập UID Genshin (9–10 số)" android:inputType="number"
+                    android:maxLength="10" android:singleLine="true" />
+                <Button android:id="@+id/uidGo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Phân tích" />
+            </LinearLayout>
+            <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+                <TextView android:id="@+id/teamsText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingVertical="8dp" android:textSize="14sp" android:lineSpacingExtra="2dp" android:textIsSelectable="true" />
+            </ScrollView>
         </LinearLayout>
 
         <ScrollView android:id="@+id/pageGuide" android:layout_width="match_parent" android:layout_height="match_parent"

@@ -25,18 +25,23 @@ final class Net {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(20000);
         c.setReadTimeout(60000);
+        c.setRequestProperty("User-Agent", "GachaWikiTool/1.0 (Android)"); // Enka.Network asks clients to identify themselves
         if (c.getResponseCode() != 200) throw new Exception("HTTP " + c.getResponseCode());
         return c.getInputStream();
     }
 
-    /** API envelope {retcode, message, data} -> data. */
-    static JSONObject json(String url) throws Exception {
+    static String text(String url) throws Exception {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try (InputStream in = open(url)) {
             byte[] buf = new byte[65536];
             for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
         }
-        JSONObject root = new JSONObject(out.toString("UTF-8"));
+        return out.toString("UTF-8");
+    }
+
+    /** API envelope {retcode, message, data} -> data. */
+    static JSONObject json(String url) throws Exception {
+        JSONObject root = new JSONObject(text(url));
         if (root.getInt("retcode") != 0) throw new Exception(root.optString("message"));
         return root.getJSONObject("data");
     }

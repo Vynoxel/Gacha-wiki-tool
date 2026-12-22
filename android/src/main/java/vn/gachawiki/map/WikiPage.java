@@ -32,6 +32,8 @@ import java.util.Locale;
 final class WikiPage {
     final Activity act;
     final TextView info;
+    final LinearLayout chips; // filter buttons: element (characters) or weapon type (weapons)
+    String chipField = "", chip = ""; // field filtered on, and its selected value ("" = all)
     final Net.Images icons;
     JSONObject wiki;
     JSONArray items = new JSONArray();
@@ -44,9 +46,10 @@ final class WikiPage {
         public View getView(int i, View v, ViewGroup parent) { return row(shown.get(i), (LinearLayout) v); }
     };
 
-    WikiPage(Activity act, EditText search, TextView info, ListView list, Net.Images icons) {
+    WikiPage(Activity act, EditText search, TextView info, LinearLayout chips, ListView list, Net.Images icons) {
         this.act = act;
         this.info = info;
+        this.chips = chips;
         this.icons = icons;
         list.setAdapter(adapter);
         list.setOnItemClickListener((p, v, pos, id) -> detail(shown.get(pos)));
@@ -67,13 +70,25 @@ final class WikiPage {
         }
     }
 
-    void show(String kind) {
+    JSONObject data() {
         try {
             if (wiki == null) wiki = new JSONObject(asset(act, "wiki.json"));
+            return wiki;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    void show(String kind) {
+        try {
+            data();
             items = wiki.getJSONArray(kind);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+        chipField = kind.equals("characters") ? "e" : kind.equals("weapons") ? "w" : "";
+        chip = "";
+        buildChips();
         filter();
     }
 
@@ -86,12 +101,33 @@ final class WikiPage {
         return b.toString();
     }
 
+    void buildChips() {
+        chips.removeAllViews();
+        if (chipField.isEmpty()) return;
+        List<String> values = new ArrayList<>();
+        values.add("");
+        for (int i = 0; i < items.length(); i++) {
+            String v = items.optJSONObject(i).optString(chipField);
+            if (!v.isEmpty() && !v.equals("Không") && !values.contains(v)) values.add(v); // "Không": Traveler/Manekin, no element
+        }
+        for (String v : values) {
+            android.widget.Button b = new android.widget.Button(act, null, android.R.attr.buttonStyleSmall);
+            b.setText(v.isEmpty() ? "Tất cả" : v);
+            b.setOnClickListener(x -> { chip = v; filter(); });
+            chips.addView(b);
+        }
+    }
+
     void filter() {
+        for (int i = 0; i < chips.getChildCount(); i++) { // highlight the chosen chip
+            android.widget.Button b = (android.widget.Button) chips.getChildAt(i);
+            b.setAlpha(b.getText().toString().equals(chip.isEmpty() ? "Tất cả" : chip) ? 1f : 0.5f);
+        }
         shown.clear();
         for (int i = 0; i < items.length(); i++) {
             JSONObject o = items.optJSONObject(i);
             String key = MainActivity.fold(o.optString("n") + " " + summary(o) + " " + o.optInt("r") + " sao " + o.optString("t"));
-            if (key.contains(query)) shown.add(o);
+            if (key.contains(query) && (chip.isEmpty() || chip.equals(o.optString(chipField)))) shown.add(o);
         }
         // rarity first, then name: 5★ on top
         shown.sort((a, b) -> a.optInt("r") != b.optInt("r") ? b.optInt("r") - a.optInt("r") : a.optString("n").compareTo(b.optString("n")));
@@ -125,7 +161,11 @@ final class WikiPage {
         if (!o.optString("a").isEmpty()) line(s, "Thuộc", o.optString("a"));
         if (!o.optString("b").isEmpty()) line(s, "Sinh nhật", o.optString("b"));
         if (!o.optString("k").isEmpty()) line(s, "Tên cung mệnh", o.optString("k"));
-        line(s, "Mô tả", o.optString("d"));
+        if (!o.optString("d").isEmpty()) line(s, "Mô tả", o.optString("d"));
+        if (!o.optString("ef1").isEmpty()) line(s, "Hiệu ứng 1 món", o.optString("ef1"));
+        if (!o.optString("ef2").isEmpty()) line(s, "Hiệu ứng 2 món", o.optString("ef2"));
+        if (!o.optString("ef4").isEmpty()) line(s, "Hiệu ứng 4 món", o.optString("ef4"));
+        list(s, "Các món", o.optJSONArray("pc"), false);
         JSONArray ef = o.optJSONArray("ef");
         if (ef != null) line(s, "Hiệu ứng (tinh luyện 1): " + ef.optString(0), ef.optString(1));
         list(s, "Nguyên liệu đột phá (tổng)", o.optJSONArray("m"), true);

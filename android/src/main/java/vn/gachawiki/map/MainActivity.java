@@ -83,19 +83,74 @@ public class MainActivity extends Activity {
             public void onNothingSelected(AdapterView<?> p) { }
         });
 
-        WikiPage wiki = new WikiPage(this, findViewById(R.id.wikiSearch), findViewById(R.id.wikiInfo), findViewById(R.id.wikiList),
+        WikiPage wiki = new WikiPage(this, findViewById(R.id.wikiSearch), findViewById(R.id.wikiInfo), findViewById(R.id.wikiChips), findViewById(R.id.wikiList),
                 new Net.Images(8 * 1024, (int) (44 * density)));
-        View[] pages = {findViewById(R.id.pageMap), findViewById(R.id.pageWiki), findViewById(R.id.pageWiki), findViewById(R.id.pageGuide)};
-        int[] tabs = {R.id.tabMap, R.id.tabChars, R.id.tabWeapons, R.id.tabGuide};
+        View wikiPage = findViewById(R.id.pageWiki);
+        View[] pages = {findViewById(R.id.pageMap), wikiPage, wikiPage, wikiPage, findViewById(R.id.pageTeams), findViewById(R.id.pageGuide)};
+        int[] tabs = {R.id.tabMap, R.id.tabChars, R.id.tabWeapons, R.id.tabArtifacts, R.id.tabTeams, R.id.tabGuide};
+        String[] kinds = {null, "characters", "weapons", "artifacts", null, null};
+        TextView teamsText = findViewById(R.id.teamsText);
+        EditText uid = findViewById(R.id.uid);
+        uid.setText(prefs.getString("uid", ""));
+        findViewById(R.id.uidGo).setOnClickListener(v -> analyzeUid(uid.getText().toString().trim(), wiki, teamsText));
         for (int i = 0; i < tabs.length; i++) {
             int tab = i;
             findViewById(tabs[i]).setOnClickListener(v -> {
                 for (View pg : pages) pg.setVisibility(View.GONE);
                 pages[tab].setVisibility(View.VISIBLE);
-                if (tab == 1 || tab == 2) wiki.show(tab == 1 ? "characters" : "weapons");
+                if (kinds[tab] != null) wiki.show(kinds[tab]);
+                if (tab == 4 && teamsText.length() == 0) teamsText.setText(metaList(wiki.data()));
             });
         }
         ((TextView) findViewById(R.id.guideText)).setText(Html.fromHtml(WikiPage.asset(this, "guide.html"), Html.FROM_HTML_MODE_COMPACT));
+    }
+
+    static String metaList(org.json.JSONObject w) {
+        StringBuilder b = new StringBuilder("ĐỘI HÌNH META · " + w.optString("metaSource") + "\nNhập UID để xem bạn ráp được đội nào.\n");
+        org.json.JSONArray teams = w.optJSONArray("teams");
+        for (int i = 0; i < teams.length(); i++) {
+            org.json.JSONObject t = teams.optJSONObject(i);
+            b.append("\n").append(t.optString("tier")).append(" · ").append(t.optString("name")).append("\n   ");
+            org.json.JSONArray m = t.optJSONArray("m");
+            for (int j = 0; j < m.length(); j++) b.append(j > 0 ? ", " : "").append(m.optJSONObject(j).optString("n"));
+        }
+        return b.toString();
+    }
+
+    void analyzeUid(String uid, WikiPage wiki, TextView out) {
+        if (!uid.matches("[0-9]{9,10}")) { out.setText("UID phải gồm 9–10 chữ số.\n\n" + metaList(wiki.data())); return; }
+        prefs.edit().putString("uid", uid).apply();
+        out.setText("Đang đọc hồ sơ UID " + uid + " từ Enka.Network…");
+        Net.POOL.execute(() -> {
+            String text;
+            try {
+                org.json.JSONObject body = new org.json.JSONObject(Net.text("https://enka.network/api/uid/" + uid + "/"));
+                org.json.JSONObject p = body.optJSONObject("playerInfo");
+                java.util.Map<Integer, Integer> owned = Teams.ownedFromEnka(body);
+                org.json.JSONObject w = wiki.data();
+                StringBuilder b = new StringBuilder(p.optString("nickname") + " · AR " + p.optInt("level") + " · Cấp thế giới " + p.optInt("worldLevel"));
+                b.append("\nNhân vật trưng bày (").append(owned.size()).append("): ");
+                org.json.JSONArray cs = w.optJSONArray("characters");
+                int n = 0;
+                for (int i = 0; i < cs.length(); i++) {
+                    org.json.JSONObject c = cs.optJSONObject(i);
+                    if (owned.containsKey(c.optInt("id"))) b.append(n++ > 0 ? ", " : "").append(c.optString("n")).append(" Lv").append(owned.get(c.optInt("id")));
+                }
+                b.append("\n(Game chỉ cho xem các nhân vật bạn đặt ở mục Trưng Bày Nhân Vật trong hồ sơ, tối đa 12. Đặt đúng các nhân vật mạnh nhất để gợi ý chính xác hơn.)\n\nĐỘI GỢI Ý  ✅ đủ người · 🟡 thay người cùng nguyên tố · 🔸 thiếu 1 người\n");
+                java.util.List<String> sug = Teams.suggest(w, owned, 10);
+                if (sug.isEmpty()) b.append("\nChưa ráp được đội meta nào: các đội cần có nhân vật chủ lực (người đầu tiên trong đội) và thiếu tối đa 2 người.\n");
+                for (String s : sug) b.append("\n").append(s).append("\n");
+                text = b + "\n" + metaList(w);
+            } catch (Exception e) {
+                String m = String.valueOf(e.getMessage());
+                text = m.contains("400") ? "UID sai định dạng." : m.contains("404") ? "Không tìm thấy UID này."
+                        : m.contains("424") ? "Game đang bảo trì hoặc Enka.Network đang cập nhật, thử lại sau."
+                        : m.contains("429") ? "Hỏi quá nhiều lần, đợi một lát rồi thử lại."
+                        : "Không đọc được hồ sơ: " + m;
+            }
+            String result = text;
+            runOnUiThread(() -> out.setText(result));
+        });
     }
 
     void load() {
