@@ -26,7 +26,9 @@ App có 5 tab (Vũ khí và Thánh di vật nằm chung trong Kho đồ):
 - **Nhân vật / Vũ khí**: chỉ số, thiên phú, cung mệnh, tổng nguyên liệu đột phá và thiên phú; xem được offline. Dữ liệu lấy từ gói [genshin-db](https://www.npmjs.com/package/genshin-db), cập nhật bằng `cd tools && npm install && npm run wiki`, rồi build lại.
 - **Di vật**: 65 bộ thánh di vật, hiệu ứng 2/4 món và tên từng món. Tab Nhân vật/Vũ khí có nút lọc theo nguyên tố/loại vũ khí.
 - **Đội hình**: các đội meta (nguồn và phiên bản ghi trong `tools/meta_teams.json`). Nhập UID để đọc các nhân vật đang trưng bày trong hồ sơ (qua [Enka.Network](https://enka.network)), app xếp hạng đội ráp được, gợi ý thay người cùng nguyên tố. Cập nhật meta: sửa `tools/meta_teams.json` rồi `npm run wiki`. Kiểm tra: `cd android && ./gradlew testDebugUnitTest`.
-- **Cẩm nang**: nên chọn nhân vật nào, đội hình, cơ chế gacha cho người mới (`android/src/main/assets/guide.html`).
+- **Cẩm nang**: nên chọn nhân vật nào, đội hình, cơ chế gacha cho người mới (`android/src/main/assets/guide.txt`).
+
+**Bản đồ nổi trên game:** tab Bản đồ → *Nổi lên game* (`FloatService.java`). Lần đầu cần bật quyền "Hiển thị trên ứng dụng khác". App không đọc vị trí nhân vật, chỉ là cửa sổ bản đồ.
 
 **Tên app:** sửa `android/app_name.txt` rồi build lại (tên dưới biểu tượng ở màn hình chính). Tên hiện ở đầu app đổi được ngay trong app: tab Cẩm nang, nút góc trên phải.
 

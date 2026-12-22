@@ -1,0 +1,32 @@
+# Miễn phí, dùng ngay
+@ Xiangling | Sát thương phụ
+@ Noelle | Khiên, hồi máu
+@ Barbara | Hồi máu
+@ Kaeya | Đóng băng
+@ Collei | Thảo phụ
+@ Amber | Hỏa, cung
+@ Lisa | Lôi, pháp khí
+@ Aether | Đổi nguyên tố
+# 4★ nên săn
+@ Bennett | Hồi máu, buff
+@ Xingqiu | Thủy phụ
+@ Sucrose | Gom quái
+@ Fischl | Lôi phụ
+@ Diona | Khiên
+@ Layla | Khiên
+@ Kuki Shinobu | Hồi máu
+@ Beidou | Lôi phụ
+# 5★ đáng quay
+@ Zhongli | Khiên
+@ Kaedehara Kazuha | Gom quái, buff
+@ Nahida | Thảo phụ
+@ Furina | Buff cả đội
+# Cơ chế quay
+= 90 | lượt chắc chắn có 5★
+= 74 | lượt bắt đầu dễ ra 5★
+= 50% | trúng nhân vật sự kiện
+= 100% | trúng ở lần sau nếu vừa trượt
+# Mỗi ngày
+- Làm ủy thác lấy 60 Nguyên Thạch
+- Dồn tài nguyên cho 4 nhân vật
+- Để dành thánh di vật tới Hạng 40

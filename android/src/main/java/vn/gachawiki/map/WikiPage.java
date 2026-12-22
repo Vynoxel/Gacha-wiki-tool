@@ -1,10 +1,10 @@
 package vn.gachawiki.map;
 
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
 import android.text.Editable;
-import android.text.Html;
 import android.text.SpannableStringBuilder;
 import android.text.TextWatcher;
 import android.view.Gravity;
@@ -19,6 +19,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -128,7 +129,6 @@ final class WikiPage {
         chip = "";
         boolean cast = kind.equals("characters");
         ((TextView) page.findViewById(R.id.wikiTitle)).setText(cast ? "Nhân vật" : "Kho đồ");
-        search.setHint(cast ? "Tìm tên, vùng, 5 sao" : "Tìm tên, 5 sao");
         LinearLayout kinds = page.findViewById(R.id.wikiKinds);
         kinds.setVisibility(cast ? View.GONE : View.VISIBLE);
         kinds.removeAllViews();
@@ -259,7 +259,7 @@ final class WikiPage {
         Ui.append(sub, Ui.stars(o.optInt("r")), Ui.rarityColor(o.optInt("r")));
         String e = Ui.elementColor(o.optString("e")) == 0 ? "" : o.optString("e");
         if (!e.isEmpty()) Ui.append(sub, "   " + e, Ui.elementColor(e));
-        for (String k : new String[]{"w", "rg"}) if (!o.optString(k).isEmpty()) Ui.append(sub, "   " + o.optString(k), Ui.BODY);
+        if (!o.optString("w").isEmpty()) Ui.append(sub, "   " + o.optString("w"), Ui.BODY);
         TextView line = Ui.text(ctx, sub, 13, Ui.BODY, false);
         line.setPadding(0, Ui.dp(ctx, 6), 0, 0);
         who.addView(line);
@@ -345,21 +345,20 @@ final class WikiPage {
                 paragraphs(into, "Cung mệnh", o.optJSONArray("cs"));
                 break;
             case "Nguyên liệu":
-                materials(into, "Đột phá lên cấp 90", o.optJSONArray("m"));
-                materials(into, "Ba thiên phú lên cấp 10", o.optJSONArray("tm"));
+                materials(into, "Lên cấp 90", o.optJSONArray("m"));
+                materials(into, "Thiên phú 10/10/10", o.optJSONArray("tm"));
                 break;
             default:
-                stats(into, "Chỉ số ở cấp 90", o.optString("st"));
-                section(into, "Thông tin");
-                for (String[] k : new String[][]{{"t", "Danh hiệu"}, {"a", "Thuộc"}, {"b", "Sinh nhật"}, {"k", "Cung mệnh"}, {"v", "Ra mắt ở bản"}})
+                stats(into, "Cấp 90", o.optString("st"));
+                section(into, "Hồ sơ");
+                for (String[] k : new String[][]{{"rg", "Vùng"}, {"a", "Thuộc"}, {"b", "Sinh nhật"}, {"v", "Ra mắt"}})
                     if (!o.optString(k[0]).isEmpty()) pair(into, k[1], o.optString(k[0]));
-                prose(into, o.optString("d"), 16);
         }
         if (into.getChildCount() == 0) prose(into, "Chưa có dữ liệu cho mục này.", 8);
     }
 
     static final String[][] PIECES = {{"sands", "Cát"}, {"goblet", "Ly"}, {"circlet", "Nón"}};
-    static final String[][] TALENTS = {{"Burst", "Kỹ Năng Nộ"}, {"Skill", "Kỹ Năng Nguyên Tố"}, {"Normal Attack", "Tấn Công Thường"}};
+    static final String[][] TALENTS = {{"Burst", "Nộ"}, {"Skill", "Kỹ năng"}, {"Normal Attack", "Đánh thường"}};
 
     /** which: index into the builds; only the Traveler has more than one (one per element). */
     void buildTab(JSONObject o, LinearLayout into, int which) {
@@ -382,8 +381,19 @@ final class WikiPage {
         JSONObject b = bd.optJSONArray(which).optJSONObject(1);
 
         section(into, "Thánh di vật");
+        List<View> sets = new ArrayList<>();
         JSONArray a = b.optJSONArray("a");
-        for (int i = 0; a != null && i < a.length(); i++) artifactOption(into, a.optJSONArray(i), i == 0);
+        for (int i = 0; a != null && i < Math.min(4, a.length()); i++) sets.add(setCell(a.optJSONArray(i)));
+        Ui.grid(into, sets, 4, 8, 12);
+
+        section(into, "Vũ khí");
+        List<View> arms = new ArrayList<>();
+        JSONArray w = b.optJSONArray("w");
+        for (int i = 0; w != null && i < Math.min(4, w.length()); i++) {
+            JSONObject x = find("weapons", w.optString(i));
+            if (x != null) arms.add(itemCell(x, x.optString("n"), () -> open(x, "weapons")));
+        }
+        Ui.grid(into, arms, 4, 8, 12);
 
         section(into, "Chỉ số chính");
         LinearLayout ms = new LinearLayout(ctx);
@@ -391,21 +401,14 @@ final class WikiPage {
             LinearLayout c = Ui.column(ctx);
             c.addView(Ui.text(ctx, p[1], 13, Ui.MUTED, false));
             JSONArray v = b.optJSONObject("ms") == null ? null : b.optJSONObject("ms").optJSONArray(p[0]);
-            TextView t = Ui.text(ctx, v == null ? "" : join(v, "\n"), 14, Ui.TEXT, true);
+            TextView t = Ui.text(ctx, v == null ? "" : shortStat(join(v, "\n")), 14, Ui.TEXT, true);
             t.setPadding(0, Ui.dp(ctx, 2), Ui.dp(ctx, 10), 0);
             c.addView(t);
             ms.addView(c, Ui.weight());
         }
         into.addView(ms, Ui.gap(ctx, 10));
-        ranked(into, "Chỉ số phụ, ưu tiên từ trên xuống", b.optJSONArray("ss"));
-
-        section(into, "Vũ khí");
-        JSONArray w = b.optJSONArray("w");
-        for (int i = 0; w != null && i < w.length(); i++) {
-            JSONObject x = find("weapons", w.optString(i));
-            if (x == null) prose(into, w.optString(i), 10);
-            else into.addView(itemRow(x, "weapons", x.optString("st").replace(" (Lv.90)", "")), Ui.gap(ctx, 12));
-        }
+        JSONArray ss = b.optJSONArray("ss");
+        if (ss != null) { section(into, "Chỉ số phụ"); prose(into, shortStat(join(ss, "  ›  ")), 6); }
 
         JSONArray tp = b.optJSONArray("tp"), names = new JSONArray();
         for (int i = 0; tp != null && i < tp.length(); i++) {
@@ -413,49 +416,34 @@ final class WikiPage {
             for (String[] k : TALENTS) if (k[0].equals(x)) x = k[1];
             names.put(x);
         }
-        ranked(into, "Thiên phú nên nâng trước", names);
-        TextView src = Ui.text(ctx, "Theo " + data().optString("buildSource"), 12, Ui.MUTED, false);
-        into.addView(src, Ui.gap(ctx, 24));
+        if (names.length() > 0) { section(into, "Nâng thiên phú"); prose(into, join(names, "  ›  "), 6); }
     }
 
-    /** One set = 4 pieces; several = any two of them, 2 pieces each. The first option also says what the set does. */
-    void artifactOption(LinearLayout into, JSONArray opt, boolean best) {
-        if (opt.length() == 1) {
-            JSONObject x = find("artifacts", opt.optString(0));
-            if (x == null) prose(into, opt.optString(0), 12);
-            else into.addView(itemRow(x, "artifacts", best ? x.optString("ef4") : "4 món"), Ui.gap(ctx, 12));
-            return;
-        }
-        LinearLayout r = Ui.row(ctx);
-        List<String> names = new ArrayList<>();
-        int pics = 0;
-        for (int i = 0; i < opt.length(); i++) {
-            JSONObject x = find("artifacts", opt.optString(i));
-            names.add(opt.optString(i));
-            if (x == null || ++pics > 2) continue;
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(ctx, 26), Ui.dp(ctx, 26));
-            p.rightMargin = Ui.dp(ctx, pics == 2 ? 14 : 4);
-            r.addView(Ui.picture(ctx, icons, x.optString("i"), 0, 7), p);
-        }
-        if (pics == 1) ((LinearLayout.LayoutParams) r.getChildAt(0).getLayoutParams()).rightMargin = Ui.dp(ctx, 44);
-        LinearLayout t = Ui.column(ctx);
-        t.addView(Ui.text(ctx, "Ghép 2 + 2 món", 15, Ui.TEXT, true));
-        t.addView(Ui.text(ctx, String.join(", ", names), 13, Ui.MUTED, false));
-        r.addView(t, Ui.weight());
-        into.addView(r, Ui.gap(ctx, 12));
+    /** Stat names as players say them. */
+    static String shortStat(String s) {
+        return s.replace("Hiệu Quả Nạp Nguyên Tố", "Nạp").replace("Tinh Thông Nguyên Tố", "Tinh thông").replace("Tỷ Lệ Bạo Kích", "Tỷ lệ bạo")
+                .replace("ST Bạo Kích", "ST bạo").replace("Tăng ST Nguyên Tố", "ST").replace("Tấn Công%", "Tấn công %");
     }
 
-    /** Picture, name, note; opens the entry. */
-    View itemRow(JSONObject x, String kind, String note) {
-        LinearLayout r = Ui.row(ctx);
-        r.addView(Ui.picture(ctx, icons, x.optString("i"), 0, 12), new LinearLayout.LayoutParams(Ui.dp(ctx, 56), Ui.dp(ctx, 56)));
-        LinearLayout t = Ui.column(ctx);
-        t.setPadding(Ui.dp(ctx, 14), 0, 0, 0);
-        t.addView(Ui.text(ctx, x.optString("n"), 15, Ui.TEXT, true));
-        if (!note.isEmpty()) t.addView(Ui.text(ctx, note, 13, Ui.MUTED, false));
-        r.addView(t, Ui.weight());
-        r.setOnClickListener(v -> open(x, kind));
-        return r;
+    /** One set = 4 pieces; several = any two of them, 2 pieces each, listed on tap. */
+    View setCell(JSONArray opt) {
+        JSONObject first = null;
+        for (int i = 0; i < opt.length() && first == null; i++) first = find("artifacts", opt.optString(i));
+        JSONObject x = first;
+        if (opt.length() == 1 && x != null) return itemCell(x, x.optString("n"), () -> open(x, "artifacts"));
+        return itemCell(x == null ? new JSONObject() : x, "Ghép 2 + 2", () -> new AlertDialog.Builder(ctx)
+                .setTitle("Chọn 2 bộ").setItems(join(opt, "\n").split("\n"), null).setPositiveButton("Đóng", null).show());
+    }
+
+    View itemCell(JSONObject x, String name, Runnable click) {
+        LinearLayout c = Ui.column(ctx);
+        c.addView(Ui.picture(ctx, icons, x.optString("i"), 0, 12));
+        TextView n = Ui.text(ctx, name, 11, Ui.BODY, false);
+        n.setMaxLines(2);
+        n.setPadding(0, Ui.dp(ctx, 5), 0, 0);
+        c.addView(n);
+        c.setOnClickListener(v -> click.run());
+        return c;
     }
 
     void teamsTab(JSONObject o, LinearLayout into) {
@@ -469,7 +457,6 @@ final class WikiPage {
             }
             into.addView(faces(slots, true), Ui.gap(ctx, i == 0 ? 8 : 24));
         }
-        if (tt != null) prose(into, "Dấu ✓ là nhân vật bạn đã có.", 20);
     }
 
     /** Four portraits with names. Empty places are dimmed; stand-ins say who they replace. */
@@ -500,33 +487,26 @@ final class WikiPage {
     void renderTeams(LinearLayout into, Map<Integer, Integer> roster, String note, int noteColor) {
         into.removeAllViews();
         if (!note.isEmpty()) into.addView(Ui.text(ctx, note, 14, noteColor, false), Ui.gap(ctx, 14));
-        section(into, "Đội bạn ráp được");
-        List<Teams.Team> mine = roster.isEmpty() ? new ArrayList<>() : Teams.suggest(data(), roster, 12);
-        if (roster.isEmpty()) prose(into, "Nhập UID để lấy các nhân vật đang trưng bày, hoặc vào từng nhân vật và bấm \"Tôi có\".", 4);
-        else if (mine.isEmpty()) prose(into, "Với " + roster.size() + " nhân vật hiện tại thì chưa ráp được đội nào. Đánh dấu thêm nhân vật bạn có nhé.", 4);
-        else prose(into, "Chọn từ " + roster.size() + " nhân vật bạn có.", 2);
-        for (Teams.Team t : mine) {
-            LinearLayout head = Ui.row(ctx);
-            head.addView(Ui.text(ctx, "Đội " + (t.slots.get(0).id == Teams.TRAVELER_A || t.slots.get(0).id == Teams.TRAVELER_B ? "Nhà Lữ Hành" : character(t.slots.get(0).id).optString("n")), 15, Ui.TEXT, true), Ui.weight());
-            head.addView(Ui.text(ctx, t.missing > 0 ? "Thiếu 1 người" : t.subs > 0 ? "Thay " + t.subs + " người" : "Đủ đội", 13,
-                    t.missing > 0 ? Ui.RED : t.subs > 0 ? Ui.MUTED : Ui.GREEN, true));
-            into.addView(head, Ui.gap(ctx, 20));
-            into.addView(faces(t.slots, false), Ui.gap(ctx, 8));
+        if (roster.isEmpty()) prose(into, "Nhập UID để xem đội của bạn", 4);
+        String title = "";
+        for (Teams.Team t : Teams.suggest(data(), roster, 12)) {
+            String s = t.missing > 0 ? "Thiếu 1 người" : t.subs > 0 ? "Thay người" : "Đủ đội";
+            if (!s.equals(title)) section(into, title = s); // suggest() is already ordered this way
+            into.addView(faces(t.slots, false), Ui.gap(ctx, 14));
         }
-        section(into, "Mạnh nhất hiện tại");
-        prose(into, "Hạng SS, theo " + data().optString("metaSource"), 2);
-        for (Teams.Team t : Teams.all(data(), "SS")) into.addView(faces(t.slots, true), Ui.gap(ctx, 18));
-        section(into, "Dễ ráp cho người mới");
-        for (Teams.Team t : Teams.all(data(), "B")) into.addView(faces(t.slots, true), Ui.gap(ctx, 16));
+        section(into, "Mạnh nhất bản này");
+        for (Teams.Team t : Teams.all(data(), "SS")) into.addView(faces(t.slots, true), Ui.gap(ctx, 14));
+        section(into, "Toàn 4★");
+        for (Teams.Team t : Teams.all(data(), "B")) into.addView(faces(t.slots, true), Ui.gap(ctx, 14));
     }
 
     /** Weapon or artifact page. */
     void itemContent(JSONObject o, LinearLayout into) {
-        if (!o.optString("w").isEmpty()) stats(into, "Chỉ số ở cấp cao nhất", o.optString("st").replaceAll(" \\(Lv\\.\\d+\\)$", ""));
-        for (String[] k : new String[][]{{"ef1", "Hiệu ứng 1 món"}, {"ef2", "Hiệu ứng 2 món"}, {"ef4", "Hiệu ứng 4 món"}})
+        if (!o.optString("w").isEmpty()) stats(into, "Cấp tối đa", o.optString("st").replaceAll(" \\(Lv\\.\\d+\\)$", ""));
+        for (String[] k : new String[][]{{"ef1", "1 món"}, {"ef2", "2 món"}, {"ef4", "4 món"}})
             if (!o.optString(k[0]).isEmpty()) { section(into, k[1]); prose(into, o.optString(k[0]), 6); }
         JSONArray ef = o.optJSONArray("ef");
-        if (ef != null) { section(into, ef.optString(0)); prose(into, ef.optString(1), 6); prose(into, "Ở tinh luyện 1", 4); }
+        if (ef != null) { section(into, ef.optString(0)); prose(into, ef.optString(1), 6); }
         JSONArray who = o.optJSONArray("who");
         if (who != null) {
             section(into, "Hợp nhất với");
@@ -544,13 +524,7 @@ final class WikiPage {
             }
             Ui.grid(into, cells, 4, 8, 12);
         }
-        materials(into, "Nguyên liệu đột phá", o.optJSONArray("m"));
-        JSONArray pc = o.optJSONArray("pc");
-        if (pc != null) {
-            section(into, "Các món");
-            for (int i = 0; i < pc.length(); i++) pair(into, pc.optJSONArray(i).optString(0), pc.optJSONArray(i).optString(1));
-        }
-        prose(into, o.optString("d"), 24);
+        materials(into, "Nguyên liệu", o.optJSONArray("m"));
     }
 
     // ---- Mảnh dùng chung -------------------------------------------------------------------------------
@@ -569,17 +543,6 @@ final class WikiPage {
         r.addView(Ui.text(ctx, k, 14, Ui.MUTED, false), new LinearLayout.LayoutParams(Ui.dp(ctx, 128), Ui.WRAP));
         r.addView(Ui.text(ctx, v, 14, Ui.TEXT, false), Ui.weight());
         into.addView(r, Ui.gap(ctx, 10));
-    }
-
-    void ranked(LinearLayout into, String title, JSONArray v) {
-        if (v == null || v.length() == 0) return;
-        section(into, title);
-        for (int i = 0; i < v.length(); i++) {
-            LinearLayout r = new LinearLayout(ctx);
-            r.addView(Ui.text(ctx, String.valueOf(i + 1), 14, Ui.MUTED, true), new LinearLayout.LayoutParams(Ui.dp(ctx, 24), Ui.WRAP));
-            r.addView(Ui.text(ctx, v.optString(i), 14, Ui.TEXT, false), Ui.weight());
-            into.addView(r, Ui.gap(ctx, 6));
-        }
     }
 
     static final Pattern STAT = Pattern.compile("^(.*?)\\s+([\\d.,]+%?)$");
@@ -606,23 +569,30 @@ final class WikiPage {
             String n = m.optJSONArray(i).optString(0);
             LinearLayout c = Ui.column(ctx);
             c.addView(Ui.picture(ctx, icons, data().optJSONObject("matIcon").optString(n), 0, 12));
-            TextView q = Ui.text(ctx, String.format(Locale.GERMANY, "%,d", m.optJSONArray(i).optLong(1)), 14, Ui.TEXT, true);
-            q.setPadding(0, Ui.dp(ctx, 5), 0, 0);
-            c.addView(q);
-            TextView t = Ui.text(ctx, n, 11, Ui.MUTED, false);
-            t.setMaxLines(2);
-            c.addView(t);
+            long q = m.optJSONArray(i).optLong(1);
+            c.addView(Ui.text(ctx, q >= 1000000 ? String.format(Locale.GERMANY, "%.1fM", q / 1e6) : q >= 10000 ? q / 1000 + "K" : String.valueOf(q), 14, Ui.TEXT, true), Ui.gap(ctx, 4));
+            c.setContentDescription(n);
+            c.setOnClickListener(v -> Toast.makeText(ctx, n, Toast.LENGTH_SHORT).show());
             cells.add(c);
         }
-        Ui.grid(into, cells, 4, 10, 14);
+        Ui.grid(into, cells, 5, 8, 12);
     }
 
     void paragraphs(LinearLayout into, String title, JSONArray a) {
         if (a == null || a.length() == 0) return;
         section(into, title);
-        for (int i = 0; i < a.length(); i++) {
-            into.addView(Ui.text(ctx, a.optJSONArray(i).optString(0), 15, Ui.TEXT, true), Ui.gap(ctx, i == 0 ? 10 : 20));
-            prose(into, a.optJSONArray(i).optString(1).trim(), 4);
+        for (int i = 0; i < a.length(); i++) { // names only; tap one to read it
+            TextView n = Ui.text(ctx, a.optJSONArray(i).optString(0), 15, Ui.TEXT, false);
+            n.setGravity(Gravity.CENTER_VERTICAL);
+            n.setMinHeight(Ui.dp(ctx, 48));
+            n.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_expand, 0);
+            into.addView(n);
+            TextView d = Ui.text(ctx, a.optJSONArray(i).optString(1).trim(), 14, Ui.MUTED, false);
+            d.setLineSpacing(Ui.dp(ctx, 3), 1);
+            d.setPadding(0, 0, 0, Ui.dp(ctx, 12));
+            d.setVisibility(View.GONE);
+            into.addView(d);
+            n.setOnClickListener(v -> d.setVisibility(d.getVisibility() == View.GONE ? View.VISIBLE : View.GONE));
         }
     }
 
@@ -634,44 +604,35 @@ final class WikiPage {
 
     // ---- Cẩm nang --------------------------------------------------------------------------------------
 
-    /** guide.html, one element per line: h3 = heading, li / p = text. Characters it names get their portrait. */
-    void guide(LinearLayout into, String html) {
-        for (String l : html.split("\n")) {
-            if (l.startsWith("<h3>")) { section(into, l.replaceAll("<[^>]+>", "")); continue; }
-            if (!l.startsWith("<li>") && !l.startsWith("<p>")) continue;
-            List<JSONObject> cast = l.startsWith("<li>") ? castIn(l) : new ArrayList<>();
-            TextView t = Ui.text(ctx, Html.fromHtml(l.replaceAll("</?(li|p)>", ""), Html.FROM_HTML_MODE_COMPACT), 15, Ui.BODY, false);
-            t.setLineSpacing(Ui.dp(ctx, 4), 1);
-            LinearLayout r = new LinearLayout(ctx);
-            if (!cast.isEmpty()) {
-                for (JSONObject c : cast) {
-                    LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(Ui.dp(ctx, 56), Ui.WRAP);
-                    p.rightMargin = Ui.dp(ctx, cast.size() == 1 ? 14 : 8);
-                    View v = portrait(c, 12, true);
-                    v.setOnClickListener(x -> open(c, "characters"));
-                    r.addView(v, p);
+    /** guide.txt, one item per line: "# heading", "@ character | role", "= number | meaning", "- line". */
+    void guide(LinearLayout into, String text) {
+        List<View> cells = new ArrayList<>();
+        int columns = 4;
+        for (String l : (text.trim() + "\n#").split("\n")) { // the extra "#" flushes the last grid
+            String[] p = l.substring(1).trim().split(" \\| ");
+            if (l.startsWith("#")) {
+                Ui.grid(into, cells, columns, columns == 4 ? 8 : 12, 14);
+                cells.clear();
+                if (!p[0].isEmpty()) section(into, p[0]);
+            } else if (l.startsWith("-")) {
+                into.addView(Ui.text(ctx, p[0], 15, Ui.BODY, false), Ui.gap(ctx, 10));
+            } else {
+                boolean face = l.startsWith("@");
+                columns = face ? 4 : 2;
+                LinearLayout c = Ui.column(ctx);
+                if (face) {
+                    JSONObject o = find("characters", p[0]);
+                    c.addView(portrait(o, 14, true));
+                    c.setContentDescription(p[0]);
+                    c.setOnClickListener(v -> open(o, "characters"));
+                    c.addView(Ui.text(ctx, p[1], 12, Ui.BODY, false), Ui.gap(ctx, 6));
+                } else {
+                    c.addView(Ui.text(ctx, p[0], 30, Ui.TEXT, true));
+                    c.addView(Ui.text(ctx, p[1], 13, Ui.MUTED, false));
                 }
-                into.addView(r, Ui.gap(ctx, 18));
+                cells.add(c);
             }
-            if (cast.size() == 1) r.addView(t, Ui.weight()); // one face: beside its text
-            else into.addView(t, Ui.gap(ctx, cast.isEmpty() ? 14 : 8));
         }
-    }
-
-    /** Characters in bold if any, else every character named; in text order, at most 5. */
-    List<JSONObject> castIn(String html) {
-        StringBuilder bold = new StringBuilder();
-        for (Matcher m = Pattern.compile("<b>(.*?)</b>").matcher(html); m.find(); ) bold.append(m.group(1)).append(" | ");
-        for (String text : new String[]{bold.toString().replace("Nhà Lữ Hành", "Aether"), html.replace("Nhà Lữ Hành", "Aether")}) {
-            Map<Integer, JSONObject> at = new java.util.TreeMap<>();
-            JSONArray cs = data().optJSONArray("characters");
-            for (int i = 0; i < cs.length(); i++) {
-                Matcher m = Pattern.compile("(?<!\\p{L})" + Pattern.quote(cs.optJSONObject(i).optString("n")) + "(?!\\p{L})").matcher(text);
-                if (m.find()) at.put(m.start(), cs.optJSONObject(i));
-            }
-            List<JSONObject> out = new ArrayList<>(at.values());
-            if (!out.isEmpty()) return out.subList(0, Math.min(5, out.size()));
-        }
-        return new ArrayList<>();
+        prose(into, "Dữ liệu: HoYoLAB, genshin-db, genshin-builds.com, Enka.Network", 36);
     }
 }

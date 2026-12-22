@@ -118,7 +118,7 @@ public class ShotTest {
     @Test public void guide() throws Exception {
         View root = screen(4);
         ((TextView) root.findViewById(R.id.appTitle)).setText("Cẩm Nang Teyvat");
-        wikiPage(root).guide(root.findViewById(R.id.guide), new String(Files.readAllBytes(Paths.get("src/main/assets/guide.html")), "UTF-8"));
+        wikiPage(root).guide(root.findViewById(R.id.guide), new String(Files.readAllBytes(Paths.get("src/main/assets/guide.txt")), "UTF-8"));
         paparazzi.snapshot(root, "guide", 0);
     }
 
@@ -141,7 +141,7 @@ public class ShotTest {
         m.offY = 15200;
         ((TextView) root.findViewById(R.id.mapPicker)).setText("Teyvat  ▾");
         ((TextView) root.findViewById(R.id.status)).setText("Đang hiện 2 mục");
-        for (int i = 0; i < d.groups.size(); i++) ((LinearLayout) root.findViewById(R.id.groups)).addView(Ui.choice(c, d.groups.get(i).name, i == 1, 0));
+        for (int i = 0; i < d.groups.size(); i++) ((LinearLayout) root.findViewById(R.id.groups)).addView(MainActivity.groupTab(c, d.groups.get(i), icons, i == 1));
         ((android.widget.GridView) root.findViewById(R.id.list)).setAdapter(new android.widget.BaseAdapter() {
             public int getCount() { return g.labels.size(); }
             public Object getItem(int i) { return i; }
@@ -149,5 +149,24 @@ public class ShotTest {
             public View getView(int i, View v, android.view.ViewGroup p) { return MainActivity.labelCell(c, g.labels.get(i), icons, i < 2, i == 0 ? 12 : 0); }
         });
         paparazzi.snapshot(root, "map", 0);
+
+        // the floating window, at its real size, map side then icon side
+        MapView f = new MapView(c, null);
+        f.data = d;
+        f.tiles = m.tiles;
+        f.icons = icons;
+        f.shown.addAll(m.shown);
+        f.scale = 1 / 3f;
+        f.offX = 23000;
+        f.offY = 15600;
+        android.widget.FrameLayout screen = new android.widget.FrameLayout(c);
+        View panel = FloatService.panel(c, f, null, null, () -> { }, () -> { });
+        screen.setBackgroundColor(0xFF5B7F55);
+        screen.addView(panel, new android.widget.FrameLayout.LayoutParams(Ui.dp(c, 300), Ui.dp(c, 220)));
+        paparazzi.snapshot(screen, "float", 0);
+        ((android.view.ViewGroup) ((android.view.ViewGroup) panel).getChildAt(0)).getChildAt(1).performClick();
+        paparazzi.snapshot(screen, "floatpick", 0);
     }
+
+    @Test public void skills() throws Exception { detail("characters", "Furina", "Kỹ năng", "skills"); }
 }

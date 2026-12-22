@@ -3,8 +3,11 @@ package vn.gachawiki.map;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputFilter;
 import android.text.TextWatcher;
@@ -13,11 +16,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import org.json.JSONObject;
 
@@ -40,12 +45,13 @@ public class MainActivity extends Activity {
     TextView status, appTitle;
     SharedPreferences prefs;
     Net.Images icons;
-    final Set<String> done = new HashSet<>(); // collected point ids
+    static final Set<String> done = new HashSet<>(); // collected point ids; one set for the app and the floating map
     final List<MapData.Label> cells = new ArrayList<>(); // what the map sheet lists now
     String query = "";
     int mapIndex = 0, group = 0, loadSeq = 0; // loadSeq drops results of a map the user already switched away from
     WikiPage wiki;
     LinearLayout teamsList;
+    boolean wantFloat; // waiting for the overlay permission
 
     final BaseAdapter adapter = new BaseAdapter() {
         public int getCount() { return cells.size(); }
@@ -77,7 +83,7 @@ public class MainActivity extends Activity {
         map.tiles = new Net.Images(heapKb / 4, 0);
         map.icons = icons;
         map.done = done;
-        map.onTap = this::showPoint;
+        map.onTap = p -> { toggleDone(this, p); map.invalidate(); adapter.notifyDataSetChanged(); };
         status = findViewById(R.id.status);
         View panel = findViewById(R.id.panel), chevron = findViewById(R.id.chevron);
         findViewById(R.id.toggle).setOnClickListener(v -> {
@@ -121,8 +127,39 @@ public class MainActivity extends Activity {
         appTitle = findViewById(R.id.appTitle);
         appTitle.setText(appName());
         findViewById(R.id.settings).setOnClickListener(v -> settings());
+        findViewById(R.id.floatGo).setOnClickListener(v -> floatMap());
         buildNav();
         load();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        map.invalidate(); // points may have been ticked in the floating map
+        adapter.notifyDataSetChanged();
+        if (wantFloat && Settings.canDrawOverlays(this)) floatMap();
+        wantFloat = false;
+    }
+
+    /** Hand the current view to FloatService, then go to the game. Asks for the overlay permission the first time. */
+    void floatMap() {
+        if (data == null) return;
+        if (!Settings.canDrawOverlays(this)) {
+            wantFloat = true;
+            Toast.makeText(this, "Bật quyền cho " + getString(R.string.app_name) + " rồi quay lại", Toast.LENGTH_LONG).show();
+            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName())));
+            return;
+        }
+        FloatService.data = data;
+        FloatService.shown = new HashSet<>(map.shown);
+        FloatService.tiles = map.tiles;
+        FloatService.icons = icons;
+        FloatService.hideDone = map.hideDone;
+        FloatService.scale = map.scale;
+        FloatService.centerX = map.offX + map.getWidth() / map.scale / 2;
+        FloatService.centerY = map.offY + (map.getHeight() - findViewById(R.id.sheet).getHeight()) / map.scale / 2;
+        startForegroundService(new Intent(this, FloatService.class));
+        Intent game = getPackageManager().getLaunchIntentForPackage("com.miHoYo.GenshinImpact");
+        if (game != null) startActivity(game); else moveTaskToBack(true);
     }
 
     String appName() { return prefs.getString("title", getString(R.string.app_name)); }
@@ -136,7 +173,6 @@ public class MainActivity extends Activity {
         LinearLayout box = Ui.column(this);
         box.setPadding(Ui.dp(this, 20), Ui.dp(this, 8), Ui.dp(this, 20), 0);
         box.addView(name);
-        box.addView(Ui.text(this, "Tên dưới biểu tượng ngoài màn hình chính chỉ đổi được khi build lại app.", 13, Ui.MUTED, false), Ui.gap(this, 8));
         new AlertDialog.Builder(this)
                 .setTitle("Đổi tên app")
                 .setView(box)
@@ -162,7 +198,7 @@ public class MainActivity extends Activity {
                 if (tab == 3) wiki.show("weapons");
                 if (tab == 2 && teamsList.getChildCount() == 0) renderTeams("", 0);
                 LinearLayout guide = findViewById(R.id.guide);
-                if (tab == 4 && guide.getChildCount() == 0) wiki.guide(guide, WikiPage.asset(this, "guide.html"));
+                if (tab == 4 && guide.getChildCount() == 0) wiki.guide(guide, WikiPage.asset(this, "guide.txt"));
             });
             nav.addView(item, new LinearLayout.LayoutParams(0, Ui.FILL, 1));
         }
@@ -219,8 +255,8 @@ public class MainActivity extends Activity {
                     }
                     e.apply();
                     saveOwned();
-                    renderTeams(shown.isEmpty() ? who + " chưa trưng bày nhân vật nào trong hồ sơ game."
-                            : "Đã thêm " + shown.size() + " nhân vật trưng bày của " + who + ". Nhân vật khác thì bấm \"Tôi có\" ở trang của họ.", Ui.BODY);
+                    renderTeams(shown.isEmpty() ? who + " chưa trưng bày nhân vật nào"
+                            : "Đã thêm " + shown.size() + " nhân vật của " + who, Ui.BODY);
                 });
             } catch (Exception e) {
                 String m = String.valueOf(e.getMessage());
@@ -274,7 +310,7 @@ public class MainActivity extends Activity {
             for (int i = 0; i < data.groups.size(); i++) {
                 int n = i;
                 MapData.Group g = data.groups.get(i);
-                View c = Ui.choice(this, g.name, query.isEmpty() && i == group, 0);
+                View c = groupTab(this, g, icons, query.isEmpty() && i == group);
                 c.setOnClickListener(v -> {
                     group = n;
                     ((EditText) findViewById(R.id.search)).setText(""); // also refreshes
@@ -295,33 +331,41 @@ public class MainActivity extends Activity {
         ImageView img = new ImageView(c);
         img.setAlpha(on ? 1f : 0.75f);
         Ui.load(img, icons, l.icon);
-        col.addView(img, new LinearLayout.LayoutParams(Ui.dp(c, 44), Ui.dp(c, 44)));
+        FrameLayout top = new FrameLayout(c);
+        top.addView(img, new FrameLayout.LayoutParams(Ui.dp(c, 44), Ui.dp(c, 44), Gravity.CENTER_HORIZONTAL));
+        if (got > 0) top.addView(Ui.text(c, got + "/" + l.points.size(), 10, got == l.points.size() ? Ui.GREEN : Ui.TEXT, true),
+                new FrameLayout.LayoutParams(Ui.WRAP, Ui.WRAP, Gravity.END | Gravity.TOP));
+        col.addView(top, new LinearLayout.LayoutParams(Ui.FILL, Ui.WRAP));
         TextView n = Ui.text(c, l.name, 11, on ? Ui.TEXT : Ui.BODY, on);
         n.setLines(2);
-        n.setEllipsize(android.text.TextUtils.TruncateAt.END);
         n.setGravity(Gravity.CENTER_HORIZONTAL);
         n.setPadding(0, Ui.dp(c, 4), 0, 0);
         col.addView(n, new LinearLayout.LayoutParams(Ui.FILL, Ui.WRAP));
-        int all = l.points.size();
-        TextView count = Ui.text(c, got == 0 ? String.valueOf(all) : got + "/" + all, 11, got == all ? Ui.GREEN : Ui.MUTED, false);
-        count.setGravity(Gravity.CENTER_HORIZONTAL);
-        col.addView(count);
         return col;
     }
 
-    void showPoint(MapData.Pt p) {
+    static void toggleDone(Context c, MapData.Pt p) {
         String id = String.valueOf(p.id);
-        boolean isDone = done.contains(id);
-        new AlertDialog.Builder(this)
-                .setTitle(p.label.name)
-                .setMessage(isDone ? "Bạn đã nhặt điểm này." : "Bạn chưa nhặt điểm này.")
-                .setPositiveButton(isDone ? "Bỏ đánh dấu" : "Đã nhặt", (d, w) -> {
-                    if (isDone) done.remove(id); else done.add(id);
-                    prefs.edit().putStringSet("done", new HashSet<>(done)).apply(); // must store a copy
-                    map.invalidate();
-                    adapter.notifyDataSetChanged();
-                })
-                .setNegativeButton("Đóng", null)
-                .show();
+        if (!done.remove(id)) done.add(id);
+        c.getSharedPreferences("map", MODE_PRIVATE).edit().putStringSet("done", new HashSet<>(done)).apply(); // must store a copy
+    }
+
+    /** A group is its first icon; only the open one spells out its name. */
+    static View groupTab(Context c, MapData.Group g, Net.Images icons, boolean on) {
+        LinearLayout r = Ui.row(c);
+        ImageView img = new ImageView(c);
+        Ui.load(img, icons, g.labels.get(0).icon);
+        img.setAlpha(on ? 1f : 0.6f);
+        r.addView(img, new LinearLayout.LayoutParams(Ui.dp(c, 28), Ui.dp(c, 28)));
+        r.setPadding(Ui.dp(c, 9), Ui.dp(c, 6), Ui.dp(c, 9), Ui.dp(c, 6));
+        if (on) {
+            TextView t = Ui.text(c, g.name, 14, Ui.TEXT, true);
+            t.setPadding(Ui.dp(c, 8), 0, Ui.dp(c, 4), 0);
+            r.addView(t);
+            r.setBackground(Ui.round(c, Ui.SURFACE2, 20));
+        }
+        r.setContentDescription(g.name);
+        r.setSelected(on);
+        return r;
     }
 }

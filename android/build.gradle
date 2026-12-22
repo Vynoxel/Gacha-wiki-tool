@@ -10,8 +10,8 @@ android {
         applicationId 'vn.gachawiki.map'
         minSdk 26  // adaptive icon only, no PNG icons needed
         targetSdk 35
-        versionCode 3
-        versionName '3.0'
+        versionCode 4
+        versionName '3.1'
         // home-screen name: edit app_name.txt (UTF-8), or build with -PappName="..." from a UTF-8 terminal
         def nameFile = file('app_name.txt')
         resValue 'string', 'app_name', (project.findProperty('appName') ?: (nameFile.exists() ? nameFile.getText('UTF-8').trim() : 'Cẩm Nang Teyvat'))
@@ -19,10 +19,13 @@ android {
     }
     // offline pack from tools/build_offline.py; the app still works without it, just online-only
     sourceSets.main.assets.srcDirs += 'offline-assets'
+    testOptions.unitTests.includeAndroidResources = true
+    testOptions.unitTests.all { forkEvery = 1; maxParallelForks = 2 } // Paparazzi and Robolectric cannot share a JVM
     testOptions.unitTests.returnDefaultValues = true // Net's Handler touches android.os stubs at class load
 }
 
 dependencies {
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1' // runs the real Activity and Service
     testImplementation 'org.json:json:20240303' // android.jar's org.json is a stub in local unit tests
 }
