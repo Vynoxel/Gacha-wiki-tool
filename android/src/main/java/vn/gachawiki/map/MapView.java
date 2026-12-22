@@ -25,11 +25,15 @@ public class MapView extends View {
     boolean hideDone;
     Consumer<MapData.Pt> onTap = p -> { };
 
+    float meX = Float.NaN, meY; // the player, when known
+    boolean follow; // keep the player in the middle until the map is dragged
+
     float scale = 1 / 16f, offX, offY; // screen px per map px; map px at the view's top-left
     final float iconPx = 28 * getResources().getDisplayMetrics().density;
     final Paint tilePaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     final Paint iconPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
     final Paint dotPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    final Paint mePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     final RectF rect = new RectF();
     final Runnable redraw = this::invalidate;
 
@@ -39,6 +43,7 @@ public class MapView extends View {
     final GestureDetector gestures = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
         @Override public boolean onDown(MotionEvent e) { return true; }
         @Override public boolean onScroll(MotionEvent a, MotionEvent b, float dx, float dy) {
+            follow = false;
             offX += dx / scale; offY += dy / scale; invalidate(); return true;
         }
         @Override public boolean onDoubleTap(MotionEvent e) { zoomAt(2, e.getX(), e.getY()); return true; }
@@ -109,6 +114,28 @@ public class MapView extends View {
                 c.drawBitmap(icon, null, rect, iconPaint);
             }
         }
+        if (!Float.isNaN(meX)) {
+            float x = (meX - offX) * scale, y = (meY - offY) * scale, r = iconPx / 4;
+            mePaint.setColor(0x55FFFFFF);
+            c.drawCircle(x, y, r * 2.2f, mePaint);
+            mePaint.setColor(Color.WHITE);
+            c.drawCircle(x, y, r * 1.35f, mePaint);
+            mePaint.setColor(0xFF1E88FF);
+            c.drawCircle(x, y, r, mePaint);
+        }
+    }
+
+    void setMe(float x, float y) {
+        meX = x;
+        meY = y;
+        if (follow) center(x, y);
+        invalidate();
+    }
+
+    void center(float x, float y) {
+        offX = x - getWidth() / scale / 2;
+        offY = y - getHeight() / scale / 2;
+        invalidate();
     }
 
     /** 20dp zoomed out to 34dp zoomed in. */

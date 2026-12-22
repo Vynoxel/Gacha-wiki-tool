@@ -94,6 +94,7 @@ def main():
     wiki = json.load(open(os.path.join(HERE, "..", "android", "src", "main", "assets", "wiki.json"), encoding="utf-8"))
     urls += [o["i"] for kind in ("characters", "weapons", "artifacts") for o in wiki[kind]]
     urls += wiki["matIcon"].values()
+    urls += [o["i"].replace("_4.png", "_%d.png" % n) for o in wiki["artifacts"] for n in (1, 2, 3, 5)]  # the other pieces, for "Của tôi"
     splash = [o["i"].replace("UI_AvatarIcon_", "UI_Gacha_AvatarImg_") for o in wiki["characters"]]  # as WikiPage.splash()
     urls = list(dict.fromkeys(urls + splash))
 

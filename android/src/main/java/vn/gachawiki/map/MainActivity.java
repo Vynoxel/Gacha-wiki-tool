@@ -120,6 +120,11 @@ public class MainActivity extends Activity {
         wiki.owned.addAll(prefs.getStringSet("owned", new HashSet<>()));
         wiki.onOwnedChanged = () -> { saveOwned(); renderTeams("", 0); };
         teamsList = findViewById(R.id.teamsList);
+        try {
+            if (prefs.contains("profile")) wiki.setProfile(new JSONObject(prefs.getString("profile", "")));
+        } catch (org.json.JSONException e) {
+            prefs.edit().remove("profile").apply();
+        }
         EditText uid = findViewById(R.id.uid);
         uid.setText(prefs.getString("uid", ""));
         findViewById(R.id.uidGo).setOnClickListener(v -> analyzeUid(uid.getText().toString().trim()));
@@ -248,7 +253,8 @@ public class MainActivity extends Activity {
                 Map<Integer, Integer> shown = Teams.ownedFromEnka(body);
                 String who = body.getJSONObject("playerInfo").optString("nickname");
                 runOnUiThread(() -> {
-                    SharedPreferences.Editor e = prefs.edit();
+                    SharedPreferences.Editor e = prefs.edit().putString("profile", body.toString());
+                    wiki.setProfile(body);
                     for (Map.Entry<Integer, Integer> x : shown.entrySet()) {
                         wiki.owned.add(String.valueOf(x.getKey()));
                         e.putInt("lv" + x.getKey(), x.getValue());
@@ -256,7 +262,7 @@ public class MainActivity extends Activity {
                     e.apply();
                     saveOwned();
                     renderTeams(shown.isEmpty() ? who + " chưa trưng bày nhân vật nào"
-                            : "Đã thêm " + shown.size() + " nhân vật của " + who, Ui.BODY);
+                            : "", Ui.BODY);
                 });
             } catch (Exception e) {
                 String m = String.valueOf(e.getMessage());

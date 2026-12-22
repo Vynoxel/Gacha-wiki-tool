@@ -74,7 +74,7 @@
                     <EditText android:id="@+id/uid" style="@style/Search" android:layout_width="0dp" android:layout_weight="1"
                         android:drawableStart="@null" android:hint="UID" android:inputType="number" android:maxLength="10" />
                     <Button android:id="@+id/uidGo" android:layout_width="wrap_content" android:layout_height="46dp" android:layout_marginStart="8dp"
-                        android:background="@drawable/btn_solid" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="Xem đội"
+                        android:background="@drawable/btn_solid" android:paddingStart="20dp" android:paddingEnd="20dp" android:text="Xem"
                         android:textAllCaps="false" android:textStyle="bold" android:textColor="@color/bg" android:textSize="15sp" android:stateListAnimator="@null" />
                 </LinearLayout>
                 <LinearLayout android:id="@+id/teamsList" android:layout_width="match_parent" android:layout_height="wrap_content"

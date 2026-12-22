@@ -160,12 +160,29 @@ public class ShotTest {
         f.offX = 23000;
         f.offY = 15600;
         android.widget.FrameLayout screen = new android.widget.FrameLayout(c);
-        View panel = FloatService.panel(c, f, null, null, () -> { }, () -> { });
+        f.meX = 23548 + 300;
+        f.meY = 16500;
+        View panel = FloatService.panel(c, f, FloatService.button(c, R.drawable.ic_target, "", null), null, null, () -> { }, () -> { });
         screen.setBackgroundColor(0xFF5B7F55);
         screen.addView(panel, new android.widget.FrameLayout.LayoutParams(Ui.dp(c, 300), Ui.dp(c, 220)));
+        android.widget.FrameLayout.LayoutParams rp = new android.widget.FrameLayout.LayoutParams(Ui.dp(c, 96), Ui.dp(c, 96));
+        rp.topMargin = Ui.dp(c, 260);
+        screen.addView(FloatService.ringView(c, null, null), rp);
         paparazzi.snapshot(screen, "float", 0);
-        ((android.view.ViewGroup) ((android.view.ViewGroup) panel).getChildAt(0)).getChildAt(1).performClick();
+        ((android.view.ViewGroup) ((android.view.ViewGroup) panel).getChildAt(0)).getChildAt(2).performClick();
         paparazzi.snapshot(screen, "floatpick", 0);
+    }
+
+    @Test public void account() throws Exception {
+        View root = screen(2);
+        WikiPage w = wikiPage(root);
+        w.setProfile(new JSONObject(new String(Files.readAllBytes(Paths.get("src/test/resources/enka.json")), "UTF-8")));
+        w.renderTeams(root.findViewById(R.id.teamsList), new HashMap<>(), "", 0);
+        paparazzi.snapshot(root, "account", 0);
+        View v = w.detailView(w.find("characters", "Ganyu"), "characters", WikiPage.MINE, () -> { });
+        paparazzi.snapshot(v, "mine", 0);
+        ((android.widget.ScrollView) ((android.view.ViewGroup) v).getChildAt(0)).scrollTo(0, Ui.dp(paparazzi.getContext(), 400));
+        paparazzi.snapshot(v, "mine2", 0);
     }
 
     @Test public void skills() throws Exception { detail("characters", "Furina", "Kỹ năng", "skills"); }

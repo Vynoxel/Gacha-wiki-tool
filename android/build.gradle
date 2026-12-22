@@ -10,8 +10,8 @@ android {
         applicationId 'vn.gachawiki.map'
         minSdk 26  // adaptive icon only, no PNG icons needed
         targetSdk 35
-        versionCode 4
-        versionName '3.1'
+        versionCode 5
+        versionName '3.2'
         // home-screen name: edit app_name.txt (UTF-8), or build with -PappName="..." from a UTF-8 terminal
         def nameFile = file('app_name.txt')
         resValue 'string', 'app_name', (project.findProperty('appName') ?: (nameFile.exists() ? nameFile.getText('UTF-8').trim() : 'Cẩm Nang Teyvat'))
@@ -21,6 +21,7 @@ android {
     sourceSets.main.assets.srcDirs += 'offline-assets'
     testOptions.unitTests.includeAndroidResources = true
     testOptions.unitTests.all { forkEvery = 1; maxParallelForks = 2 } // Paparazzi and Robolectric cannot share a JVM
+    testOptions.unitTests.all { testLogging.showStandardStreams = project.hasProperty("verbose") }
     testOptions.unitTests.returnDefaultValues = true // Net's Handler touches android.os stubs at class load
 }
 

@@ -89,8 +89,8 @@ public class AppTest {
         View panel = s.window;
         ViewGroup bar = (ViewGroup) ((ViewGroup) panel).getChildAt(0);
 
-        bar.getChildAt(1).performClick(); // icons
-        bar.getChildAt(1).performClick(); // back to the map
+        bar.getChildAt(2).performClick(); // icons
+        bar.getChildAt(2).performClick(); // back to the map
         MapView map = (MapView) ((ViewGroup) ((ViewGroup) panel).getChildAt(1)).getChildAt(0);
         map.onTap.accept(point);
         assertTrue(MainActivity.done.contains("7"));
@@ -103,13 +103,60 @@ public class AppTest {
         drag(bar.getChildAt(0), -9999, -9999); // never leaves the screen
         assertEquals(0, s.lp.x);
 
-        bar.getChildAt(2).performClick(); // shrink
+        bar.getChildAt(3).performClick(); // shrink
         assertTrue(s.window != panel);
+        s.onConfigurationChanged(app.getResources().getConfiguration());
         drag(s.window, 0, 0); // a tap opens it again
         assertTrue(s.window instanceof LinearLayout);
-        ((ViewGroup) ((ViewGroup) s.window).getChildAt(0)).getChildAt(3).performClick(); // close
+        ((ViewGroup) ((ViewGroup) s.window).getChildAt(0)).getChildAt(4).performClick(); // close
         assertTrue(shadowOf(s).isStoppedBySelf());
         sc.destroy();
+    }
+
+    @Test public void askingForThePositionOpensTheScreenQuestionAndTheRingIsSaved() {
+        ShadowSettings.setCanDrawOverlays(true);
+        app.data.mapId = 2;
+        app.floatMap();
+        FloatService s = Robolectric.buildService(FloatService.class, new Intent()).create().startCommand(0, 1).get();
+        s.locate.performClick();
+        assertEquals(CaptureActivity.class.getName(), shadowOf(s).getNextStartedActivity().getComponent().getClassName());
+
+        CaptureActivity ask = Robolectric.buildActivity(CaptureActivity.class).setup().get();
+        Intent question = shadowOf(ask).getNextStartedActivityForResult().intent; // Android's own dialog
+        shadowOf(ask).receiveResult(question, android.app.Activity.RESULT_CANCELED, null);
+        assertTrue(ask.isFinishing());
+
+        s.worker = new android.os.Handler(Looper.getMainLooper());
+        s.showRing();
+        s.ring.measure(View.MeasureSpec.makeMeasureSpec(200, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(200, View.MeasureSpec.EXACTLY));
+        s.ring.layout(0, 0, 200, 200);
+        drag(s.ring, 0, 0);
+        assertNull(s.ring);
+        assertTrue(app.prefs.getFloat("ringR", 0) > 0);
+    }
+
+    @Test public void cropsTheRingOutOfAFrame() {
+        int w = 40, h = 20, stride = w * 4 + 16; // rows are padded, as on real devices
+        java.nio.ByteBuffer b = java.nio.ByteBuffer.allocate(stride * h);
+        for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) { b.put(y * stride + x * 4, (byte) x); b.put(y * stride + x * 4 + 1, (byte) y); }
+        int[] c = FloatService.crop(b, stride, 4, w, h, 10, 8, 3); // 7x7 around (10, 8)
+        assertEquals(49, c.length);
+        assertEquals(10 << 16 | 8 << 8, c[24]);
+        assertEquals(7 << 16 | 5 << 8, c[0]);
+        assertEquals(0, FloatService.crop(b, stride, 4, w, h, 0, 0, 3)[0]); // off screen
+    }
+
+    @Test public void showsTheAccountFromEnka() throws Exception {
+        org.json.JSONObject p = new org.json.JSONObject(new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/test/resources/enka.json")), "UTF-8"));
+        app.wiki.setProfile(p);
+        app.renderTeams("", 0);
+        for (int i = 0; i < p.getJSONArray("avatarInfoList").length(); i++)
+            assertNotNull(app.wiki.detailView(app.wiki.character(p.getJSONArray("avatarInfoList").getJSONObject(i).getInt("avatarId")), "characters", WikiPage.MINE, () -> { }));
+        app.wiki.setProfile(new org.json.JSONObject("{\"playerInfo\":{\"nickname\":\"x\",\"level\":5}}")); // new player, nothing shown
+        app.renderTeams("", 0);
+        assertEquals("Tỷ lệ bạo 31.1%", WikiPage.prop("FIGHT_PROP_CRITICAL", 31.1));
+        assertEquals("Tấn công 11.1%", WikiPage.prop("FIGHT_PROP_ATTACK_PERCENT", 11.1));
+        assertEquals("HP 4780", WikiPage.prop("FIGHT_PROP_HP", 4780));
     }
 
     static void drag(View v, float dx, float dy) {

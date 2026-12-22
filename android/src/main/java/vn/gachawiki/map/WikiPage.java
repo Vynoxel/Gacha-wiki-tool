@@ -58,6 +58,8 @@ final class WikiPage {
     final List<JSONObject> shown = new ArrayList<>();
     final Set<String> owned = new HashSet<>(); // character ids marked "Tôi có"
     Runnable onOwnedChanged = () -> { };
+    private JSONObject profile; // Enka.Network's answer for the player's UID
+    private final Map<Integer, JSONObject> mine = new HashMap<>(); // showcased characters: id -> build
 
     final BaseAdapter adapter = new BaseAdapter() {
         public int getCount() { return shown.size(); }
@@ -214,9 +216,11 @@ final class WikiPage {
 
     // ---- Chi tiết --------------------------------------------------------------------------------------
 
-    void open(JSONObject o, String kind) {
+    void open(JSONObject o, String kind) { open(o, kind, ""); }
+
+    void open(JSONObject o, String kind, String tab) {
         Dialog d = new Dialog(ctx, R.style.DetailTheme);
-        View v = detailView(o, kind, "", d::dismiss);
+        View v = detailView(o, kind, tab, d::dismiss);
         d.setContentView(v);
         d.getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
         v.setOnApplyWindowInsetsListener((x, in) -> { // the artwork runs under the status bar, the controls do not
@@ -334,10 +338,13 @@ final class WikiPage {
 
     void castTab(JSONObject o, LinearLayout tabs, LinearLayout into, String current) {
         tabs.removeAllViews();
-        for (String t : new String[]{"Build", "Đội hình", "Kỹ năng", "Nguyên liệu", "Hồ sơ"})
+        List<String> all = new ArrayList<>(Arrays.asList("Build", "Đội hình", "Kỹ năng", "Nguyên liệu", "Hồ sơ"));
+        if (mine.containsKey(o.optInt("id"))) all.add(0, MINE);
+        for (String t : all)
             tabs.addView(tab(t, t.equals(current), () -> castTab(o, tabs, into, t)));
         into.removeAllViews();
         switch (current) {
+            case MINE: mineTab(o, mine.get(o.optInt("id")), into); break;
             case "Build": buildTab(o, into, 0); break;
             case "Đội hình": teamsTab(o, into); break;
             case "Kỹ năng":
@@ -487,7 +494,8 @@ final class WikiPage {
     void renderTeams(LinearLayout into, Map<Integer, Integer> roster, String note, int noteColor) {
         into.removeAllViews();
         if (!note.isEmpty()) into.addView(Ui.text(ctx, note, 14, noteColor, false), Ui.gap(ctx, 14));
-        if (roster.isEmpty()) prose(into, "Nhập UID để xem đội của bạn", 4);
+        if (profile != null) profileCard(into);
+        else if (roster.isEmpty()) prose(into, "Nhập UID để xem nhân vật và đội của bạn", 4);
         String title = "";
         for (Teams.Team t : Teams.suggest(data(), roster, 12)) {
             String s = t.missing > 0 ? "Thiếu 1 người" : t.subs > 0 ? "Thay người" : "Đủ đội";
@@ -498,6 +506,132 @@ final class WikiPage {
         for (Teams.Team t : Teams.all(data(), "SS")) into.addView(faces(t.slots, true), Ui.gap(ctx, 14));
         section(into, "Toàn 4★");
         for (Teams.Team t : Teams.all(data(), "B")) into.addView(faces(t.slots, true), Ui.gap(ctx, 14));
+    }
+
+    // ---- Tài khoản (Enka.Network) ----------------------------------------------------------------------
+
+    static final String MINE = "Của tôi";
+
+    void setProfile(JSONObject p) {
+        profile = p;
+        mine.clear();
+        JSONArray a = p.optJSONArray("avatarInfoList"); // missing when the player hides character details
+        for (int i = 0; a != null && i < a.length(); i++) mine.put(a.optJSONObject(i).optInt("avatarId"), a.optJSONObject(i));
+    }
+
+    void profileCard(LinearLayout into) {
+        JSONObject p = profile.optJSONObject("playerInfo");
+        section(into, p.optString("nickname"));
+        List<View> facts = new ArrayList<>();
+        String abyss = p.has("towerFloorIndex") ? p.optInt("towerFloorIndex") + "-" + p.optInt("towerLevelIndex") : "–";
+        for (String[] f : new String[][]{{p.optString("level"), "Hạng"}, {p.optString("worldLevel", "0"), "Thế giới"}, {abyss, "La Hoàn"}, {p.optString("finishAchievementNum", "0"), "Thành tựu"}})
+            facts.add(fact(f[0], f[1]));
+        Ui.grid(into, facts, 4, 8, 10);
+        List<View> cells = new ArrayList<>();
+        JSONArray show = p.optJSONArray("showAvatarInfoList");
+        for (int i = 0; show != null && i < show.length(); i++) {
+            int id = show.optJSONObject(i).optInt("avatarId");
+            JSONObject c = character(id), m = mine.get(id);
+            if (c == null) continue;
+            LinearLayout col = Ui.column(ctx);
+            col.addView(portrait(c, 14, false));
+            col.addView(Ui.text(ctx, "Lv" + show.optJSONObject(i).optInt("level") + (m == null ? "" : "  C" + constellation(m)), 12, Ui.BODY, true), Ui.gap(ctx, 6));
+            col.setContentDescription(c.optString("n"));
+            col.setOnClickListener(v -> open(c, "characters", m == null ? "" : MINE));
+            cells.add(col);
+        }
+        Ui.grid(into, cells, 4, 8, 14);
+        if (mine.isEmpty()) prose(into, "Trong game, bật \"Hiển thị chi tiết nhân vật\" ở hồ sơ để xem vũ khí và di vật.", 12);
+    }
+
+    static int constellation(JSONObject m) { JSONArray t = m.optJSONArray("talentIdList"); return t == null ? 0 : t.length(); }
+
+    View fact(String value, String name) {
+        LinearLayout c = Ui.column(ctx);
+        c.addView(Ui.text(ctx, value, 20, Ui.TEXT, true));
+        c.addView(Ui.text(ctx, name, 12, Ui.MUTED, false));
+        return c;
+    }
+
+    static final Map<String, String> PROPS = new HashMap<>();
+    static {
+        String[] p = {"HP", "HP", "HP_PERCENT", "HP %", "ATTACK", "Tấn công", "ATTACK_PERCENT", "Tấn công %", "DEFENSE", "Phòng ngự", "DEFENSE_PERCENT", "Phòng ngự %",
+                "CRITICAL", "Tỷ lệ bạo", "CRITICAL_HURT", "ST bạo", "CHARGE_EFFICIENCY", "Nạp", "ELEMENT_MASTERY", "Tinh thông", "HEAL_ADD", "Trị liệu",
+                "PHYSICAL_ADD_HURT", "ST vật lý", "FIRE_ADD_HURT", "ST Hỏa", "WATER_ADD_HURT", "ST Thủy", "ELEC_ADD_HURT", "ST Lôi", "ICE_ADD_HURT", "ST Băng",
+                "WIND_ADD_HURT", "ST Phong", "ROCK_ADD_HURT", "ST Nham", "GRASS_ADD_HURT", "ST Thảo"};
+        for (int i = 0; i < p.length; i += 2) PROPS.put("FIGHT_PROP_" + p[i], p[i + 1]);
+    }
+
+    static String prop(String id, double v) {
+        String n = PROPS.containsKey(id) ? PROPS.get(id) : id;
+        boolean flat = id.endsWith("_HP") || id.endsWith("_ATTACK") || id.endsWith("_DEFENSE") || id.endsWith("_MASTERY");
+        return n.replace(" %", "") + " " + (flat ? String.valueOf(Math.round(v)) : String.format(Locale.ROOT, "%.1f%%", v));
+    }
+
+    /** What this character wears in the player's account, next to what the build guide asks for. */
+    void mineTab(JSONObject o, JSONObject m, LinearLayout into) {
+        JSONObject f = m.optJSONObject("fightPropMap");
+        List<View> facts = new ArrayList<>();
+        Object[][] keys = {{"2000", "HP", 0}, {"2001", "Tấn công", 0}, {"2002", "Phòng ngự", 0}, {"28", "Tinh thông", 0}, {"20", "Tỷ lệ bạo", 1}, {"22", "ST bạo", 1}, {"23", "Nạp", 1}};
+        for (Object[] k : keys) {
+            double v = f == null ? 0 : f.optDouble((String) k[0], 0);
+            facts.add(fact(k[2].equals(1) ? String.format(Locale.ROOT, "%.1f%%", v * 100) : String.valueOf(Math.round(v)), (String) k[1]));
+        }
+        facts.add(fact("C" + constellation(m), "Cung mệnh"));
+        Ui.grid(into, facts, 4, 8, 12);
+
+        Map<String, Integer> sets = new java.util.LinkedHashMap<>();
+        LinearLayout relics = Ui.column(ctx);
+        JSONArray eq = m.optJSONArray("equipList");
+        for (int i = 0; eq != null && i < eq.length(); i++) {
+            JSONObject flat = eq.optJSONObject(i).optJSONObject("flat"), arm = eq.optJSONObject(i).optJSONObject("weapon");
+            String icon = "https://enka.network/ui/" + flat.optString("icon") + ".png";
+            if (arm != null) {
+                JSONObject w = byIcon("weapons", icon), affix = arm.optJSONObject("affixMap");
+                int refine = affix == null || affix.length() == 0 ? 1 : affix.optInt(affix.keys().next()) + 1;
+                section(into, "Vũ khí");
+                View r = itemRow(icon, w == null ? "" : w.optString("n"), "Lv" + arm.optInt("level") + "  R" + refine);
+                if (w != null) r.setOnClickListener(v -> open(w, "weapons"));
+                into.addView(r, Ui.gap(ctx, 12));
+                continue;
+            }
+            JSONObject set = byIcon("artifacts", "https://enka.network/ui/UI_RelicIcon_" + flat.optString("setId") + "_4.png");
+            if (set != null) sets.merge(set.optString("n"), 1, Integer::sum);
+            JSONObject main = flat.optJSONObject("reliquaryMainstat");
+            StringBuilder subs = new StringBuilder();
+            JSONArray ss = flat.optJSONArray("reliquarySubstats");
+            for (int j = 0; ss != null && j < ss.length(); j++)
+                subs.append(j > 0 ? ",  " : "").append(prop(ss.optJSONObject(j).optString("appendPropId"), ss.optJSONObject(j).optDouble("statValue")));
+            relics.addView(itemRow(icon, main == null ? "" : prop(main.optString("mainPropId"), main.optDouble("statValue")), subs.toString()), Ui.gap(ctx, 12));
+        }
+        if (relics.getChildCount() == 0) return;
+        section(into, "Thánh di vật");
+        List<String> worn = new ArrayList<>();
+        for (Map.Entry<String, Integer> s : sets.entrySet()) if (s.getValue() >= 2) worn.add((s.getValue() >= 4 ? "4 " : "2 ") + s.getKey());
+        JSONArray bd = o.optJSONArray("bd"), best = bd == null || bd.length() != 1 ? null : bd.optJSONArray(0).optJSONObject(1).optJSONArray("a");
+        String want = best == null || best.length() == 0 || best.optJSONArray(0).length() != 1 ? "" : best.optJSONArray(0).optString(0);
+        boolean right = worn.contains("4 " + want);
+        SpannableStringBuilder line = new SpannableStringBuilder(worn.isEmpty() ? "Chưa đủ bộ nào" : String.join(" + ", worn));
+        if (right) Ui.append(line, "  ✓ bộ tốt nhất", Ui.GREEN); else if (!want.isEmpty()) line.append("\nNên dùng: 4 ").append(want);
+        prose(into, line, 4);
+        into.addView(relics);
+    }
+
+    JSONObject byIcon(String kind, String icon) {
+        JSONArray a = data().optJSONArray(kind);
+        for (int i = 0; i < a.length(); i++) if (a.optJSONObject(i).optString("i").equals(icon)) return a.optJSONObject(i);
+        return null;
+    }
+
+    View itemRow(String icon, String title, String note) {
+        LinearLayout r = Ui.row(ctx);
+        r.addView(Ui.picture(ctx, icons, icon, 0, 12), new LinearLayout.LayoutParams(Ui.dp(ctx, 52), Ui.dp(ctx, 52)));
+        LinearLayout t = Ui.column(ctx);
+        t.setPadding(Ui.dp(ctx, 14), 0, 0, 0);
+        t.addView(Ui.text(ctx, title, 15, Ui.TEXT, true));
+        t.addView(Ui.text(ctx, note, 13, Ui.MUTED, false));
+        r.addView(t, Ui.weight());
+        return r;
     }
 
     /** Weapon or artifact page. */
