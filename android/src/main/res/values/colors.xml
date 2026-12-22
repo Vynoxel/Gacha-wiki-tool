@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- keep in step with Ui.java -->
+    <color name="bg">#FF0E1320</color>
+    <color name="surface">#FF181F30</color>
+    <color name="surface2">#FF222B40</color>
+    <color name="stroke">#FF2E3852</color>
+    <color name="gold">#FFE8C27A</color>
+    <color name="text">#FFECEFF6</color>
+    <color name="muted">#FF98A2B6</color>
+</resources>

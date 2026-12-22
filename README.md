@@ -28,6 +28,10 @@ App có 4 tab:
 - **Đội hình**: các đội meta (nguồn và phiên bản ghi trong `tools/meta_teams.json`). Nhập UID để đọc các nhân vật đang trưng bày trong hồ sơ (qua [Enka.Network](https://enka.network)), app xếp hạng đội ráp được, gợi ý thay người cùng nguyên tố. Cập nhật meta: sửa `tools/meta_teams.json` rồi `npm run wiki`. Kiểm tra: `cd android && ./gradlew testDebugUnitTest`.
 - **Cẩm nang**: nên chọn nhân vật nào, đội hình, cơ chế gacha cho người mới (`android/src/main/assets/guide.html`).
 
+**Tên app:** sửa `android/app_name.txt` rồi build lại (tên dưới biểu tượng ở màn hình chính). Tên hiện ở đầu app đổi được ngay trong app: nút Cài đặt góc trên phải.
+
+**Ảnh giao diện (không cần máy ảo):** `cd android && ./gradlew recordPaparazziDebug`, ảnh ra ở `android/src/test/snapshots/images/`.
+
 ## Chạy trên máy tính
 
 ```

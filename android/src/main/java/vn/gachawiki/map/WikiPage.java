@@ -1,18 +1,16 @@
 package vn.gachawiki.map;
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.graphics.Typeface;
+import android.app.Dialog;
+import android.content.Context;
 import android.text.Editable;
 import android.text.SpannableStringBuilder;
-import android.text.Spanned;
 import android.text.TextWatcher;
-import android.text.style.StyleSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -28,15 +26,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Character / weapon list from assets/wiki.json (built by tools/build_wiki.js). */
+/** Character / weapon / artifact list from assets/wiki.json (built by tools/build_wiki.js). */
 final class WikiPage {
-    final Activity act;
+    final Context ctx;
     final TextView info;
-    final LinearLayout chips; // filter buttons: element (characters) or weapon type (weapons)
-    String chipField = "", chip = ""; // field filtered on, and its selected value ("" = all)
-    final Net.Images icons;
+    final LinearLayout chips; // filter pills: element (characters) or weapon type (weapons)
+    final Net.Images icons, big;
     JSONObject wiki;
     JSONArray items = new JSONArray();
+    String kind = "", chipField = "", chip = ""; // field filtered on, and its selected value ("" = all)
     final List<JSONObject> shown = new ArrayList<>();
     String query = "";
     final BaseAdapter adapter = new BaseAdapter() {
@@ -46,13 +44,14 @@ final class WikiPage {
         public View getView(int i, View v, ViewGroup parent) { return row(shown.get(i), (LinearLayout) v); }
     };
 
-    WikiPage(Activity act, EditText search, TextView info, LinearLayout chips, ListView list, Net.Images icons) {
-        this.act = act;
+    WikiPage(Context ctx, EditText search, TextView info, LinearLayout chips, ListView list, Net.Images icons) {
+        this.ctx = ctx;
         this.info = info;
         this.chips = chips;
         this.icons = icons;
+        this.big = new Net.Images(6 * 1024, Ui.dp(ctx, 88));
         list.setAdapter(adapter);
-        list.setOnItemClickListener((p, v, pos, id) -> detail(shown.get(pos)));
+        list.setOnItemClickListener((p, v, pos, id) -> open(shown.get(pos)));
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             public void onTextChanged(CharSequence s, int a, int b, int c) { }
@@ -60,8 +59,8 @@ final class WikiPage {
         });
     }
 
-    static String asset(Activity a, String name) {
-        try (InputStream in = a.getAssets().open(name); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+    static String asset(Context c, String name) {
+        try (InputStream in = c.getAssets().open(name); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buf = new byte[65536];
             for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
             return out.toString("UTF-8");
@@ -72,7 +71,7 @@ final class WikiPage {
 
     JSONObject data() {
         try {
-            if (wiki == null) wiki = new JSONObject(asset(act, "wiki.json"));
+            if (wiki == null) wiki = new JSONObject(asset(ctx, "wiki.json"));
             return wiki;
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -81,25 +80,35 @@ final class WikiPage {
 
     void show(String kind) {
         try {
-            data();
-            items = wiki.getJSONArray(kind);
+            items = data().getJSONArray(kind);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+        this.kind = kind;
         chipField = kind.equals("characters") ? "e" : kind.equals("weapons") ? "w" : "";
         chip = "";
-        buildChips();
         filter();
     }
 
-    static String stars(int r) { return "★★★★★".substring(0, Math.max(1, Math.min(5, r))); }
-
     /** One-line summary, also what search matches against ("5 sao" finds 5★). */
     static String summary(JSONObject o) {
-        StringBuilder b = new StringBuilder(stars(o.optInt("r")));
+        StringBuilder b = new StringBuilder(Ui.stars(o.optInt("r")));
         for (String k : new String[]{"e", "w", "rg"}) if (!o.optString(k).isEmpty()) b.append(" · ").append(o.optString(k));
         return b.toString();
     }
+
+    /** Same as summary(), coloured: rarity stars, element in its colour, the rest muted. */
+    static CharSequence summaryStyled(JSONObject o) {
+        SpannableStringBuilder s = new SpannableStringBuilder();
+        Ui.append(s, Ui.stars(o.optInt("r")), Ui.rarityColor(o.optInt("r")));
+        String e = o.optString("e");
+        if (!e.isEmpty() && !e.equals("Không")) Ui.append(Ui.append(s, "  ·  ", Ui.MUTED), e, Ui.elementColor(e));
+        for (String k : new String[]{"w", "rg"}) if (!o.optString(k).isEmpty()) Ui.append(s, "  ·  " + o.optString(k), Ui.MUTED);
+        return s;
+    }
+
+    static final List<String> ORDER = java.util.Arrays.asList("", "Hỏa", "Thủy", "Lôi", "Băng", "Phong", "Nham", "Thảo",
+            "Kiếm Đơn", "Trọng Kiếm", "Vũ Khí Cán Dài", "Pháp Khí", "Cung");
 
     void buildChips() {
         chips.removeAllViews();
@@ -110,19 +119,20 @@ final class WikiPage {
             String v = items.optJSONObject(i).optString(chipField);
             if (!v.isEmpty() && !v.equals("Không") && !values.contains(v)) values.add(v); // "Không": Traveler/Manekin, no element
         }
+        values.sort((x, y) -> Integer.compare(ORDER.indexOf(x), ORDER.indexOf(y))); // game order; unknown values last
+
         for (String v : values) {
-            android.widget.Button b = new android.widget.Button(act, null, android.R.attr.buttonStyleSmall);
-            b.setText(v.isEmpty() ? "Tất cả" : v);
-            b.setOnClickListener(x -> { chip = v; filter(); });
-            chips.addView(b);
+            int accent = chipField.equals("e") && !v.isEmpty() ? Ui.elementColor(v) : 0;
+            TextView p = Ui.pill(ctx, v.isEmpty() ? "Tất cả" : v, v.equals(chip), accent);
+            p.setOnClickListener(x -> { chip = v; filter(); });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = Ui.dp(ctx, 8);
+            chips.addView(p, lp);
         }
     }
 
     void filter() {
-        for (int i = 0; i < chips.getChildCount(); i++) { // highlight the chosen chip
-            android.widget.Button b = (android.widget.Button) chips.getChildAt(i);
-            b.setAlpha(b.getText().toString().equals(chip.isEmpty() ? "Tất cả" : chip) ? 1f : 0.5f);
-        }
+        buildChips(); // redraw so the selected pill shows as filled
         shown.clear();
         for (int i = 0; i < items.length(); i++) {
             JSONObject o = items.optJSONObject(i);
@@ -130,87 +140,147 @@ final class WikiPage {
             if (key.contains(query) && (chip.isEmpty() || chip.equals(o.optString(chipField)))) shown.add(o);
         }
         // rarity first, then name: 5★ on top
-        shown.sort((a, b) -> a.optInt("r") != b.optInt("r") ? b.optInt("r") - a.optInt("r") : a.optString("n").compareTo(b.optString("n")));
-        info.setText(String.format(Locale.ROOT, "%d kết quả · dữ liệu %s · chạm để xem chi tiết", shown.size(), wiki.optString("source")));
+        java.text.Collator vi = java.text.Collator.getInstance(new Locale("vi")); // "Bàn" before "Bi", unlike compareTo
+        shown.sort((a, b) -> a.optInt("r") != b.optInt("r") ? b.optInt("r") - a.optInt("r") : vi.compare(a.optString("n"), b.optString("n")));
+        String noun = kind.equals("characters") ? "nhân vật" : kind.equals("weapons") ? "vũ khí" : "bộ thánh di vật";
+        info.setText(String.format(Locale.ROOT, "%d %s  ·  dữ liệu %s", shown.size(), noun, data().optString("source")));
         adapter.notifyDataSetChanged();
     }
 
+    /** Icon on its rarity frame. */
+    FrameLayout tile(JSONObject o, int sizeDp, Net.Images cache) {
+        FrameLayout f = new FrameLayout(ctx);
+        f.setBackground(Ui.rarityBg(ctx, o.optInt("r"), sizeDp / 4f));
+        ImageView img = new ImageView(ctx);
+        img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        String url = o.optString("i");
+        img.setImageBitmap(cache.get(url, () -> img.setImageBitmap(cache.cache.get(url))));
+        f.addView(img, new FrameLayout.LayoutParams(Ui.dp(ctx, sizeDp), Ui.dp(ctx, sizeDp)));
+        return f;
+    }
+
     View row(JSONObject o, LinearLayout r) {
-        float dp = act.getResources().getDisplayMetrics().density;
         if (r == null) {
-            r = new LinearLayout(act);
+            r = new LinearLayout(ctx);
             r.setGravity(Gravity.CENTER_VERTICAL);
-            r.setPadding(0, (int) (6 * dp), 0, (int) (6 * dp));
-            r.addView(new ImageView(act), (int) (44 * dp), (int) (44 * dp));
-            TextView t = new TextView(act);
-            t.setPadding((int) (10 * dp), 0, 0, 0);
-            r.addView(t);
+            r.setBackground(Ui.round(ctx, Ui.SURFACE, 16, 0));
+            r.setPadding(Ui.dp(ctx, 10), Ui.dp(ctx, 10), Ui.dp(ctx, 14), Ui.dp(ctx, 10));
+            r.addView(new FrameLayout(ctx));
+            LinearLayout col = new LinearLayout(ctx);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setPadding(Ui.dp(ctx, 14), 0, 0, 0);
+            col.addView(Ui.text(ctx, "", 16, Ui.TEXT, true));
+            TextView sub = Ui.text(ctx, "", 13, Ui.MUTED, false);
+            sub.setPadding(0, Ui.dp(ctx, 3), 0, 0);
+            col.addView(sub);
+            r.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            r.addView(Ui.text(ctx, "›", 24, Ui.MUTED, false));
         }
-        ((ImageView) r.getChildAt(0)).setImageBitmap(icons.get(o.optString("i"), adapter::notifyDataSetChanged));
-        SpannableStringBuilder s = new SpannableStringBuilder(o.optString("n"));
-        s.setSpan(new StyleSpan(Typeface.BOLD), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        s.append("\n").append(summary(o));
-        ((TextView) r.getChildAt(1)).setText(s);
+        r.removeViewAt(0);
+        r.addView(tile(o, 56, icons), 0);
+        LinearLayout col = (LinearLayout) r.getChildAt(1);
+        ((TextView) col.getChildAt(0)).setText(o.optString("n"));
+        ((TextView) col.getChildAt(1)).setText(summaryStyled(o));
         return r;
     }
 
-    void detail(JSONObject o) {
-        SpannableStringBuilder s = new SpannableStringBuilder();
-        line(s, null, summary(o) + (o.optString("t").isEmpty() ? "" : "\n" + o.optString("t")));
-        line(s, "Chỉ số", o.optString("st"));
-        if (!o.optString("a").isEmpty()) line(s, "Thuộc", o.optString("a"));
-        if (!o.optString("b").isEmpty()) line(s, "Sinh nhật", o.optString("b"));
-        if (!o.optString("k").isEmpty()) line(s, "Tên cung mệnh", o.optString("k"));
-        if (!o.optString("d").isEmpty()) line(s, "Mô tả", o.optString("d"));
-        if (!o.optString("ef1").isEmpty()) line(s, "Hiệu ứng 1 món", o.optString("ef1"));
-        if (!o.optString("ef2").isEmpty()) line(s, "Hiệu ứng 2 món", o.optString("ef2"));
-        if (!o.optString("ef4").isEmpty()) line(s, "Hiệu ứng 4 món", o.optString("ef4"));
-        list(s, "Các món", o.optJSONArray("pc"), false);
-        JSONArray ef = o.optJSONArray("ef");
-        if (ef != null) line(s, "Hiệu ứng (tinh luyện 1): " + ef.optString(0), ef.optString(1));
-        list(s, "Nguyên liệu đột phá (tổng)", o.optJSONArray("m"), true);
-        list(s, "Nguyên liệu thiên phú (3 kỹ năng lên Lv.10)", o.optJSONArray("tm"), true);
-        list(s, "Thiên phú", o.optJSONArray("sk"), false);
-        list(s, "Cung mệnh", o.optJSONArray("cs"), false);
-        JSONArray bd = o.optJSONArray("bd");
-        for (int i = 0; bd != null && i < bd.length(); i++) build(s, bd.optJSONArray(i).optString(0), bd.optJSONArray(i).optJSONObject(1));
-        JSONArray who = o.optJSONArray("who");
-        if (who != null) line(s, "Nhân vật nên dùng (lựa chọn số 1)", join(who, ", "));
-        line(s, null, "Phiên bản ra mắt: " + o.optString("v"));
+    void open(JSONObject o) {
+        Dialog d = new Dialog(ctx, android.R.style.Theme_Material_NoActionBar);
+        d.setContentView(detailView(o, d::dismiss));
+        d.show();
+    }
 
-        TextView t = new TextView(act);
-        float dp = act.getResources().getDisplayMetrics().density;
-        t.setPadding((int) (20 * dp), (int) (8 * dp), (int) (20 * dp), (int) (8 * dp));
-        t.setTextIsSelectable(true);
-        t.setText(s);
-        ScrollView sv = new ScrollView(act);
-        sv.addView(t);
-        new AlertDialog.Builder(act).setTitle(o.optString("n")).setView(sv).setPositiveButton("Đóng", null).show();
+    /** Full-screen detail page: hero header, then one card per section. */
+    View detailView(JSONObject o, Runnable close) {
+        LinearLayout page = new LinearLayout(ctx);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setBackgroundColor(Ui.BG);
+        page.setPadding(Ui.dp(ctx, 16), Ui.dp(ctx, 8), Ui.dp(ctx, 16), Ui.dp(ctx, 24));
+
+        TextView back = Ui.text(ctx, "‹  Quay lại", 15, Ui.GOLD, true);
+        back.setPadding(0, Ui.dp(ctx, 12), Ui.dp(ctx, 16), Ui.dp(ctx, 12));
+        back.setOnClickListener(v -> close.run());
+        page.addView(back);
+
+        LinearLayout hero = new LinearLayout(ctx);
+        hero.setGravity(Gravity.CENTER_VERTICAL);
+        hero.addView(tile(o, 88, big));
+        LinearLayout col = new LinearLayout(ctx);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(Ui.dp(ctx, 16), 0, 0, 0);
+        col.addView(Ui.text(ctx, o.optString("n"), 24, Ui.TEXT, true));
+        if (!o.optString("t").isEmpty()) col.addView(Ui.text(ctx, o.optString("t"), 14, Ui.MUTED, false));
+        TextView sum = Ui.text(ctx, summaryStyled(o), 14, Ui.MUTED, false);
+        sum.setPadding(0, Ui.dp(ctx, 6), 0, 0);
+        col.addView(sum);
+        hero.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        page.addView(hero, Ui.gap(ctx, 4));
+
+        List<CharSequence[]> sec = new ArrayList<>();
+        JSONArray bd = o.optJSONArray("bd");
+        for (int i = 0; bd != null && i < bd.length(); i++) sec.add(build(bd.optJSONArray(i).optString(0), bd.optJSONArray(i).optJSONObject(1)));
+        add(sec, "Chỉ số", o.optString("st"));
+        if (!o.optString("ef1").isEmpty()) add(sec, "Hiệu ứng 1 món", o.optString("ef1"));
+        if (!o.optString("ef2").isEmpty()) add(sec, "Hiệu ứng 2 món", o.optString("ef2"));
+        if (!o.optString("ef4").isEmpty()) add(sec, "Hiệu ứng 4 món", o.optString("ef4"));
+        JSONArray ef = o.optJSONArray("ef");
+        if (ef != null) add(sec, "Hiệu ứng · " + ef.optString(0) + " (tinh luyện 1)", ef.optString(1));
+        JSONArray who = o.optJSONArray("who");
+        if (who != null) add(sec, "Nhân vật nên dùng (lựa chọn số 1)", join(who, ", "));
+        list(sec, "Các món", o.optJSONArray("pc"), false);
+        list(sec, "Nguyên liệu đột phá (tổng)", o.optJSONArray("m"), true);
+        list(sec, "Nguyên liệu thiên phú (3 kỹ năng lên Lv.10)", o.optJSONArray("tm"), true);
+        list(sec, "Thiên phú", o.optJSONArray("sk"), false);
+        list(sec, "Cung mệnh", o.optJSONArray("cs"), false);
+        SpannableStringBuilder about = new SpannableStringBuilder();
+        for (String[] k : new String[][]{{"a", "Thuộc"}, {"b", "Sinh nhật"}, {"k", "Cung mệnh"}, {"v", "Ra mắt ở phiên bản"}})
+            if (!o.optString(k[0]).isEmpty()) Ui.append(Ui.append(about, (about.length() > 0 ? "\n" : "") + k[1] + "   ", Ui.MUTED), o.optString(k[0]), Ui.TEXT);
+        if (about.length() > 0) sec.add(new CharSequence[]{"Thông tin", about});
+        if (!o.optString("d").isEmpty()) add(sec, "Mô tả", o.optString("d"));
+
+        for (CharSequence[] s : sec) {
+            LinearLayout card = Ui.card(ctx);
+            card.addView(Ui.label(ctx, s[0].toString()));
+            TextView body = Ui.text(ctx, s[1], 14, Ui.TEXT, false);
+            body.setLineSpacing(Ui.dp(ctx, 3), 1);
+            body.setPadding(0, Ui.dp(ctx, 8), 0, 0);
+            body.setTextIsSelectable(true);
+            card.addView(body);
+            page.addView(card, Ui.gap(ctx, 12));
+        }
+        ScrollView sv = new ScrollView(ctx);
+        sv.setBackgroundColor(Ui.BG);
+        sv.addView(page);
+        return sv;
     }
 
     static final String[][] PIECES = {{"sands", "Cát Thời Gian"}, {"goblet", "Ly Không Gian"}, {"circlet", "Nón Lý Trí"}};
     static final String[][] TALENTS = {{"Burst", "Kỹ Năng Nộ"}, {"Skill", "Kỹ Năng Nguyên Tố"}, {"Normal Attack", "Tấn Công Thường"}};
 
     /** Recommended build from tools/builds.json. Artifact options: one set = 4 pieces, several = 2+2 from them. */
-    void build(SpannableStringBuilder s, String label, JSONObject b) {
-        StringBuilder t = new StringBuilder();
+    CharSequence[] build(String label, JSONObject b) {
+        SpannableStringBuilder t = new SpannableStringBuilder();
         JSONArray a = b.optJSONArray("a");
         for (int i = 0; a != null && i < a.length(); i++) {
             JSONArray opt = a.optJSONArray(i);
             List<String> sets = new ArrayList<>();
-            for (int j = 0; j < opt.length(); j++)
-                sets.add(opt.optString(j));
-            t.append(i + 1).append(". ").append(sets.size() == 1 ? "4 món " + sets.get(0) : "2 món + 2 món, chọn từ: " + String.join(", ", sets)).append("\n");
+            for (int j = 0; j < opt.length(); j++) sets.add(opt.optString(j));
+            Ui.append(t, (i > 0 ? "\n" : "") + (i + 1) + "  ", Ui.GOLD);
+            if (sets.size() == 1) Ui.append(Ui.append(t, "4 món  ", Ui.MUTED), sets.get(0), Ui.TEXT);
+            else Ui.append(Ui.append(t, "2+2 món  ", Ui.MUTED), String.join(" / ", sets), Ui.TEXT);
         }
         JSONObject ms = b.optJSONObject("ms");
+        boolean first = true;
         for (String[] p : PIECES) {
             JSONArray v = ms == null ? null : ms.optJSONArray(p[0]);
-            if (v != null && v.length() > 0) t.append("\n").append(p[1]).append(": ").append(join(v, " / "));
+            if (v == null || v.length() == 0) continue;
+            Ui.append(t, (first ? "\n\n" : "\n") + p[1] + "   ", Ui.MUTED).append(join(v, " / "));
+            first = false;
         }
         JSONArray ss = b.optJSONArray("ss");
-        if (ss != null && ss.length() > 0) t.append("\nChỉ số phụ ưu tiên: ").append(join(ss, " > "));
+        if (ss != null && ss.length() > 0) Ui.append(t, "\nChỉ số phụ   ", Ui.MUTED).append(join(ss, " › "));
         JSONArray w = b.optJSONArray("w");
-        if (w != null && w.length() > 0) t.append("\nVũ khí: ").append(join(w, ", "));
+        if (w != null && w.length() > 0) Ui.append(t, "\n\nVũ khí   ", Ui.MUTED).append(join(w, ", "));
         JSONArray tp = b.optJSONArray("tp");
         if (tp != null && tp.length() > 0) {
             List<String> names = new ArrayList<>();
@@ -219,9 +289,10 @@ final class WikiPage {
                 for (String[] k : TALENTS) if (k[0].equals(x)) x = k[1];
                 names.add(x);
             }
-            t.append("\nNâng thiên phú: ").append(String.join(" > ", names));
+            Ui.append(t, "\nThiên phú   ", Ui.MUTED).append(String.join(" › ", names));
         }
-        line(s, "Gợi ý build" + (label.isEmpty() ? "" : " · " + label) + " (" + wiki.optString("buildSource") + ")", t.toString().trim());
+        Ui.append(t, "\n\nNguồn: " + data().optString("buildSource"), Ui.MUTED);
+        return new CharSequence[]{"Gợi ý build" + (label.isEmpty() ? "" : " · " + label), t};
     }
 
     static String join(JSONArray a, String sep) {
@@ -230,25 +301,20 @@ final class WikiPage {
         return b.toString();
     }
 
-    static void line(SpannableStringBuilder s, String title, String body) {
-        if (title != null) {
-            int start = s.length();
-            s.append(title);
-            s.setSpan(new StyleSpan(Typeface.BOLD), start, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            s.append("\n");
-        }
-        s.append(body).append("\n\n");
+    static void add(List<CharSequence[]> sec, String title, CharSequence body) {
+        if (body != null && body.length() > 0) sec.add(new CharSequence[]{title, body});
     }
 
     /** pairs: [[name, count], ...] as "name ×count" lines, or [[title, text], ...] as titled paragraphs. */
-    static void list(SpannableStringBuilder s, String title, JSONArray pairs, boolean counts) {
+    static void list(List<CharSequence[]> sec, String title, JSONArray pairs, boolean counts) {
         if (pairs == null || pairs.length() == 0) return;
-        StringBuilder b = new StringBuilder();
+        SpannableStringBuilder b = new SpannableStringBuilder();
         for (int i = 0; i < pairs.length(); i++) {
             JSONArray p = pairs.optJSONArray(i);
-            if (counts) b.append("• ").append(p.optString(0)).append(String.format(Locale.GERMANY, " ×%,d", p.optLong(1))).append("\n");
-            else b.append("▸ ").append(p.optString(0)).append("\n").append(p.optString(1).trim()).append("\n\n");
+            if (i > 0) b.append(counts ? "\n" : "\n\n");
+            if (counts) Ui.append(b.append(p.optString(0)), String.format(Locale.GERMANY, "  ×%,d", p.optLong(1)), Ui.GOLD);
+            else Ui.append(Ui.append(b, p.optString(0), Ui.GOLD).append("\n"), p.optString(1).trim(), 0xFFC9CFDC);
         }
-        line(s, title, b.toString().trim());
+        sec.add(new CharSequence[]{title, b});
     }
 }

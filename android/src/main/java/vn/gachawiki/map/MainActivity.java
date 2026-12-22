@@ -2,12 +2,14 @@ package vn.gachawiki.map;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.Html;
+import android.text.InputFilter;
+import android.text.SpannableStringBuilder;
 import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
@@ -15,25 +17,35 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
-import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Spinner;
+import android.widget.Switch;
 import android.widget.TextView;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 public class MainActivity extends Activity {
+    static final String[] TAB_TITLES = {"Bản đồ", "Nhân vật", "Vũ khí", "Thánh di vật", "Đội hình", "Cẩm nang"};
+    static final String[] TAB_LABELS = {"Bản đồ", "Nhân vật", "Vũ khí", "Di vật", "Đội hình", "Cẩm nang"};
+    static final int[] TAB_ICONS = {R.drawable.ic_map, R.drawable.ic_person, R.drawable.ic_sword, R.drawable.ic_flower, R.drawable.ic_team, R.drawable.ic_book};
+    static final String[] KINDS = {null, "characters", "weapons", "artifacts", null, null};
+
     MapData data;
     MapView map;
-    TextView status;
+    TextView status, appTitle, pageTitle;
     SharedPreferences prefs;
     final Set<String> done = new HashSet<>(); // collected point ids
     final Set<String> expanded = new HashSet<>(); // group names opened in the list
@@ -41,6 +53,8 @@ public class MainActivity extends Activity {
     String query = "";
     int mapIndex = 0, loadSeq = 0; // loadSeq drops results of a map the user already switched away from
     final Adapter adapter = new Adapter();
+    WikiPage wiki;
+    LinearLayout teamsList;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -55,10 +69,14 @@ public class MainActivity extends Activity {
         Net.assets = getAssets();
         prefs = getSharedPreferences("map", MODE_PRIVATE);
         done.addAll(prefs.getStringSet("done", new HashSet<>()));
-        float density = getResources().getDisplayMetrics().density;
+        appTitle = findViewById(R.id.appTitle);
+        pageTitle = findViewById(R.id.pageTitle);
+        appTitle.setText(appName().toUpperCase());
+        findViewById(R.id.settings).setOnClickListener(v -> settings());
+
         map = findViewById(R.id.map);
         map.tiles = new Net.Images((int) (Runtime.getRuntime().maxMemory() / 1024 / 4), 0);
-        map.icons = new Net.Images(8 * 1024, (int) (28 * density));
+        map.icons = new Net.Images(8 * 1024, Ui.dp(this, 28));
         map.done = done;
         map.onTap = this::showPoint;
 
@@ -70,7 +88,7 @@ public class MainActivity extends Activity {
 
         View panel = findViewById(R.id.panel);
         findViewById(R.id.toggle).setOnClickListener(v -> panel.setVisibility(panel.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
-        CheckBox hide = findViewById(R.id.hideDone);
+        Switch hide = findViewById(R.id.hideDone);
         hide.setOnCheckedChangeListener((b, on) -> { map.hideDone = on; map.invalidate(); });
         ((EditText) findViewById(R.id.search)).addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
@@ -78,81 +96,220 @@ public class MainActivity extends Activity {
             public void afterTextChanged(Editable s) { query = fold(s.toString().trim()); rebuildRows(); }
         });
         Spinner picker = findViewById(R.id.mapPicker);
-        picker.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, MapData.MAP_NAMES));
+        picker.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, MapData.MAP_NAMES) {
+            @Override public View getView(int pos, View v, ViewGroup parent) { return style(super.getView(pos, v, parent)); }
+            @Override public View getDropDownView(int pos, View v, ViewGroup parent) { return style(super.getDropDownView(pos, v, parent)); }
+            View style(View v) {
+                TextView t = (TextView) v;
+                t.setTextColor(Ui.TEXT);
+                t.setTypeface(Ui.MEDIUM);
+                return t;
+            }
+        });
         picker.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             public void onItemSelected(AdapterView<?> p, View v, int pos, long id) { if (pos != mapIndex || data == null) { mapIndex = pos; load(); } }
             public void onNothingSelected(AdapterView<?> p) { }
         });
 
-        WikiPage wiki = new WikiPage(this, findViewById(R.id.wikiSearch), findViewById(R.id.wikiInfo), findViewById(R.id.wikiChips), findViewById(R.id.wikiList),
-                new Net.Images(8 * 1024, (int) (44 * density)));
-        View wikiPage = findViewById(R.id.pageWiki);
-        View[] pages = {findViewById(R.id.pageMap), wikiPage, wikiPage, wikiPage, findViewById(R.id.pageTeams), findViewById(R.id.pageGuide)};
-        int[] tabs = {R.id.tabMap, R.id.tabChars, R.id.tabWeapons, R.id.tabArtifacts, R.id.tabTeams, R.id.tabGuide};
-        String[] kinds = {null, "characters", "weapons", "artifacts", null, null};
-        TextView teamsText = findViewById(R.id.teamsText);
+        wiki = new WikiPage(this, findViewById(R.id.wikiSearch), findViewById(R.id.wikiInfo), findViewById(R.id.wikiChips), findViewById(R.id.wikiList),
+                new Net.Images(16 * 1024, Ui.dp(this, 56))); // ~150 list icons at 56dp
+        teamsList = findViewById(R.id.teamsList);
         EditText uid = findViewById(R.id.uid);
         uid.setText(prefs.getString("uid", ""));
-        findViewById(R.id.uidGo).setOnClickListener(v -> analyzeUid(uid.getText().toString().trim(), wiki, teamsText));
-        for (int i = 0; i < tabs.length; i++) {
+        findViewById(R.id.uidGo).setOnClickListener(v -> analyzeUid(uid.getText().toString().trim()));
+        ((TextView) findViewById(R.id.guideText)).setText(Html.fromHtml(WikiPage.asset(this, "guide.html"), Html.FROM_HTML_MODE_COMPACT));
+        buildNav(findViewById(R.id.nav));
+    }
+
+    String appName() { return prefs.getString("title", getString(R.string.app_name)); }
+
+    /** In-app name. The home-screen label is fixed per install by Android, so it is set at build time (appName in gradle.properties). */
+    void settings() {
+        EditText name = new EditText(this);
+        name.setText(appName());
+        name.setSingleLine(true);
+        name.setFilters(new InputFilter[]{new InputFilter.LengthFilter(30)});
+        name.setTextColor(Ui.TEXT);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(Ui.dp(this, 22), Ui.dp(this, 4), Ui.dp(this, 22), 0);
+        box.addView(Ui.label(this, "Tên app"));
+        box.addView(name);
+        TextView note = Ui.text(this, "Tên này hiện ở đầu app. Tên dưới biểu tượng trên màn hình chính do Android cố định lúc cài, "
+                + "đổi bằng cách build lại với appName trong gradle.properties.", 12, Ui.MUTED, false);
+        note.setPadding(0, Ui.dp(this, 8), 0, 0);
+        box.addView(note);
+        new AlertDialog.Builder(this)
+                .setTitle("Cài đặt")
+                .setView(box)
+                .setPositiveButton("Lưu", (d, w) -> {
+                    String n = name.getText().toString().trim();
+                    if (n.isEmpty()) prefs.edit().remove("title").apply(); else prefs.edit().putString("title", n).apply();
+                    appTitle.setText(appName().toUpperCase());
+                })
+                .setNegativeButton("Hủy", null)
+                .show();
+    }
+
+    void buildNav(LinearLayout nav) {
+        View[] pages = {findViewById(R.id.pageMap), findViewById(R.id.pageWiki), findViewById(R.id.pageWiki), findViewById(R.id.pageWiki),
+                findViewById(R.id.pageTeams), findViewById(R.id.pageGuide)};
+        List<LinearLayout> items = new ArrayList<>();
+        for (int i = 0; i < TAB_LABELS.length; i++) {
             int tab = i;
-            findViewById(tabs[i]).setOnClickListener(v -> {
+            LinearLayout item = navItem(this, TAB_ICONS[i], TAB_LABELS[i]);
+            item.setOnClickListener(v -> {
                 for (View pg : pages) pg.setVisibility(View.GONE);
                 pages[tab].setVisibility(View.VISIBLE);
-                if (kinds[tab] != null) wiki.show(kinds[tab]);
-                if (tab == 4 && teamsText.length() == 0) teamsText.setText(metaList(wiki.data()));
+                for (int j = 0; j < items.size(); j++) selectNav(items.get(j), j == tab);
+                pageTitle.setText(TAB_TITLES[tab]);
+                if (KINDS[tab] != null) wiki.show(KINDS[tab]);
+                if (tab == 4 && teamsList.getChildCount() == 0) showBlocks(metaBlocks(wiki.data()));
             });
+            items.add(item);
+            nav.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1));
         }
-        ((TextView) findViewById(R.id.guideText)).setText(Html.fromHtml(WikiPage.asset(this, "guide.html"), Html.FROM_HTML_MODE_COMPACT));
+        items.get(0).performClick();
     }
 
-    static String metaList(org.json.JSONObject w) {
-        StringBuilder b = new StringBuilder("ĐỘI HÌNH META · " + w.optString("metaSource") + "\nNhập UID để xem bạn ráp được đội nào.\n");
-        org.json.JSONArray teams = w.optJSONArray("teams");
+    static LinearLayout navItem(Context c, int icon, String label) {
+        LinearLayout item = new LinearLayout(c);
+        item.setOrientation(LinearLayout.VERTICAL);
+        item.setGravity(Gravity.CENTER);
+        item.setContentDescription(label);
+        item.setBackground(c.getDrawable(android.R.drawable.list_selector_background));
+        ImageView img = new ImageView(c);
+        img.setImageResource(icon);
+        img.setPadding(Ui.dp(c, 16), Ui.dp(c, 4), Ui.dp(c, 16), Ui.dp(c, 4));
+        item.addView(img, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(c, 32)));
+        TextView t = Ui.text(c, label, 11, Ui.MUTED, true);
+        t.setPadding(0, Ui.dp(c, 3), 0, 0);
+        item.addView(t);
+        selectNav(item, false);
+        return item;
+    }
+
+    static void selectNav(LinearLayout item, boolean on) {
+        Context c = item.getContext();
+        ImageView img = (ImageView) item.getChildAt(0);
+        img.setColorFilter(on ? Ui.GOLD : Ui.MUTED);
+        img.setBackground(on ? Ui.round(c, 0x33E8C27A, 16, 0) : null); // pill behind the active icon
+        ((TextView) item.getChildAt(1)).setTextColor(on ? Ui.GOLD : Ui.MUTED);
+    }
+
+    // ---- Đội hình -------------------------------------------------------------------------------------
+
+    /** {badge, badgeColor, title, body} cards. badge may be "". */
+    void showBlocks(List<Object[]> blocks) {
+        teamsList.removeAllViews();
+        for (Object[] b : blocks) teamsList.addView(teamCard(this, (String) b[0], (Integer) b[1], (CharSequence) b[2], (CharSequence) b[3]), Ui.gap(this, 12));
+    }
+
+    static View teamCard(Context c, String badge, int badgeColor, CharSequence title, CharSequence body) {
+        LinearLayout card = Ui.card(c);
+        LinearLayout head = new LinearLayout(c);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        if (!badge.isEmpty()) {
+            TextView b = Ui.text(c, badge, 11, Ui.BG, true);
+            b.setLetterSpacing(0.05f);
+            b.setBackground(Ui.round(c, badgeColor, 8, 0));
+            b.setPadding(Ui.dp(c, 8), Ui.dp(c, 3), Ui.dp(c, 8), Ui.dp(c, 3));
+            head.addView(b);
+        }
+        TextView t = Ui.text(c, title, 16, Ui.TEXT, true);
+        t.setPadding(badge.isEmpty() ? 0 : Ui.dp(c, 10), 0, 0, 0);
+        head.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        card.addView(head);
+        if (body.length() > 0) {
+            TextView v = Ui.text(c, body, 14, 0xFFC9CFDC, false);
+            v.setLineSpacing(Ui.dp(c, 3), 1);
+            v.setPadding(0, Ui.dp(c, 8), 0, 0);
+            card.addView(v);
+        }
+        return card;
+    }
+
+    static int tierColor(String tier) { return "SS".equals(tier) ? Ui.GOLD : "S".equals(tier) ? 0xFFB394F0 : 0xFF8C96A8; }
+
+    static List<Object[]> metaBlocks(JSONObject w) {
+        List<Object[]> out = new ArrayList<>();
+        out.add(new Object[]{"", 0, "Đội hình meta", Ui.append(new SpannableStringBuilder(), "Nguồn: " + w.optString("metaSource")
+                + "\nNhập UID ở trên để xem bạn ráp được đội nào.", Ui.MUTED)});
+        JSONArray teams = w.optJSONArray("teams");
         for (int i = 0; i < teams.length(); i++) {
-            org.json.JSONObject t = teams.optJSONObject(i);
-            b.append("\n").append(t.optString("tier")).append(" · ").append(t.optString("name")).append("\n   ");
-            org.json.JSONArray m = t.optJSONArray("m");
-            for (int j = 0; j < m.length(); j++) b.append(j > 0 ? ", " : "").append(m.optJSONObject(j).optString("n"));
+            JSONObject t = teams.optJSONObject(i);
+            JSONArray m = t.optJSONArray("m");
+            StringBuilder b = new StringBuilder();
+            for (int j = 0; j < m.length(); j++) b.append(j > 0 ? "  ·  " : "").append(m.optJSONObject(j).optString("n"));
+            out.add(new Object[]{t.optString("tier"), tierColor(t.optString("tier")), t.optString("name"), b.toString()});
         }
-        return b.toString();
+        return out;
     }
 
-    void analyzeUid(String uid, WikiPage wiki, TextView out) {
-        if (!uid.matches("[0-9]{9,10}")) { out.setText("UID phải gồm 9–10 chữ số.\n\n" + metaList(wiki.data())); return; }
+    /** Teams.suggest() text -> card: status badge from its first symbol, body lines coloured by kind. */
+    static Object[] suggestionBlock(String s) {
+        String[] lines = s.split("\n");
+        String head = lines[0];
+        String badge = head.startsWith("✅") ? "ĐỦ ĐỘI" : head.startsWith("🟡") ? "THAY NGƯỜI" : "THIẾU 1";
+        int color = head.startsWith("✅") ? Ui.GREEN : head.startsWith("🟡") ? Ui.GOLD : Ui.RED;
+        SpannableStringBuilder body = new SpannableStringBuilder();
+        for (int i = 1; i < lines.length; i++) {
+            String l = lines[i].trim();
+            if (i > 1) body.append("\n");
+            Ui.append(body, l, l.startsWith("↻") ? Ui.GOLD : l.startsWith("✗") ? Ui.RED : 0xFFC9CFDC);
+        }
+        return new Object[]{badge, color, head.substring(head.indexOf(' ') + 1), body};
+    }
+
+    void analyzeUid(String uid) {
+        if (!uid.matches("[0-9]{9,10}")) {
+            List<Object[]> b = metaBlocks(wiki.data());
+            b.add(0, new Object[]{"LỖI", Ui.RED, "UID phải gồm 9–10 chữ số", ""});
+            showBlocks(b);
+            return;
+        }
         prefs.edit().putString("uid", uid).apply();
-        out.setText("Đang đọc hồ sơ UID " + uid + " từ Enka.Network…");
+        List<Object[]> loading = new ArrayList<>();
+        loading.add(new Object[]{"", 0, "Đang đọc hồ sơ UID " + uid + "…", Ui.append(new SpannableStringBuilder(), "qua Enka.Network", Ui.MUTED)});
+        showBlocks(loading);
         Net.POOL.execute(() -> {
-            String text;
+            List<Object[]> out = new ArrayList<>();
             try {
-                org.json.JSONObject body = new org.json.JSONObject(Net.text("https://enka.network/api/uid/" + uid + "/"));
-                org.json.JSONObject p = body.optJSONObject("playerInfo");
-                java.util.Map<Integer, Integer> owned = Teams.ownedFromEnka(body);
-                org.json.JSONObject w = wiki.data();
-                StringBuilder b = new StringBuilder(p.optString("nickname") + " · AR " + p.optInt("level") + " · Cấp thế giới " + p.optInt("worldLevel"));
-                b.append("\nNhân vật trưng bày (").append(owned.size()).append("): ");
-                org.json.JSONArray cs = w.optJSONArray("characters");
+                JSONObject body = new JSONObject(Net.text("https://enka.network/api/uid/" + uid + "/"));
+                JSONObject p = body.optJSONObject("playerInfo");
+                Map<Integer, Integer> owned = Teams.ownedFromEnka(body);
+                JSONObject w = wiki.data();
+                SpannableStringBuilder info = new SpannableStringBuilder();
+                Ui.append(info, "AR " + p.optInt("level") + "  ·  Cấp thế giới " + p.optInt("worldLevel") + "\n\n", Ui.GOLD);
+                JSONArray cs = w.optJSONArray("characters");
                 int n = 0;
                 for (int i = 0; i < cs.length(); i++) {
-                    org.json.JSONObject c = cs.optJSONObject(i);
-                    if (owned.containsKey(c.optInt("id"))) b.append(n++ > 0 ? ", " : "").append(c.optString("n")).append(" Lv").append(owned.get(c.optInt("id")));
+                    JSONObject c = cs.optJSONObject(i);
+                    if (!owned.containsKey(c.optInt("id"))) continue;
+                    if (n++ > 0) info.append("  ·  ");
+                    Ui.append(info, c.optString("n"), Ui.elementColor(c.optString("e")));
+                    Ui.append(info, " " + owned.get(c.optInt("id")), Ui.MUTED);
                 }
-                b.append("\n(Game chỉ cho xem các nhân vật bạn đặt ở mục Trưng Bày Nhân Vật trong hồ sơ, tối đa 12. Đặt đúng các nhân vật mạnh nhất để gợi ý chính xác hơn.)\n\nĐỘI GỢI Ý  ✅ đủ người · 🟡 thay người cùng nguyên tố · 🔸 thiếu 1 người\n");
-                java.util.List<String> sug = Teams.suggest(w, owned, 10);
-                if (sug.isEmpty()) b.append("\nChưa ráp được đội meta nào: các đội cần có nhân vật chủ lực (người đầu tiên trong đội) và thiếu tối đa 2 người.\n");
-                for (String s : sug) b.append("\n").append(s).append("\n");
-                text = b + "\n" + metaList(w);
+                Ui.append(info, "\n\nChỉ thấy được nhân vật trong mục Trưng Bày Nhân Vật của hồ sơ (tối đa 12). Đặt nhân vật mạnh nhất vào đó để gợi ý chính xác hơn.", Ui.MUTED);
+                out.add(new Object[]{"", 0, p.optString("nickname"), info});
+                List<String> sug = Teams.suggest(w, owned, 10);
+                if (sug.isEmpty()) out.add(new Object[]{"", 0, "Chưa ráp được đội meta nào",
+                        Ui.append(new SpannableStringBuilder(), "Mỗi đội cần có nhân vật chủ lực (người đầu tiên) và thiếu tối đa 2 người.", Ui.MUTED)});
+                for (String s : sug) out.add(suggestionBlock(s));
+                out.addAll(metaBlocks(w));
             } catch (Exception e) {
                 String m = String.valueOf(e.getMessage());
-                text = m.contains("400") ? "UID sai định dạng." : m.contains("404") ? "Không tìm thấy UID này."
+                String msg = m.contains("400") ? "UID sai định dạng." : m.contains("404") ? "Không tìm thấy UID này."
                         : m.contains("424") ? "Game đang bảo trì hoặc Enka.Network đang cập nhật, thử lại sau."
                         : m.contains("429") ? "Hỏi quá nhiều lần, đợi một lát rồi thử lại."
                         : "Không đọc được hồ sơ: " + m;
+                out.add(new Object[]{"LỖI", Ui.RED, msg, ""});
             }
-            String result = text;
-            runOnUiThread(() -> out.setText(result));
+            runOnUiThread(() -> showBlocks(out));
         });
     }
+
+    // ---- Bản đồ ---------------------------------------------------------------------------------------
 
     void load() {
         int seq = ++loadSeq, id = MapData.MAP_IDS[mapIndex];
@@ -169,11 +326,11 @@ public class MainActivity extends Activity {
                     if (seq != loadSeq) return;
                     data = d;
                     map.setData(d);
-                    status.setText(String.format(Locale.GERMANY, "%,d điểm. Chạm vào mục để hiện trên bản đồ.", d.total));
+                    status.setText(String.format(Locale.GERMANY, "%,d điểm · chạm mục để hiện", d.total));
                     rebuildRows();
                 });
             } catch (Exception e) {
-                runOnUiThread(() -> { if (seq == loadSeq) status.setText("Lỗi tải dữ liệu: " + e.getMessage() + "\nChạm để thử lại."); });
+                runOnUiThread(() -> { if (seq == loadSeq) status.setText("Lỗi tải dữ liệu: " + e.getMessage() + " · chạm để thử lại"); });
             }
         });
     }
@@ -215,8 +372,8 @@ public class MainActivity extends Activity {
         boolean isDone = done.contains(id);
         new AlertDialog.Builder(this)
                 .setTitle(p.label.name)
-                .setMessage(p.label.group)
-                .setPositiveButton(isDone ? "Bỏ đánh dấu" : "✔ Đánh dấu đã nhặt", (d, w) -> {
+                .setMessage(p.label.group + (isDone ? " · đã nhặt" : ""))
+                .setPositiveButton(isDone ? "Bỏ đánh dấu" : "✓ Đã nhặt", (d, w) -> {
                     if (isDone) done.remove(id); else done.add(id);
                     prefs.edit().putStringSet("done", new HashSet<>(done)).apply(); // must store a copy
                     map.invalidate();
@@ -224,6 +381,47 @@ public class MainActivity extends Activity {
                 })
                 .setNegativeButton("Đóng", null)
                 .show();
+    }
+
+    /** Map category rows: group headers and label cards. Static parts take a Context so screenshot tests can draw them. */
+    static View groupRow(Context c, View v, MapData.Group g, boolean open) {
+        TextView t = v instanceof TextView ? (TextView) v : Ui.label(c, "");
+        t.setPadding(Ui.dp(c, 4), Ui.dp(c, 12), 0, Ui.dp(c, 4));
+        t.setText((open ? "▾  " : "▸  ") + g.name.toUpperCase() + "   " + g.labels.size());
+        return t;
+    }
+
+    static View labelRow(Context c, View v, MapData.Label l, Bitmap icon, boolean on, int got) {
+        LinearLayout r = v instanceof LinearLayout ? (LinearLayout) v : null;
+        if (r == null) {
+            r = new LinearLayout(c);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(Ui.dp(c, 10), Ui.dp(c, 8), Ui.dp(c, 14), Ui.dp(c, 8));
+            FrameLayout tile = new FrameLayout(c);
+            tile.setBackground(Ui.round(c, Ui.SURFACE2, 10, 0));
+            tile.setPadding(Ui.dp(c, 4), Ui.dp(c, 4), Ui.dp(c, 4), Ui.dp(c, 4));
+            tile.addView(new ImageView(c), new FrameLayout.LayoutParams(Ui.dp(c, 28), Ui.dp(c, 28)));
+            r.addView(tile);
+            TextView name = Ui.text(c, "", 15, Ui.TEXT, true);
+            name.setPadding(Ui.dp(c, 12), 0, 0, 0);
+            r.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            r.addView(Ui.text(c, "", 13, Ui.MUTED, false));
+            TextView check = Ui.text(c, "", 14, Ui.BG, true);
+            check.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Ui.dp(c, 22), Ui.dp(c, 22));
+            lp.leftMargin = Ui.dp(c, 12);
+            r.addView(check, lp);
+        }
+        r.setBackground(Ui.round(c, on ? 0xFF262F45 : Ui.SURFACE, 14, on ? Ui.GOLD : 0));
+        ((ImageView) ((FrameLayout) r.getChildAt(0)).getChildAt(0)).setImageBitmap(icon);
+        ((TextView) r.getChildAt(1)).setText(l.name);
+        TextView count = (TextView) r.getChildAt(2);
+        count.setText(got + "/" + l.points.size());
+        count.setTextColor(got == l.points.size() ? Ui.GREEN : Ui.MUTED);
+        TextView check = (TextView) r.getChildAt(3);
+        check.setText(on ? "✓" : "");
+        check.setBackground(on ? Ui.round(c, Ui.GOLD, 11, 0) : Ui.round(c, 0, 11, Ui.STROKE));
+        return r;
     }
 
     class Adapter extends BaseAdapter {
@@ -234,41 +432,16 @@ public class MainActivity extends Activity {
         @Override public int getItemViewType(int i) { return rows.get(i) instanceof MapData.Group ? 0 : 1; }
 
         public View getView(int i, View v, ViewGroup parent) {
-            float dp = getResources().getDisplayMetrics().density;
             Object row = rows.get(i);
             if (row instanceof MapData.Group) {
-                TextView t = v != null ? (TextView) v : new TextView(MainActivity.this);
-                t.setTypeface(Typeface.DEFAULT_BOLD);
-                t.setPadding(0, (int) (10 * dp), 0, (int) (10 * dp));
                 MapData.Group g = (MapData.Group) row;
-                boolean open = !query.isEmpty() || expanded.contains(g.name);
-                t.setText((open ? "▼  " : "▶  ") + g.name);
-                return t;
-            }
-            LinearLayout r = (LinearLayout) v;
-            if (r == null) {
-                r = new LinearLayout(MainActivity.this);
-                r.setGravity(Gravity.CENTER_VERTICAL);
-                r.setPadding((int) (8 * dp), (int) (4 * dp), 0, (int) (4 * dp));
-                CheckBox cb = new CheckBox(MainActivity.this);
-                cb.setClickable(false); // the row handles the click
-                cb.setFocusable(false);
-                r.addView(cb);
-                r.addView(new ImageView(MainActivity.this), (int) (24 * dp), (int) (24 * dp));
-                TextView name = new TextView(MainActivity.this);
-                name.setPadding((int) (8 * dp), 0, 0, 0);
-                r.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-                r.addView(new TextView(MainActivity.this));
+                return groupRow(MainActivity.this, v, g, !query.isEmpty() || expanded.contains(g.name));
             }
             MapData.Label l = (MapData.Label) row;
             int got = 0;
             for (MapData.Pt p : l.points) if (done.contains(String.valueOf(p.id))) got++;
-            ((CheckBox) r.getChildAt(0)).setChecked(map.shown.contains(l));
             Bitmap icon = map.icons.get(l.icon, () -> { notifyDataSetChanged(); map.invalidate(); });
-            ((ImageView) r.getChildAt(1)).setImageBitmap(icon);
-            ((TextView) r.getChildAt(2)).setText(l.name);
-            ((TextView) r.getChildAt(3)).setText(got + "/" + l.points.size());
-            return r;
+            return labelRow(MainActivity.this, v, l, icon, map.shown.contains(l), got);
         }
     }
 }

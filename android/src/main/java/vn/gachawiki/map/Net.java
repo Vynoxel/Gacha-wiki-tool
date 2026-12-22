@@ -21,7 +21,8 @@ import java.util.concurrent.Executors;
 
 final class Net {
     static final ExecutorService POOL = Executors.newFixedThreadPool(6);
-    static final Handler MAIN = new Handler(Looper.getMainLooper());
+    /** Created on first use, so loading Net (e.g. in unit tests) needs no main looper. */
+    static final class Main { static final Handler H = new Handler(Looper.getMainLooper()); }
 
     static AssetManager assets; // offline pack (tools/build_offline.py); set by MainActivity
 
@@ -104,7 +105,7 @@ final class Net {
                     if (bm != null && sizePx > 0) bm = Bitmap.createScaledBitmap(bm, sizePx, sizePx, true);
                 } catch (Exception ignored) { } // retried on next redraw
                 Bitmap res = bm;
-                MAIN.post(() -> {
+                Main.H.post(() -> {
                     pending.remove(url);
                     if (res != null) { cache.put(url, res); onLoaded.run(); }
                 });

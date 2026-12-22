@@ -2,3 +2,4 @@
 build/
 local.properties
 offline-assets/
+src/test/snapshots/
