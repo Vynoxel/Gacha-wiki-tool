@@ -172,6 +172,10 @@ final class WikiPage {
         list(s, "Nguyên liệu thiên phú (3 kỹ năng lên Lv.10)", o.optJSONArray("tm"), true);
         list(s, "Thiên phú", o.optJSONArray("sk"), false);
         list(s, "Cung mệnh", o.optJSONArray("cs"), false);
+        JSONArray bd = o.optJSONArray("bd");
+        for (int i = 0; bd != null && i < bd.length(); i++) build(s, bd.optJSONArray(i).optString(0), bd.optJSONArray(i).optJSONObject(1));
+        JSONArray who = o.optJSONArray("who");
+        if (who != null) line(s, "Nhân vật nên dùng (lựa chọn số 1)", join(who, ", "));
         line(s, null, "Phiên bản ra mắt: " + o.optString("v"));
 
         TextView t = new TextView(act);
@@ -182,6 +186,48 @@ final class WikiPage {
         ScrollView sv = new ScrollView(act);
         sv.addView(t);
         new AlertDialog.Builder(act).setTitle(o.optString("n")).setView(sv).setPositiveButton("Đóng", null).show();
+    }
+
+    static final String[][] PIECES = {{"sands", "Cát Thời Gian"}, {"goblet", "Ly Không Gian"}, {"circlet", "Nón Lý Trí"}};
+    static final String[][] TALENTS = {{"Burst", "Kỹ Năng Nộ"}, {"Skill", "Kỹ Năng Nguyên Tố"}, {"Normal Attack", "Tấn Công Thường"}};
+
+    /** Recommended build from tools/builds.json. Artifact options: one set = 4 pieces, several = 2+2 from them. */
+    void build(SpannableStringBuilder s, String label, JSONObject b) {
+        StringBuilder t = new StringBuilder();
+        JSONArray a = b.optJSONArray("a");
+        for (int i = 0; a != null && i < a.length(); i++) {
+            JSONArray opt = a.optJSONArray(i);
+            List<String> sets = new ArrayList<>();
+            for (int j = 0; j < opt.length(); j++)
+                sets.add(opt.optString(j));
+            t.append(i + 1).append(". ").append(sets.size() == 1 ? "4 món " + sets.get(0) : "2 món + 2 món, chọn từ: " + String.join(", ", sets)).append("\n");
+        }
+        JSONObject ms = b.optJSONObject("ms");
+        for (String[] p : PIECES) {
+            JSONArray v = ms == null ? null : ms.optJSONArray(p[0]);
+            if (v != null && v.length() > 0) t.append("\n").append(p[1]).append(": ").append(join(v, " / "));
+        }
+        JSONArray ss = b.optJSONArray("ss");
+        if (ss != null && ss.length() > 0) t.append("\nChỉ số phụ ưu tiên: ").append(join(ss, " > "));
+        JSONArray w = b.optJSONArray("w");
+        if (w != null && w.length() > 0) t.append("\nVũ khí: ").append(join(w, ", "));
+        JSONArray tp = b.optJSONArray("tp");
+        if (tp != null && tp.length() > 0) {
+            List<String> names = new ArrayList<>();
+            for (int i = 0; i < tp.length(); i++) {
+                String x = tp.optString(i);
+                for (String[] k : TALENTS) if (k[0].equals(x)) x = k[1];
+                names.add(x);
+            }
+            t.append("\nNâng thiên phú: ").append(String.join(" > ", names));
+        }
+        line(s, "Gợi ý build" + (label.isEmpty() ? "" : " · " + label) + " (" + wiki.optString("buildSource") + ")", t.toString().trim());
+    }
+
+    static String join(JSONArray a, String sep) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < a.length(); i++) b.append(i > 0 ? sep : "").append(a.optString(i));
+        return b.toString();
     }
 
     static void line(SpannableStringBuilder s, String title, String body) {

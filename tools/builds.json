@@ -1,0 +1,8413 @@
+{
+ "source": "genshin-builds.com (2026-12-22)",
+ "characters": {
+  "aino": {
+   "name": "Aino",
+   "build": {
+    "weapons": [
+     "Đại Kiếm Tây Phong",
+     "Sắc Nước Makhaira",
+     "Trí Tuệ Dung Luyện",
+     "Chìa Khóa Vạn Năng"
+    ],
+    "artifacts": [
+     [
+      "Khúc Ca Trăng Lụa"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Skill"
+    ]
+   }
+  },
+  "albedo": {
+   "name": "Albedo",
+   "build": {
+    "weapons": [
+     "Khúc Ca Núi Đá",
+     "Uraku Misugiri",
+     "Mảnh Trăng Ánh Sáng",
+     "Sáo Ezpitzal",
+     "Thần Kiếm Lê Minh",
+     "Ánh Lá Phán Quyết",
+     "Con Thoi Chu Sa",
+     "Bàn Nham Kết Lục"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Giấc Mộng Phù Hoa",
+      "Phiến Đá Lâu Đời",
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Phiến Đá Lâu Đời"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham",
+      "Phòng Ngự%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Phòng Ngự%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "alhaitham": {
+   "name": "Alhaitham",
+   "build": {
+    "weapons": [
+     "Ánh Lá Phán Quyết",
+     "Uraku Misugiri",
+     "Bàn Nham Kết Lục",
+     "Ánh Sáng Đêm Sương Mù",
+     "Haran Geppaku Futsu",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Nanh Sói",
+     "Toukabou Shigure",
+     "Kiếm Đen",
+     "Kiếm Chước Phong",
+     "Thiết Phong Kích",
+     "Hắc Nham Trường Kiếm",
+     "Thần Kiếm Lê Minh",
+     "Ánh Trăng Xiphos",
+     "Răng Nanh Rỉ Sét",
+     "Thiên Không Kiếm"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Ký Ức Rừng Sâu",
+      "Dấu Ấn Ngăn Cách",
+      "Elemental Mastery +80 set"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thảo"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Normal Attack",
+     "Burst"
+    ]
+   }
+  },
+  "aloy": {
+   "name": "Aloy",
+   "build": {
+    "weapons": [
+     "Sấm Sét Rung Động",
+     "Ngôi Sao Cực Đông",
+     "Cánh Thiên Không",
+     "Tuyệt Huyền",
+     "Cung Amos",
+     "Thợ Săn Hẻm Tối",
+     "Mẫu Đạm Nguyệt",
+     "Kẻ Săn Mồi",
+     "Cung Tế Lễ",
+     "Nỏ Kéo"
+    ],
+    "artifacts": [
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Dũng Sĩ Trong Băng Giá",
+      "Elemental Mastery +80 set",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "alyosha": {
+   "name": "Alyosha",
+   "build": {
+    "weapons": [
+     "Đoạn Thảo Trường Đao",
+     "Thương Tây Phong",
+     "Tamayuratei no Ohanashi",
+     "Ca Dao Hy Vọng",
+     "Xương Sống Thiên Không",
+     "Lao Xiên Cá"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Trái Tim Lửa Nung"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ",
+      "Ngày Nổi Gió"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tấn Công",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "amber": {
+   "name": "Amber",
+   "build": {
+    "weapons": [
+     "Màn Ảo Thuật Đầu Tiên",
+     "Nhược Thủy",
+     "Sấm Sét Rung Động",
+     "Cánh Thiên Không",
+     "Ngôi Sao Cực Đông",
+     "Nỏ Kéo",
+     "Cung Amos",
+     "Con Đường Thợ Săn",
+     "Mỏ Cò Xuyên Thấu",
+     "Cung Sắc Xanh",
+     "Cung Trừ Ma",
+     "Mẫu Đạm Nguyệt",
+     "Khúc Ca Tĩnh Lặng",
+     "Bài Ca Hoa Gió",
+     "Tuyệt Huyền",
+     "Lời Thề Xạ Thủ Thần",
+     "Cận Vệ Nhà Vua",
+     "Hậu Duệ Mặt Trời"
+    ],
+    "artifacts": [
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "Elemental Mastery +80 set",
+      "ATK +18% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "anastasya": {
+   "name": "Anastasya",
+   "build": {
+    "weapons": [
+     "Ngày Bạc",
+     "Giai Điệu Gió Thoảng",
+     "Cung Huyền Lê",
+     "Sấm Sét Rung Động",
+     "Ngôi Sao Cực Đông",
+     "Cánh Thiên Không",
+     "Cận Vệ Nhà Vua"
+    ],
+    "artifacts": [
+     [
+      "Buổi Đầu Của Lịch Sử"
+     ],
+     [
+      "Ảo Tưởng Vụn Vỡ Trong Bóng Tối"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ",
+      "Dòng Hồi Ức Bất Tận"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "arataki_itto": {
+   "name": "Arataki Itto",
+   "build": {
+    "weapons": [
+     "Xích Giác Phá Thạch Đao",
+     "Kiếm Li Cốt",
+     "Hải Đăng Bờ Biển Lau",
+     "Phán Quyết",
+     "Thiên Dương Rực Lửa",
+     "Kiếm Bạch Ảnh",
+     "Thiên Không Kiêu Ngạo"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Sao Băng Bay Ngược"
+     ],
+     [
+      "Giấc Mộng Phù Hoa",
+      "Phiến Đá Lâu Đời",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Phòng Ngự%",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "arlecchino": {
+   "name": "Arlecchino",
+   "build": {
+    "weapons": [
+     "Hình Thái Xích Nguyệt",
+     "Hòa Phác Diên",
+     "Quyền Trượng Cát Đỏ",
+     "Trượng Hộ Ma",
+     "Bi Ca Lumidouce",
+     "Hủy Diệt",
+     "Giáo Nịnh Thần",
+     "Thương Quyết Chiến",
+     "Thương Bạch Anh",
+     "Khúc Ca Vịnh Hẹp"
+    ],
+    "artifacts": [
+     [
+      "Mảnh Hài Hòa Bất Thường"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "ATK +18% set",
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Dư Âm Tế Lễ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "baizhu": {
+   "name": "Baizhu",
+   "build": {
+    "weapons": [
+     "Ngọc Bích Huy Hoàng",
+     "Mẫu Kim Phách",
+     "Tây Phong Mật Điển",
+     "Vòng Bạch Thần",
+     "Câu Chuyện Diệt Rồng",
+     "Cõi Mộng Ngàn Đêm"
+    ],
+    "artifacts": [
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Thiên Nham Vững Chắc",
+      "Vầng Sáng Vourukasha",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "HP",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "barbara": {
+   "name": "Barbara",
+   "build": {
+    "weapons": [
+     "Câu Chuyện Diệt Rồng",
+     "Vầng Trăng Bất Diệt",
+     "Mẫu Kim Phách",
+     "Sừng Rượu Vân Xanh",
+     "Tây Phong Mật Điển",
+     "Vòng Bạch Thần"
+    ],
+    "artifacts": [
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Tăng Trị Liệu",
+      "HP +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "HP%",
+     "HP"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "beidou": {
+   "name": "Beidou",
+   "build": {
+    "weapons": [
+     "Hải Đăng Bờ Biển Lau",
+     "Phán Quyết",
+     "Đường Cùng Của Sói",
+     "Kiếm Li Cốt",
+     "Thiên Dương Rực Lửa",
+     "Xích Giác Phá Thạch Đao",
+     "Bóng Tối Thủy Triều",
+     "Kiếm Vô Công",
+     "Nanh Sơn Vương",
+     "Akuoumaru",
+     "\"Bá Vương Tối Thượng Siêu Cấp Ma Kiếm\"",
+     "Vua Biển Hàng Hiệu",
+     "Thiên Không Kiêu Ngạo",
+     "Thiên Nham Cổ Kiếm"
+    ],
+    "artifacts": [
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Như Sấm Thịnh Nộ",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "bennett": {
+   "name": "Bennett",
+   "build": {
+    "weapons": [
+     "Ánh Sáng Đêm Sương Mù",
+     "Xá Tội",
+     "Thương Diệu",
+     "Phong Ưng Kiếm",
+     "Tia Sáng Nơi Hẻm Tối",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Khúc Ca Núi Đá",
+     "Thiên Không Kiếm",
+     "Kiếm Gỗ",
+     "Mẫu Trảm Nham",
+     "Tai Họa Eshu",
+     "Tây Phong Kiếm"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "HP%",
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa",
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "CRIT",
+     "HP%",
+     "Tấn Công%",
+     "HP"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "candace": {
+   "name": "Candace",
+   "build": {
+    "weapons": [
+     "Thương Tây Phong",
+     "Đoạn Thảo Trường Đao",
+     "Trượng Hộ Ma",
+     "Thương Quyết Chiến",
+     "Lao Xiên Cá",
+     "Mẫu Tinh Liêm",
+     "Xương Sống Thiên Không",
+     "Hắc Anh Thương"
+    ],
+    "artifacts": [
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "Nghi Thức Tông Thất Cổ",
+      "HP +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%",
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "HP%",
+     "HP"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "charlotte": {
+   "name": "Charlotte",
+   "build": {
+    "weapons": [
+     "Mẫu Kim Phách",
+     "Tây Phong Mật Điển",
+     "Câu Chuyện Diệt Rồng",
+     "Con Ngươi Tuyên Thệ",
+     "Rượu Và Thơ Nơi Hẻm Tối"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "ATK +18% set",
+      "Tăng Trị Liệu"
+     ],
+     [
+      "Thiếu Nữ Đáng Yêu"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu",
+      "Tấn Công%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích",
+     "Tấn Công",
+     "ST Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "chasca": {
+   "name": "Chasca",
+   "build": {
+    "weapons": [
+     "Xích Vũ Tinh Tựu",
+     "Nhược Thủy",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Sấm Sét Rung Động",
+     "Cánh Thiên Không",
+     "Cung Amos",
+     "Ngôi Sao Cực Đông",
+     "Hậu Duệ Mặt Trời",
+     "Phá Xích",
+     "Khúc Ca Tĩnh Lặng",
+     "Lông Vũ Thêu Hoa",
+     "Cung Trừ Ma",
+     "Máy Đo Cự Ly"
+    ],
+    "artifacts": [
+     [
+      "Bí Điển Obsidian"
+     ],
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "chevreuse": {
+   "name": "Chevreuse",
+   "build": {
+    "weapons": [
+     "Nhạc Sĩ Hương Thơm",
+     "Thương Tây Phong",
+     "Đối Thoại Của Hiền Giả Sa Mạc",
+     "Hắc Anh Thương",
+     "Thù Lao Của Chính Nghĩa",
+     "Mẫu Tinh Liêm"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ],
+     [
+      "HP +20% set",
+      "Tăng Trị Liệu",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Thiếu Nữ Đáng Yêu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "HP",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "chiori": {
+   "name": "Chiori",
+   "build": {
+    "weapons": [
+     "Uraku Misugiri",
+     "Mảnh Trăng Ánh Sáng",
+     "Bàn Nham Kết Lục",
+     "Khúc Ca Núi Đá",
+     "Thần Kiếm Lê Minh",
+     "Con Thoi Chu Sa",
+     "Ánh Lá Phán Quyết",
+     "Haran Geppaku Futsu",
+     "Ánh Sáng Đêm Sương Mù",
+     "Sắc Nước Lộng Lẫy",
+     "Nanh Sói"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim",
+      "Phiến Đá Lâu Đời",
+      "Giấc Mộng Phù Hoa"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Phòng Ngự%",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "chongyun": {
+   "name": "Chongyun",
+   "build": {
+    "weapons": [
+     "Kiếm Li Cốt",
+     "Đại Kiếm Tế Lễ",
+     "Thiên Dương Rực Lửa",
+     "Xích Giác Phá Thạch Đao",
+     "Hải Đăng Bờ Biển Lau",
+     "Phán Quyết",
+     "Đóa Hoa Tôn Màu Thép",
+     "Nanh Sơn Vương",
+     "Thiên Không Kiêu Ngạo",
+     "Kiếm Vô Công",
+     "Vua Biển Hàng Hiệu",
+     "Akuoumaru",
+     "Bóng Tối Thủy Triều",
+     "Sắc Nước Makhaira",
+     "Hắc Nham Trảm Đao",
+     "Đại Kiếm Tây Phong"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Dũng Sĩ Trong Băng Giá",
+      "Elemental Mastery +80 set",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "citlali": {
+   "name": "Citlali",
+   "build": {
+    "weapons": [
+     "Ánh Nhìn Tư Tế",
+     "Câu Chuyện Diệt Rồng",
+     "Tây Phong Mật Điển",
+     "Đàn Thiên Quang",
+     "Mảnh Chương Tế Lễ",
+     "Sao Đêm Rong Ruổi"
+    ],
+    "artifacts": [
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Giáo Quan"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "clorinde": {
+   "name": "Clorinde",
+   "build": {
+    "weapons": [
+     "Xá Tội",
+     "Ánh Lá Phán Quyết",
+     "Haran Geppaku Futsu",
+     "Ánh Sáng Đêm Sương Mù",
+     "Bàn Nham Kết Lục",
+     "Uraku Misugiri",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Tai Họa Eshu",
+     "Nhạc Khúc Biển Sâu",
+     "Kiếm Đen"
+    ],
+    "artifacts": [
+     [
+      "Mảnh Hài Hòa Bất Thường"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "Như Sấm Thịnh Nộ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "collei": {
+   "name": "Collei",
+   "build": {
+    "weapons": [
+     "Tiếng Thở Dài Vô Tận",
+     "Cung Tây Phong",
+     "Ngôi Sao Cực Đông",
+     "Cung Tế Lễ"
+    ],
+    "artifacts": [
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thảo",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "columbina": {
+   "name": "Columbina",
+   "build": {
+    "weapons": [
+     "Dạ Khúc Hạ Màn",
+     "Mẫu Kim Phách",
+     "Ngọc Bích Hiến Tế",
+     "Tây Phong Mật Điển"
+    ],
+    "artifacts": [
+     [
+      "Khúc Ca Trăng Lụa"
+     ],
+     [
+      "Khúc Ca Của Trăng Và Sao Mai"
+     ],
+     [
+      "HP +20% set",
+      "Elemental Mastery +80 set",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "HP%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "cyno": {
+   "name": "Cyno",
+   "build": {
+    "weapons": [
+     "Quyền Trượng Cát Đỏ",
+     "Tai Họa Và Hối Hận",
+     "Hòa Phác Diên",
+     "Khúc Ca Vịnh Hẹp",
+     "Bi Ca Lumidouce",
+     "Hào Quang Tách Rời",
+     "Trượng Hộ Ma",
+     "Thương Bạch Anh",
+     "Thương Quyết Chiến",
+     "Nhạc Sĩ Hương Thơm",
+     "Giáo Thập Tự Kitain",
+     "Mũi Nhọn Của Gió",
+     "Xương Sống Thiên Không",
+     "Thương Tây Phong"
+    ],
+    "artifacts": [
+     [
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Đóa Hoa Trang Viên Thất Lạc"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set",
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "dahlia": {
+   "name": "Dahlia",
+   "build": {
+    "weapons": [
+     "Tây Phong Kiếm",
+     "Chìa Khóa Khaj-Nisut",
+     "Kiếm Bến Tàu",
+     "Khúc Ca Núi Đá",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Kiếm Phi Thiên"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "HP +20% set",
+      "HP +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "HP"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "danica": {
+   "name": "Danica",
+   "build": {
+    "weapons": [
+     "Thủy Triều Mùa Xuân"
+    ],
+    "artifacts": [
+     [
+      "Trái Tim Lửa Nung"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Ảo Tưởng Vụn Vỡ Trong Bóng Tối"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Normal Attack",
+     "Burst"
+    ]
+   }
+  },
+  "dehya": {
+   "name": "Dehya",
+   "build": {
+    "weapons": [
+     "Hải Đăng Bờ Biển Lau",
+     "Xích Giác Phá Thạch Đao",
+     "Phán Quyết",
+     "Đường Cùng Của Sói",
+     "Nanh Sơn Vương",
+     "Kiếm Li Cốt",
+     "Đóa Hoa Tôn Màu Thép",
+     "Vũ Tài",
+     "Bóng Tối Thủy Triều",
+     "\"Bá Vương Tối Thượng Siêu Cấp Ma Kiếm\"",
+     "Gậy Đàm Phán",
+     "Kiếm Vô Công",
+     "Thiên Dương Rực Lửa",
+     "Thiên Không Kiêu Ngạo",
+     "Akuoumaru"
+    ],
+    "artifacts": [
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Vầng Sáng Vourukasha"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "Nghi Thức Tông Thất Cổ",
+      "ATK +18% set"
+     ],
+     [
+      "Ảo Mộng Chưa Hoàn Thành"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "HP%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "diluc": {
+   "name": "Diluc",
+   "build": {
+    "weapons": [
+     "Hải Đăng Bờ Biển Lau",
+     "Xích Giác Phá Thạch Đao",
+     "Thiên Dương Rực Lửa",
+     "Phán Quyết",
+     "Kiếm Li Cốt",
+     "Nanh Sơn Vương",
+     "Đường Cùng Của Sói",
+     "Kiếm Vô Công",
+     "Tiếng Gió Trong Rừng Thông",
+     "Vũ Tài",
+     "Đóa Hoa Tôn Màu Thép",
+     "Bóng Tối Thủy Triều",
+     "Hắc Nham Trảm Đao",
+     "Thiên Không Kiêu Ngạo",
+     "Đao Chấn Động"
+    ],
+    "artifacts": [
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "diona": {
+   "name": "Diona",
+   "build": {
+    "weapons": [
+     "Cung Tây Phong",
+     "Cung Tế Lễ",
+     "Cung Tế Lễ",
+     "Tiếng Thở Dài Vô Tận",
+     "Màn Mưa Tơ Lòng",
+     "Cung Phản Khúc",
+     "Thanh Âm Lạnh Lẽo"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "HP +20% set",
+      "HP +20% set",
+      "Dấu Ấn Ngăn Cách",
+      "Tăng Trị Liệu"
+     ],
+     [
+      "Thiếu Nữ Đáng Yêu"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "HP"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "dori": {
+   "name": "Dori",
+   "build": {
+    "weapons": [
+     "Đại Kiếm Tây Phong",
+     "Đại Kiếm Tế Lễ",
+     "Trường Đao Katsuragi",
+     "Vương Khí Rừng Sâu"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Kẻ Lưu Đày"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu",
+      "HP%",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "durin": {
+   "name": "Durin",
+   "build": {
+    "weapons": [
+     "Hắc Ám Xâm Thực",
+     "Bàn Nham Kết Lục",
+     "Ánh Sáng Đêm Sương Mù",
+     "Haran Geppaku Futsu",
+     "Xá Tội",
+     "Ánh Lá Phán Quyết",
+     "Thương Diệu",
+     "Uraku Misugiri",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Sắc Nước Lộng Lẫy",
+     "Mảnh Trăng Ánh Sáng",
+     "Nanh Sói",
+     "Kiếm Chước Phong",
+     "Thần Kiếm Lê Minh",
+     "Bình Minh Của Người Dệt Trăng",
+     "Thiết Phong Kích",
+     "Toukabou Shigure",
+     "Nhạc Khúc Biển Sâu"
+    ],
+    "artifacts": [
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "ATK +18% set",
+      "Elemental Mastery +80 set",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa",
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "emilie": {
+   "name": "Emilie",
+   "build": {
+    "weapons": [
+     "Bi Ca Lumidouce",
+     "Hủy Diệt",
+     "Nhạc Sĩ Hương Thơm",
+     "Trượng Hộ Ma",
+     "Đoạn Thảo Trường Đao",
+     "Quyền Trượng Cát Đỏ",
+     "Hòa Phác Diên",
+     "Hình Thái Xích Nguyệt",
+     "Thương Quyết Chiến",
+     "Xương Sống Thiên Không",
+     "Tamayuratei no Ohanashi",
+     "Mũi Nhọn Của Gió",
+     "Thương Thiên Nham",
+     "Mũi Khoan Thăm Dò",
+     "Thương Tây Phong",
+     "Giáo Thập Tự Kitain"
+    ],
+    "artifacts": [
+     [
+      "Ảo Mộng Chưa Hoàn Thành"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Ký Ức Rừng Sâu",
+      "Đoàn Kịch Hoàng Kim",
+      "ATK +18% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thảo"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "escoffier": {
+   "name": "Escoffier",
+   "build": {
+    "weapons": [
+     "Nhạc Sĩ Hương Thơm",
+     "Đoạn Thảo Trường Đao",
+     "Hủy Diệt",
+     "Trượng Hộ Ma",
+     "Hào Quang Tách Rời",
+     "Bi Ca Lumidouce",
+     "Quyền Trượng Cát Đỏ",
+     "Giáo Nịnh Thần",
+     "Giáo Thập Tự Kitain",
+     "Thương Quyết Chiến",
+     "Thương Tây Phong",
+     "Xương Sống Thiên Không",
+     "Quyền Trượng Kẻ Thánh Tế",
+     "Hòa Phác Diên",
+     "Hình Thái Xích Nguyệt",
+     "Mũi Khoan Thăm Dò",
+     "Tamayuratei no Ohanashi",
+     "Mũi Đinh Trấn Núi",
+     "Vây Cá Chẻ Sóng"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim",
+      "15_cryo_dmg_set",
+      "ATK +18% set",
+      "Energy Recharge +20% set"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng",
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "eula": {
+   "name": "Eula",
+   "build": {
+    "weapons": [
+     "Tiếng Gió Trong Rừng Thông",
+     "Đường Cùng Của Sói",
+     "Hải Đăng Bờ Biển Lau",
+     "Thiên Không Kiêu Ngạo",
+     "Phán Quyết",
+     "Kiếm Vô Công",
+     "Xích Giác Phá Thạch Đao",
+     "Kiếm Li Cốt",
+     "\"Bá Vương Tối Thượng Siêu Cấp Ma Kiếm\"",
+     "Vua Biển Hàng Hiệu",
+     "Akuoumaru",
+     "Bóng Tối Thủy Triều",
+     "Thiên Nham Cổ Kiếm",
+     "Mẫu Cổ Hoa",
+     "Tuyết Vùi Tinh Ngân",
+     "Đại Kiếm Phi Thiên"
+    ],
+    "artifacts": [
+     [
+      "Lửa Trắng Xám"
+     ],
+     [
+      "Lửa Trắng Xám",
+      "Kỵ Sĩ Đạo Nhuốm Máu"
+     ],
+     [
+      "Lửa Trắng Xám",
+      "Kỵ Sĩ Đạo Nhuốm Máu",
+      "ATK +18% set"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "ATK +18% set",
+      "ATK +18% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng Sát Thương Vật Lý"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "faruzan": {
+   "name": "Faruzan",
+   "build": {
+    "weapons": [
+     "Cung Tây Phong",
+     "Tiếng Thở Dài Vô Tận",
+     "Móc Cạm Bẫy",
+     "Sông Cạn",
+     "Lạc Hà",
+     "Cung Tế Lễ"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Phong"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "fischl": {
+   "name": "Fischl",
+   "build": {
+    "weapons": [
+     "Biên Niên Sử Bình Minh",
+     "Ngôi Sao Cực Đông",
+     "Nhược Thủy",
+     "Sấm Sét Rung Động",
+     "Con Đường Thợ Săn",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Cánh Thiên Không",
+     "Xích Vũ Tinh Tựu",
+     "Khúc Ca Tĩnh Lặng",
+     "Phá Xích",
+     "Cung Amos",
+     "Thợ Săn Hẻm Tối",
+     "Cung Sắc Xanh",
+     "Tuyệt Huyền",
+     "Lạc Hà"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim",
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Tôn Giả Trầm Lặng"
+     ],
+     [
+      "ATK +18% set",
+      "Như Sấm Thịnh Nộ",
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "flins": {
+   "name": "Flins",
+   "build": {
+    "weapons": [
+     "Tàn Tích Nhuốm Máu",
+     "Quyền Trượng Cát Đỏ",
+     "Hào Quang Tách Rời",
+     "Trượng Hộ Ma",
+     "Nhạc Sĩ Hương Thơm",
+     "Hòa Phác Diên",
+     "Bi Ca Lumidouce",
+     "Tai Họa Và Hối Hận",
+     "Hình Thái Xích Nguyệt",
+     "Giáo Nịnh Thần",
+     "Thương Quyết Chiến",
+     "Khúc Ca Vịnh Hẹp",
+     "Hủy Diệt",
+     "Xẻng Đào Vàng",
+     "Mũi Nhọn Của Gió",
+     "Quyền Trượng Kẻ Thánh Tế",
+     "Thương Hắc Nham",
+     "Xương Sống Thiên Không"
+    ],
+    "artifacts": [
+     [
+      "Đêm Trời Hé Lộ"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "ATK +18% set",
+      "Elemental Mastery +80 set",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "freminet": {
+   "name": "Freminet",
+   "build": {
+    "weapons": [
+     "Thiên Không Kiêu Ngạo",
+     "Nanh Sơn Vương",
+     "Thiên Dương Rực Lửa",
+     "Tiếng Gió Trong Rừng Thông",
+     "Phán Quyết",
+     "Đường Cùng Của Sói",
+     "Hải Đăng Bờ Biển Lau",
+     "Xích Giác Phá Thạch Đao",
+     "Kiếm Li Cốt",
+     "Kiếm Vô Công",
+     "Mẫu Cổ Hoa",
+     "Bóng Tối Thủy Triều",
+     "Tuyết Vùi Tinh Ngân"
+    ],
+    "artifacts": [
+     [
+      "Lửa Trắng Xám"
+     ],
+     [
+      "Lửa Trắng Xám",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Physical DMG +25% set",
+      "and5_physical_dmg_set",
+      "Đoàn Kịch Hoàng Kim",
+      "ATK +18% set"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng Sát Thương Vật Lý"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Normal Attack",
+     "Burst"
+    ]
+   }
+  },
+  "furina": {
+   "name": "Furina",
+   "build": {
+    "weapons": [
+     "Sắc Nước Lộng Lẫy",
+     "Bàn Nham Kết Lục",
+     "Răng Nanh Rỉ Sét",
+     "Chìa Khóa Khaj-Nisut",
+     "Uraku Misugiri",
+     "Ống Đồng Fleuve Cendre",
+     "Tây Phong Kiếm",
+     "Nanh Sói",
+     "Haran Geppaku Futsu",
+     "Ánh Lá Phán Quyết",
+     "Ánh Sáng Đêm Sương Mù",
+     "Thiên Không Kiếm",
+     "Kiếm Bến Tàu",
+     "Thần Kiếm Lê Minh"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "Đoàn Kịch Hoàng Kim",
+      "HP +20% set",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%",
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "Crit DMG",
+     "HP"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "gaming": {
+   "name": "Gaming",
+   "build": {
+    "weapons": [
+     "Chiến Hùng Ca Của Sói",
+     "Kiếm Li Cốt",
+     "Xích Giác Phá Thạch Đao",
+     "Thiên Dương Rực Lửa",
+     "Phán Quyết",
+     "Hải Đăng Bờ Biển Lau",
+     "Móc Trĩu Quả",
+     "Đường Cùng Của Sói",
+     "Vũ Tài",
+     "Đóa Hoa Tôn Màu Thép",
+     "Thiên Nham Cổ Kiếm",
+     "Kiếm Vô Công",
+     "Bóng Tối Thủy Triều",
+     "\"Bá Vương Tối Thượng Siêu Cấp Ma Kiếm\"",
+     "Sắc Nước Makhaira"
+    ],
+    "artifacts": [
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Lời Thề Đêm Dài"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "ganyu": {
+   "name": "Ganyu",
+   "build": {
+    "weapons": [
+     "Xích Vũ Tinh Tựu",
+     "Con Đường Thợ Săn",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Nhược Thủy",
+     "Cung Amos",
+     "Ngôi Sao Cực Đông",
+     "Cánh Thiên Không",
+     "Sấm Sét Rung Động",
+     "Lông Vũ Thêu Hoa",
+     "Cung Trừ Ma",
+     "Hậu Duệ Mặt Trời",
+     "Mẫu Đạm Nguyệt"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ],
+     [
+      "Ảo Mộng Chưa Hoàn Thành"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "gorou": {
+   "name": "Gorou",
+   "build": {
+    "weapons": [
+     "Cung Tây Phong",
+     "Móc Cạm Bẫy",
+     "Cung Tế Lễ",
+     "Tiếng Thở Dài Vô Tận"
+    ],
+    "artifacts": [
+     [
+      "Kẻ Lưu Đày"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "Khúc Ca Trăng Lụa"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Khúc Ca Trăng Lụa"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "Phòng Ngự%",
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham",
+      "Phòng Ngự%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Phòng Ngự%",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "hu_tao": {
+   "name": "Hu Tao",
+   "build": {
+    "weapons": [
+     "Trượng Hộ Ma",
+     "Quyền Trượng Cát Đỏ",
+     "Khúc Ca Vịnh Hẹp",
+     "Bi Ca Lumidouce",
+     "Tai Ương Của Rồng",
+     "Thương Quyết Chiến",
+     "Hòa Phác Diên",
+     "Thương Thiên Nham",
+     "Mũi Nhọn Của Gió",
+     "Thương Bạch Anh",
+     "Thương Hắc Nham",
+     "Giáo Thập Tự Kitain",
+     "Thù Lao Của Chính Nghĩa"
+    ],
+    "artifacts": [
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "Elemental Mastery +80 set",
+      "HP +20% set"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "HP%",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "iansan": {
+   "name": "Iansan",
+   "build": {
+    "weapons": [
+     "Đoạn Thảo Trường Đao",
+     "Nhạc Sĩ Hương Thơm",
+     "Hủy Diệt",
+     "Thương Tây Phong",
+     "Tamayuratei no Ohanashi",
+     "Xương Sống Thiên Không",
+     "Giáo Nịnh Thần",
+     "Mũi Nhọn Của Gió",
+     "Giáo Thập Tự Kitain"
+    ],
+    "artifacts": [
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "ATK +18% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "ifa": {
+   "name": "Ifa",
+   "build": {
+    "weapons": [
+     "Hòa Giấc Trong Nắng Mai",
+     "Ánh Nhìn Tư Tế",
+     "Cõi Mộng Ngàn Đêm",
+     "Sao Đêm Rong Ruổi",
+     "Mảnh Chương Tế Lễ",
+     "Hải Đồ Vạn Quốc",
+     "Vòng Bạch Thần",
+     "Câu Chuyện Diệt Rồng"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Bí Điển Obsidian"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "illuga": {
+   "name": "Illuga",
+   "build": {
+    "weapons": [
+     "Thương Tây Phong",
+     "Tai Ương Của Rồng",
+     "Giáo Thập Tự Kitain",
+     "Đoạn Thảo Trường Đao"
+    ],
+    "artifacts": [
+     [
+      "Khúc Ca Trăng Lụa"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "ineffa": {
+   "name": "Ineffa",
+   "build": {
+    "weapons": [
+     "Hào Quang Tách Rời",
+     "Quyền Trượng Cát Đỏ",
+     "Bi Ca Lumidouce",
+     "Nhạc Sĩ Hương Thơm",
+     "Trượng Hộ Ma",
+     "Tàn Tích Nhuốm Máu",
+     "Hủy Diệt",
+     "Hòa Phác Diên",
+     "Hình Thái Xích Nguyệt",
+     "Thương Quyết Chiến",
+     "Đoạn Thảo Trường Đao",
+     "Khúc Ca Vịnh Hẹp",
+     "Giáo Nịnh Thần",
+     "Xẻng Đào Vàng",
+     "Quyền Trượng Kẻ Thánh Tế",
+     "Xương Sống Thiên Không"
+    ],
+    "artifacts": [
+     [
+      "Khúc Ca Của Trăng Và Sao Mai"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Khúc Ca Trăng Lụa"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "jahoda": {
+   "name": "Jahoda",
+   "build": {
+    "weapons": [
+     "Cung Tây Phong",
+     "Tiếng Thở Dài Vô Tận",
+     "Dây Mưa Của Cầu Vồng",
+     "Móc Cạm Bẫy"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Khúc Ca Trăng Lụa"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu",
+      "Tấn Công%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "jean": {
+   "name": "Jean",
+   "build": {
+    "weapons": [
+     "Bàn Nham Kết Lục",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Ánh Sáng Đêm Sương Mù",
+     "Haran Geppaku Futsu",
+     "Thiên Không Kiếm",
+     "Răng Nanh Rỉ Sét",
+     "Tây Phong Kiếm",
+     "Đoản Đao Amenoma",
+     "Kiếm Chước Phong",
+     "Phong Ưng Kiếm",
+     "Kiếm Sáo",
+     "Kiếm Gỗ",
+     "Tiếng Hét Của Rồng"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "Nghi Thức Tông Thất Cổ",
+      "Anemo DMG Bonus +15% set",
+      "ATK +18% set"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Phong",
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "kachina": {
+   "name": "Kachina",
+   "build": {
+    "weapons": [
+     "Thương Tây Phong",
+     "Vết Tích Cầu Vồng",
+     "Đoạn Thảo Trường Đao",
+     "Mẫu Tinh Liêm"
+    ],
+    "artifacts": [
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Phiến Đá Lâu Đời"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham",
+      "Phòng Ngự%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Phòng Ngự%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "kaedehara_kazuha": {
+   "name": "Kaedehara Kazuha",
+   "build": {
+    "weapons": [
+     "Lời Thề Tự Do Cổ Xưa",
+     "Tây Phong Kiếm",
+     "Ánh Trăng Xiphos",
+     "Kiếm Tế Lễ",
+     "Ống Đồng Fleuve Cendre",
+     "Thiên Không Kiếm",
+     "Thiết Phong Kích",
+     "Toukabou Shigure",
+     "Kiếm Phi Thiên"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Như Sấm Thịnh Nộ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "NA"
+    ]
+   }
+  },
+  "kaeya": {
+   "name": "Kaeya",
+   "build": {
+    "weapons": [
+     "Ánh Sáng Đêm Sương Mù",
+     "Xá Tội",
+     "Ánh Lá Phán Quyết",
+     "Haran Geppaku Futsu",
+     "Sắc Nước Lộng Lẫy",
+     "Mảnh Trăng Ánh Sáng",
+     "Kiếm Chước Phong",
+     "Bàn Nham Kết Lục",
+     "Nhạc Khúc Biển Sâu",
+     "Đoản Đao Amenoma",
+     "Thần Kiếm Lê Minh",
+     "Thiên Không Kiếm",
+     "Tây Phong Kiếm"
+    ],
+    "artifacts": [
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "15_cryo_dmg_set",
+      "ATK +18% set",
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Normal Attack",
+     "Skill"
+    ]
+   }
+  },
+  "kamisato_ayaka": {
+   "name": "Kamisato Ayaka",
+   "build": {
+    "weapons": [
+     "Ánh Sáng Đêm Sương Mù",
+     "Haran Geppaku Futsu",
+     "Ánh Lá Phán Quyết",
+     "Bàn Nham Kết Lục",
+     "Kiếm Chước Phong",
+     "Nhạc Khúc Biển Sâu",
+     "Phong Ưng Kiếm",
+     "Thiên Không Kiếm",
+     "Nhạc Khúc Biển Sâu",
+     "Đoản Đao Amenoma",
+     "Kiếm Đen",
+     "Kagotsurube Isshin",
+     "Thần Kiếm Lê Minh"
+    ],
+    "artifacts": [
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá",
+      "ATK +18% set"
+     ],
+     [
+      "ATK +18% set",
+      "ATK +18% set"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá",
+      "Nghi Thức Tông Thất Cổ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "ST Bạo Kích",
+      "Tấn Công%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Normal Attack",
+     "Skill"
+    ]
+   }
+  },
+  "kamisato_ayato": {
+   "name": "Kamisato Ayato",
+   "build": {
+    "weapons": [
+     "Haran Geppaku Futsu",
+     "Bàn Nham Kết Lục",
+     "Ánh Sáng Đêm Sương Mù",
+     "Ánh Lá Phán Quyết",
+     "Thiên Không Kiếm",
+     "Sắc Nước Lộng Lẫy",
+     "Mảnh Trăng Ánh Sáng",
+     "Kiếm Chước Phong",
+     "Nhạc Khúc Biển Sâu",
+     "Kiếm Đen",
+     "Kagotsurube Isshin",
+     "Tiếng Hét Của Rồng",
+     "Thần Kiếm Lê Minh",
+     "Kiếm Sáo",
+     "Lưỡi Kiếm Narzissenkreuz"
+    ],
+    "artifacts": [
+     [
+      "Trái Tim Trầm Luân"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "Giấc Mộng Thủy Tiên"
+     ],
+     [
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "ATK +18% set"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Dư Âm Tế Lễ"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "kaveh": {
+   "name": "Kaveh",
+   "build": {
+    "weapons": [
+     "Trí Tuệ Dung Luyện",
+     "Đại Kiếm Tây Phong",
+     "Đại Kiếm Tế Lễ",
+     "Đóa Hoa Tôn Màu Thép",
+     "Đường Cùng Của Sói",
+     "Tiếng Gió Trong Rừng Thông",
+     "Sắc Nước Makhaira",
+     "Trường Đao Katsuragi",
+     "Thiên Không Kiêu Ngạo",
+     "Vương Khí Rừng Sâu",
+     "Vũ Tài"
+    ],
+    "artifacts": [
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Đóa Hoa Trang Viên Thất Lạc"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Normal Attack",
+     "Skill"
+    ]
+   }
+  },
+  "keqing": {
+   "name": "Keqing",
+   "build": {
+    "weapons": [
+     "Ánh Sáng Đêm Sương Mù",
+     "Bàn Nham Kết Lục",
+     "Haran Geppaku Futsu",
+     "Ánh Lá Phán Quyết",
+     "Uraku Misugiri",
+     "Thần Kiếm Lê Minh",
+     "Sắc Nước Lộng Lẫy",
+     "Mảnh Trăng Ánh Sáng",
+     "Xá Tội",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Nanh Sói",
+     "Kiếm Đen",
+     "Toukabou Shigure",
+     "Tai Họa Eshu",
+     "Thiết Phong Kích",
+     "Nhạc Khúc Biển Sâu",
+     "Kiếm Chước Phong",
+     "Tiếng Hét Của Rồng"
+    ],
+    "artifacts": [
+     [
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Tôn Giả Trầm Lặng"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Như Sấm Thịnh Nộ",
+      "Elemental Mastery +80 set",
+      "ATK +18% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "kinich": {
+   "name": "Kinich",
+   "build": {
+    "weapons": [
+     "Nanh Sơn Vương",
+     "Chiến Hùng Ca Của Sói",
+     "Thiên Dương Rực Lửa",
+     "Hải Đăng Bờ Biển Lau",
+     "Kiếm Li Cốt",
+     "Phán Quyết",
+     "Đao Chấn Động",
+     "Đường Cùng Của Sói",
+     "Xích Giác Phá Thạch Đao"
+    ],
+    "artifacts": [
+     [
+      "Bí Điển Obsidian"
+     ],
+     [
+      "Ảo Mộng Chưa Hoàn Thành"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Ký Ức Rừng Sâu",
+      "ATK +18% set",
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thảo"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "kirara": {
+   "name": "Kirara",
+   "build": {
+    "weapons": [
+     "Chìa Khóa Khaj-Nisut",
+     "Kiếm Gỗ",
+     "Kiếm Bến Tàu",
+     "Tây Phong Kiếm",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Kiếm Tế Lễ"
+    ],
+    "artifacts": [
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Thiên Nham Vững Chắc",
+      "Vầng Sáng Vourukasha"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "HP"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "klee": {
+   "name": "Klee",
+   "build": {
+    "weapons": [
+     "Chân Ngôn Bí Hạp",
+     "Điển Tích Tây Phong",
+     "Chân Ý Của Kagura",
+     "Tâm Niệm Sắc Màu",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Quản Đốc Vàng Ròng",
+     "Hồi Ức Tulaytullah",
+     "Thời Khắc Lướt Sóng",
+     "Quyển Thiên Không",
+     "Chương Nhạc Lang Thang",
+     "Nhật Nguyệt Hạp",
+     "Ngọc Bích Hiến Tế",
+     "Dòng Chảy Tinh Khiết"
+    ],
+    "artifacts": [
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Hiền Nhân Bốc Lửa"
+     ],
+     [
+      "Dư Âm Tế Lễ"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "ATK +18% set",
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ],
+     [
+      "Mảnh Hài Hòa Bất Thường"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "kujou_sara": {
+   "name": "Kujou Sara",
+   "build": {
+    "weapons": [
+     "Cánh Thiên Không",
+     "Ngôi Sao Cực Đông",
+     "Tiếng Thở Dài Vô Tận",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Nhược Thủy",
+     "Con Đường Thợ Săn",
+     "Sấm Sét Rung Động",
+     "Cung Amos",
+     "Lạc Hà",
+     "Ánh Trăng Mouun",
+     "Thợ Săn Hẻm Tối",
+     "Cung Sắc Xanh",
+     "Hậu Duệ Mặt Trời",
+     "Cung Tế Lễ",
+     "Phá Xích",
+     "Cung Tây Phong"
+    ],
+    "artifacts": [
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "ATK +18% set",
+      "Như Sấm Thịnh Nộ",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "kuki_shinobu": {
+   "name": "Kuki Shinobu",
+   "build": {
+    "weapons": [
+     "Lời Thề Tự Do Cổ Xưa",
+     "Ánh Trăng Xiphos",
+     "Thiết Phong Kích",
+     "Chìa Khóa Khaj-Nisut",
+     "Toukabou Shigure",
+     "Kiếm Sắt Đen",
+     "Kiếm Gỗ"
+    ],
+    "artifacts": [
+     [
+      "Đóa Hoa Trang Viên Thất Lạc"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set"
+     ],
+     [
+      "Như Sấm Thịnh Nộ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tinh Thông Nguyên Tố",
+     "HP%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "lan_yan": {
+   "name": "Lan Yan",
+   "build": {
+    "weapons": [
+     "Trần Quang Thất Dụ",
+     "Ánh Nhìn Tư Tế",
+     "Câu Chuyện Diệt Rồng",
+     "Tây Phong Mật Điển",
+     "Dư Âm Tiếng Hạc",
+     "Vòng Bạch Thần",
+     "Mẫu Kim Phách"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "lauma": {
+   "name": "Lauma",
+   "build": {
+    "weapons": [
+     "Kính Dệt Màn Đêm",
+     "Cõi Mộng Ngàn Đêm",
+     "Đàn Thiên Quang",
+     "Ánh Nhìn Tư Tế",
+     "Hòa Giấc Trong Nắng Mai",
+     "Quả Mọng",
+     "Đèn Tủy Đen"
+    ],
+    "artifacts": [
+     [
+      "Khúc Ca Trăng Lụa"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Đêm Trời Hé Lộ"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "layla": {
+   "name": "Layla",
+   "build": {
+    "weapons": [
+     "Chìa Khóa Khaj-Nisut",
+     "Kiếm Bến Tàu",
+     "Bàn Nham Kết Lục",
+     "Tây Phong Kiếm",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Kiếm Phi Thiên"
+    ],
+    "artifacts": [
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Vầng Sáng Vourukasha",
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "HP"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "linnea": {
+   "name": "Linnea",
+   "build": {
+    "weapons": [
+     "Lời Thề Vàng Sương Giá",
+     "Tiếng Thở Dài Vô Tận",
+     "Nhược Thủy",
+     "Con Đường Thợ Săn",
+     "Nỏ Kéo",
+     "Xích Vũ Tinh Tựu",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Sấm Sét Rung Động",
+     "Cánh Thiên Không",
+     "Ngôi Sao Cực Đông"
+    ],
+    "artifacts": [
+     [
+      "Khúc Ca Của Trăng Và Sao Mai"
+     ],
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "Giấc Mộng Phù Hoa",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Phòng Ngự%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Phòng Ngự%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "lisa": {
+   "name": "Lisa",
+   "build": {
+    "weapons": [
+     "Chân Ngôn Bí Hạp",
+     "Tâm Niệm Sắc Màu",
+     "Chân Ý Của Kagura",
+     "Điển Tích Tây Phong",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Thời Khắc Lướt Sóng",
+     "Cõi Mộng Ngàn Đêm",
+     "Quản Đốc Vàng Ròng",
+     "Chương Nhạc Lang Thang",
+     "Nhật Nguyệt Hạp",
+     "Ngọc Bích Hiến Tế",
+     "Dòng Chảy Tinh Khiết",
+     "Hải Đồ Vạn Quốc"
+    ],
+    "artifacts": [
+     [
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Tôn Giả Trầm Lặng"
+     ],
+     [
+      "Như Sấm Thịnh Nộ",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "lohen": {
+   "name": "Lohen",
+   "build": {
+    "weapons": [
+     "Tai Họa Và Hối Hận",
+     "Hào Quang Tách Rời",
+     "Hòa Phác Diên",
+     "Trượng Hộ Ma",
+     "Nhạc Sĩ Hương Thơm",
+     "Hình Thái Xích Nguyệt",
+     "Bi Ca Lumidouce",
+     "Hủy Diệt",
+     "Tàn Tích Nhuốm Máu",
+     "Quyền Trượng Cát Đỏ",
+     "Xương Sống Thiên Không",
+     "Thương Quyết Chiến",
+     "Giáo Nịnh Thần",
+     "Quyền Trượng Kẻ Thánh Tế",
+     "Thương Hắc Nham",
+     "Đoạn Thảo Trường Đao",
+     "Mũi Nhọn Của Gió",
+     "Thương Tây Phong",
+     "Thương Bạch Anh",
+     "Xẻng Đào Vàng",
+     "Tamayuratei no Ohanashi",
+     "Lưu Nguyệt Châm",
+     "Mẫu Tinh Liêm"
+    ],
+    "artifacts": [
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "15_cryo_dmg_set",
+      "ATK +18% set",
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "Crit DMG",
+     "Tấn Công%",
+     "Tấn Công",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "lynette": {
+   "name": "Lynette",
+   "build": {
+    "weapons": [
+     "Tây Phong Kiếm",
+     "Ống Đồng Fleuve Cendre",
+     "Kiếm Tế Lễ",
+     "Đoản Đao Amenoma",
+     "Thiên Không Kiếm",
+     "Lời Thề Tự Do Cổ Xưa"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Anemo DMG Bonus +15% set",
+      "Energy Recharge +20% set",
+      "Nghi Thức Tông Thất Cổ",
+      "ATK +18% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Phong"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "lyney": {
+   "name": "Lyney",
+   "build": {
+    "weapons": [
+     "Màn Ảo Thuật Đầu Tiên",
+     "Xích Vũ Tinh Tựu",
+     "Nhược Thủy",
+     "Sấm Sét Rung Động",
+     "Cánh Thiên Không",
+     "Cung Amos",
+     "Ngôi Sao Cực Đông",
+     "Khúc Ca Tĩnh Lặng",
+     "Mẫu Đạm Nguyệt"
+    ],
+    "artifacts": [
+     [
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Hiền Nhân Bốc Lửa"
+     ],
+     [
+      "Thần Sa Vãng Sinh Lục"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "Thợ Săn Marechaussee",
+      "ATK +18% set"
+     ],
+     [
+      "Sao Băng Bay Ngược"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "mavuika": {
+   "name": "Mavuika",
+   "build": {
+    "weapons": [
+     "Thiên Dương Rực Lửa",
+     "Chiến Hùng Ca Của Sói",
+     "Xích Giác Phá Thạch Đao",
+     "Phán Quyết",
+     "Hải Đăng Bờ Biển Lau",
+     "Đóa Hoa Tôn Màu Thép",
+     "Đường Cùng Của Sói",
+     "Kiếm Vô Công",
+     "Kiếm Li Cốt",
+     "Nanh Sơn Vương",
+     "Bóng Tối Thủy Triều",
+     "Vũ Tài"
+    ],
+    "artifacts": [
+     [
+      "Bí Điển Obsidian"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "mika": {
+   "name": "Mika",
+   "build": {
+    "weapons": [
+     "Nhạc Sĩ Hương Thơm",
+     "Thương Tây Phong",
+     "Đối Thoại Của Hiền Giả Sa Mạc",
+     "Đoạn Thảo Trường Đao",
+     "Mẫu Tinh Liêm",
+     "Lao Xiên Cá",
+     "Thù Lao Của Chính Nghĩa",
+     "Hắc Anh Thương"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ],
+     [
+      "Thiếu Nữ Đáng Yêu"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Tăng Trị Liệu",
+      "Energy Recharge +20% set",
+      "HP +20% set"
+     ],
+     [
+      "Kẻ Lưu Đày"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "HP%",
+     "HP"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "mitya": {
+   "name": "Mitya",
+   "build": {
+    "weapons": [
+     "Sắc Lệnh Tinh Tú",
+     "Chân Ngôn Bí Hạp",
+     "Điển Tích Tây Phong",
+     "Sương Mai",
+     "Trái Tim Ngưng Tuyết",
+     "Chương Nhạc Lang Thang",
+     "Đàn Thiên Quang",
+     "Sao Đêm Rong Ruổi"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Ảo Tưởng Vụn Vỡ Trong Bóng Tối"
+     ],
+     [
+      "Đoàn Hát Lang Thang Đại Lục",
+      "Giấc Mộng Hoàng Kim"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "ST Bạo Kích",
+     "Tỷ Lệ Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "mona": {
+   "name": "Mona",
+   "build": {
+    "weapons": [
+     "Quyển Thiên Không",
+     "Chương Nhạc Lang Thang",
+     "Điển Tích Tây Phong",
+     "Nhật Nguyệt Hạp",
+     "Tuyển tập các câu chuyện về Dodoco",
+     "Hắc Nham Phỉ Ngọc",
+     "Hải Đồ Vạn Quốc"
+    ],
+    "artifacts": [
+     [
+      "Trái Tim Trầm Luân"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Tăng ST Nguyên Tố Thủy +15% set"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ],
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Normal Attack",
+     "Skill"
+    ]
+   }
+  },
+  "mualani": {
+   "name": "Mualani",
+   "build": {
+    "weapons": [
+     "Thời Khắc Lướt Sóng",
+     "Chân Ngôn Bí Hạp",
+     "Cõi Mộng Ngàn Đêm",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Ánh Nhìn Tư Tế",
+     "Ngọc Bích Hiến Tế",
+     "Hòa Giấc Trong Nắng Mai",
+     "Vòng Yaxche",
+     "Chương Nhạc Lang Thang"
+    ],
+    "artifacts": [
+     [
+      "Bí Điển Obsidian"
+     ],
+     [
+      "Trái Tim Trầm Luân"
+     ],
+     [
+      "HP +20% set",
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "Elemental Mastery +80 set",
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "HP%",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "HP%",
+     "HP"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "nahida": {
+   "name": "Nahida",
+   "build": {
+    "weapons": [
+     "Cõi Mộng Ngàn Đêm",
+     "Hòa Giấc Trong Nắng Mai",
+     "Chân Ý Của Kagura",
+     "Mảnh Chương Tế Lễ",
+     "Đàn Thiên Quang",
+     "Sao Đêm Rong Ruổi",
+     "Chương Nhạc Lang Thang",
+     "Ngọc Bích Hiến Tế",
+     "Quyển Thiên Không",
+     "Điển Tích Tây Phong",
+     "Khóa Trần Thế",
+     "Nhật Nguyệt Hạp",
+     "Tây Phong Mật Điển",
+     "Hải Đồ Vạn Quốc",
+     "Tóm Tắt Ma Pháp",
+     "Vòng Bạch Thần",
+     "Câu Chuyện Diệt Rồng",
+     "Mẫu Kim Phách"
+    ],
+    "artifacts": [
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set",
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Đóa Hoa Trang Viên Thất Lạc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố",
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố",
+      "Tăng ST Nguyên Tố Thảo"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "Crit DMG",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "navia": {
+   "name": "Navia",
+   "build": {
+    "weapons": [
+     "Phán Quyết",
+     "Thiên Dương Rực Lửa",
+     "Kiếm Li Cốt",
+     "Hải Đăng Bờ Biển Lau",
+     "Thiên Không Kiêu Ngạo",
+     "Xích Giác Phá Thạch Đao",
+     "Nanh Sơn Vương",
+     "Đường Cùng Của Sói",
+     "Kiếm Vô Công",
+     "Gậy Đàm Phán",
+     "Bóng Tối Thủy Triều",
+     "\"Bá Vương Tối Thượng Siêu Cấp Ma Kiếm\"",
+     "Đao Chấn Động",
+     "Mẫu Cổ Hoa"
+    ],
+    "artifacts": [
+     [
+      "Tiếng Đêm Trong Rừng Vang"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Phiến Đá Lâu Đời",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "nefer": {
+   "name": "Nefer",
+   "build": {
+    "weapons": [
+     "Chân Ngôn Bí Hạp",
+     "Dạ Khúc Hạ Màn",
+     "Kính Dệt Màn Đêm",
+     "Hòa Giấc Trong Nắng Mai",
+     "Ánh Nhìn Tư Tế",
+     "Đèn Tủy Đen",
+     "Cõi Mộng Ngàn Đêm",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Thời Khắc Lướt Sóng",
+     "Sương Mai",
+     "Chương Nhạc Lang Thang"
+    ],
+    "artifacts": [
+     [
+      "Đêm Trời Hé Lộ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "neuvillette": {
+   "name": "Neuvillette",
+   "build": {
+    "weapons": [
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Ngọc Bích Hiến Tế",
+     "Thời Khắc Lướt Sóng",
+     "Chân Ngôn Bí Hạp",
+     "Ngọc Bích Huy Hoàng",
+     "Mẫu Kim Phách",
+     "Quản Đốc Vàng Ròng",
+     "Chương Nhạc Lang Thang",
+     "Chân Ý Của Kagura",
+     "Điển Tích Tây Phong",
+     "Sừng Rượu Vân Xanh"
+    ],
+    "artifacts": [
+     [
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Trái Tim Trầm Luân"
+     ],
+     [
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "HP +20% set",
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Sao Băng Bay Ngược"
+     ],
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ],
+     [
+      "Giấc Mộng Thủy Tiên"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "HP%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy",
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "Crit DMG",
+     "HP%",
+     "HP"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "nicole": {
+   "name": "Nicole",
+   "build": {
+    "weapons": [
+     "Trần Quang Thất Dụ",
+     "Khóa Trần Thế",
+     "Dư Âm Tiếng Hạc",
+     "Quyển Thiên Không",
+     "Ánh Nhìn Tư Tế",
+     "Con Ngươi Tuyên Thệ",
+     "Vòng Bạch Thần",
+     "Dòng Chảy Tinh Khiết",
+     "Tây Phong Mật Điển",
+     "Câu Chuyện Diệt Rồng"
+    ],
+    "artifacts": [
+     [
+      "Phước Lành Trời Cao"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "ATK +18% set",
+      "ATK +18% set",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "nilou": {
+   "name": "Nilou",
+   "build": {
+    "weapons": [
+     "Chìa Khóa Khaj-Nisut",
+     "Kiếm Bến Tàu",
+     "Còi Yên Tĩnh"
+    ],
+    "artifacts": [
+     [
+      "HP +20% set",
+      "HP +20% set"
+     ],
+     [
+      "HP +20% set",
+      "Elemental Mastery +80 set"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "HP%",
+     "HP",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "ningguang": {
+   "name": "Ningguang",
+   "build": {
+    "weapons": [
+     "Chân Ý Của Kagura",
+     "Điển Tích Tây Phong",
+     "Thời Khắc Lướt Sóng",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Quản Đốc Vàng Ròng",
+     "Quyển Thiên Không",
+     "Khóa Trần Thế",
+     "Hồi Ức Tulaytullah",
+     "Chương Nhạc Lang Thang",
+     "Nhật Nguyệt Hạp",
+     "Dư Âm Tiếng Hạc",
+     "Dòng Chảy Tinh Khiết",
+     "Tuyển tập các câu chuyện về Dodoco"
+    ],
+    "artifacts": [
+     [
+      "Tiếng Đêm Trong Rừng Vang"
+     ],
+     [
+      "Phiến Đá Lâu Đời",
+      "Nghi Thức Tông Thất Cổ",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Phiến Đá Lâu Đời"
+     ],
+     [
+      "Tôn Giả Trầm Lặng"
+     ],
+     [
+      "Hiền Nhân Bốc Lửa"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Normal Attack",
+     "Skill"
+    ]
+   }
+  },
+  "noelle": {
+   "name": "Noelle",
+   "build": {
+    "weapons": [
+     "Xích Giác Phá Thạch Đao",
+     "Kiếm Li Cốt",
+     "Thiên Không Kiêu Ngạo",
+     "Kiếm Bạch Ảnh"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "Sao Băng Bay Ngược"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Phòng Ngự%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "odette": {
+   "name": "Odette",
+   "build": {
+    "weapons": [
+     "Bạch Hồ Đông Vũ",
+     "Thương Diệu",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Nhạc Khúc Biển Sâu",
+     "Ngọn Nguồn Dẫn Lửa",
+     "Phong Ưng Kiếm",
+     "Thần Kiếm Lê Minh",
+     "Ánh Trăng Xiphos"
+    ],
+    "artifacts": [
+     [
+      "Trái Tim Lửa Nung"
+     ],
+     [
+      "Ảo Tưởng Vụn Vỡ Trong Bóng Tối"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ",
+      "Ngày Nổi Gió"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "ST Bạo Kích",
+     "Tỷ Lệ Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "ororon": {
+   "name": "Ororon",
+   "build": {
+    "weapons": [
+     "Ngôi Sao Cực Đông",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Sấm Sét Rung Động",
+     "Nhược Thủy",
+     "Con Đường Thợ Săn",
+     "Cánh Thiên Không",
+     "Xích Vũ Tinh Tựu",
+     "Phá Xích",
+     "Thợ Săn Hẻm Tối",
+     "Máy Đo Cự Ly",
+     "Khúc Ca Tĩnh Lặng",
+     "Tiếng Thở Dài Vô Tận",
+     "Lạc Hà",
+     "Cung Tây Phong"
+    ],
+    "artifacts": [
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "prune": {
+   "name": "Prune",
+   "build": {
+    "weapons": [
+     "Tây Phong Mật Điển",
+     "Trần Quang Thất Dụ",
+     "Dư Âm Tiếng Hạc",
+     "Quyển Thiên Không",
+     "Khóa Trần Thế",
+     "Con Ngươi Tuyên Thệ",
+     "Dòng Chảy Tinh Khiết",
+     "Câu Chuyện Diệt Rồng"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Phước Lành Trời Cao"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "qiqi": {
+   "name": "Qiqi",
+   "build": {
+    "weapons": [
+     "Kiếm Tế Lễ",
+     "Tây Phong Kiếm",
+     "Khúc Ca Núi Đá",
+     "Thiên Không Kiếm",
+     "Kiếm Gỗ",
+     "Ống Đồng Fleuve Cendre",
+     "Đoản Đao Amenoma"
+    ],
+    "artifacts": [
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ],
+     [
+      "Tăng Trị Liệu",
+      "ATK +18% set",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu",
+      "Tấn Công%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công",
+     "Tỷ Lệ Bạo Kích",
+     "Phòng Ngự%"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "raiden_shogun": {
+   "name": "Raiden Shogun",
+   "build": {
+    "weapons": [
+     "Tai Ương Của Rồng",
+     "Quán Nguyệt Thương",
+     "Giáo Thập Tự Kitain"
+    ],
+    "artifacts": [
+     [
+      "Đóa Hoa Trang Viên Thất Lạc"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "razor": {
+   "name": "Razor",
+   "build": {
+    "weapons": [
+     "Chiến Hùng Ca Của Sói",
+     "Thiên Dương Rực Lửa",
+     "Hải Đăng Bờ Biển Lau",
+     "Phán Quyết",
+     "Xích Giác Phá Thạch Đao",
+     "Nanh Sơn Vương",
+     "Tiếng Gió Trong Rừng Thông",
+     "Gậy Đàm Phán",
+     "Kiếm Li Cốt",
+     "Thiên Không Kiêu Ngạo",
+     "Đường Cùng Của Sói",
+     "Kiếm Vô Công",
+     "Bóng Tối Thủy Triều",
+     "Hắc Nham Trảm Đao",
+     "Akuoumaru",
+     "Đao Chấn Động",
+     "Mẫu Cổ Hoa",
+     "\"Bá Vương Tối Thượng Siêu Cấp Ma Kiếm\""
+    ],
+    "artifacts": [
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Dư Âm Tế Lễ"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "ATK +18% set",
+      "Như Sấm Thịnh Nộ"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "rosaria": {
+   "name": "Rosaria",
+   "build": {
+    "weapons": [
+     "Quyền Trượng Cát Đỏ",
+     "Hình Thái Xích Nguyệt",
+     "Trượng Hộ Ma",
+     "Bi Ca Lumidouce",
+     "Hòa Phác Diên",
+     "Hủy Diệt",
+     "Giáo Nịnh Thần",
+     "Thương Quyết Chiến",
+     "Mũi Nhọn Của Gió",
+     "Đoạn Thảo Trường Đao",
+     "Tai Ương Của Rồng",
+     "Vây Cá Chẻ Sóng",
+     "Xương Sống Thiên Không",
+     "Lao Xiên Cá"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "15_cryo_dmg_set",
+      "Nghi Thức Tông Thất Cổ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "sandrone": {
+   "name": "Sandrone",
+   "build": {
+    "weapons": [
+     "Muỗng Trà Siêu Việt",
+     "Thiên Dương Rực Lửa",
+     "Xích Giác Phá Thạch Đao",
+     "Phán Quyết",
+     "Đóa Hoa Tôn Màu Thép",
+     "Bóng Tối Thủy Triều"
+    ],
+    "artifacts": [
+     [
+      "Ảo Tưởng Vụn Vỡ Trong Bóng Tối"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ",
+      "Ngày Nổi Gió"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "ST Bạo Kích",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "ST Bạo Kích",
+     "Tỷ Lệ Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "sangonomiya_kokomi": {
+   "name": "Sangonomiya Kokomi",
+   "build": {
+    "weapons": [
+     "Câu Chuyện Diệt Rồng",
+     "Mẫu Kim Phách",
+     "Sừng Rượu Vân Xanh",
+     "Vòng Bạch Thần",
+     "Mảnh Chương Tế Lễ"
+    ],
+    "artifacts": [
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ],
+     [
+      "Thiếu Nữ Đáng Yêu"
+     ],
+     [
+      "Tăng Trị Liệu",
+      "HP +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu",
+      "HP%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tấn Công%",
+     "HP"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "sayu": {
+   "name": "Sayu",
+   "build": {
+    "weapons": [
+     "Đại Kiếm Tây Phong",
+     "Đường Cùng Của Sói",
+     "Trường Đao Katsuragi",
+     "Thiên Không Kiêu Ngạo",
+     "Đại Kiếm Tế Lễ",
+     "Sắc Nước Makhaira",
+     "Đóa Hoa Tôn Màu Thép",
+     "Vương Khí Rừng Sâu",
+     "Vũ Tài",
+     "Kiếm Huyết Rồng"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "Tăng Trị Liệu"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "sethos": {
+   "name": "Sethos",
+   "build": {
+    "weapons": [
+     "Con Đường Thợ Săn",
+     "Xích Vũ Tinh Tựu",
+     "Nỏ Kéo"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Như Sấm Thịnh Nộ",
+      "Elemental Mastery +80 set",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Normal Attack",
+     "Skill"
+    ]
+   }
+  },
+  "shenhe": {
+   "name": "Shenhe",
+   "build": {
+    "weapons": [
+     "Hủy Diệt",
+     "Đoạn Thảo Trường Đao",
+     "Giáo Nịnh Thần",
+     "Nhạc Sĩ Hương Thơm",
+     "Xương Sống Thiên Không",
+     "Thương Tây Phong",
+     "Tamayuratei no Ohanashi",
+     "Thương Thiên Nham",
+     "Vây Cá Chẻ Sóng",
+     "Mũi Nhọn Của Gió",
+     "Mẫu Tinh Liêm",
+     "Xẻng Đào Vàng"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "ATK +18% set",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "shikanoin_heizou": {
+   "name": "Shikanoin Heizou",
+   "build": {
+    "weapons": [
+     "Chân Ý Của Kagura",
+     "Quyển Thiên Không",
+     "Điển Tích Tây Phong",
+     "Quản Đốc Vàng Ròng",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Hồi Ức Tulaytullah",
+     "Nhật Nguyệt Hạp",
+     "Khóa Trần Thế",
+     "Chương Nhạc Lang Thang",
+     "Hải Đồ Vạn Quốc",
+     "Dòng Chảy Tinh Khiết",
+     "Tây Phong Mật Điển",
+     "Câu Chuyện Diệt Rồng",
+     "Vòng Bạch Thần",
+     "Mẫu Kim Phách"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim",
+      "Anemo DMG Bonus +15% set"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Anemo DMG Bonus +15% set",
+      "Đoàn Kịch Hoàng Kim",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Phong"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Normal Attack",
+     "Burst"
+    ]
+   }
+  },
+  "sigewinne": {
+   "name": "Sigewinne",
+   "build": {
+    "weapons": [
+     "Màn Mưa Tơ Lòng",
+     "Thanh Âm Lạnh Lẽo",
+     "Cung Phản Khúc",
+     "Cung Tây Phong",
+     "Tiếng Thở Dài Vô Tận",
+     "Cung Tế Lễ"
+    ],
+    "artifacts": [
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Thiên Nham Vững Chắc",
+      "Vầng Sáng Vourukasha"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "HP%",
+     "HP",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "skirk": {
+   "name": "Skirk",
+   "build": {
+    "weapons": [
+     "Thương Diệu",
+     "Haran Geppaku Futsu",
+     "Ánh Sáng Đêm Sương Mù",
+     "Bàn Nham Kết Lục",
+     "Tai Họa Eshu",
+     "Uraku Misugiri",
+     "Xá Tội",
+     "Ánh Lá Phán Quyết",
+     "Nhạc Khúc Biển Sâu",
+     "Kiếm Chước Phong",
+     "Kiếm Đen"
+    ],
+    "artifacts": [
+     [
+      "Đoạn Kết Hành Lang Sâu"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ],
+     [
+      "15_cryo_dmg_set",
+      "ATK +18% set",
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng",
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "sucrose": {
+   "name": "Sucrose",
+   "build": {
+    "weapons": [
+     "Cõi Mộng Ngàn Đêm",
+     "Hòa Giấc Trong Nắng Mai",
+     "Sao Đêm Rong Ruổi",
+     "Mảnh Chương Tế Lễ",
+     "Câu Chuyện Diệt Rồng",
+     "Vòng Bạch Thần",
+     "Tóm Tắt Ma Pháp",
+     "Tây Phong Mật Điển"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "tartaglia": {
+   "name": "Tartaglia",
+   "build": {
+    "weapons": [
+     "Ngôi Sao Cực Đông",
+     "Con Đường Thợ Săn",
+     "Nhược Thủy",
+     "Cánh Thiên Không",
+     "Sấm Sét Rung Động",
+     "Xích Vũ Tinh Tựu",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Cung Sắc Xanh",
+     "Cận Vệ Nhà Vua",
+     "Cung Amos",
+     "Tuyệt Huyền",
+     "Hậu Duệ Mặt Trời",
+     "Cung Hắc Nham",
+     "Phá Xích",
+     "Bài Ca Hoa Gió",
+     "Cung Trừ Ma",
+     "Ánh Trăng Mouun",
+     "Cung Rỉ Sét"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Thủy Tiên"
+     ],
+     [
+      "Trái Tim Trầm Luân"
+     ],
+     [
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "ATK +18% set"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "ATK +18% set"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "thoma": {
+   "name": "Thoma",
+   "build": {
+    "weapons": [
+     "Giáo Thập Tự Kitain",
+     "Thương Tây Phong",
+     "Tai Ương Của Rồng",
+     "Quán Nguyệt Thương",
+     "Hắc Anh Thương",
+     "Thù Lao Của Chính Nghĩa"
+    ],
+    "artifacts": [
+     [
+      "Đóa Hoa Trang Viên Thất Lạc"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "HP%",
+     "HP",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "tighnari": {
+   "name": "Tighnari",
+   "build": {
+    "weapons": [
+     "Con Đường Thợ Săn",
+     "Xích Vũ Tinh Tựu",
+     "Nhược Thủy",
+     "Ngôi Sao Cực Đông",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Cánh Thiên Không",
+     "Sấm Sét Rung Động",
+     "Tiếng Thở Dài Vô Tận",
+     "Cung Amos",
+     "Lạc Hà",
+     "Hậu Duệ Mặt Trời",
+     "Cung Sắc Xanh",
+     "Nỏ Kéo",
+     "Máy Đo Cự Ly",
+     "Bài Ca Hoa Gió",
+     "Khúc Ca Tĩnh Lặng",
+     "Mẫu Đạm Nguyệt"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Ký Ức Rừng Sâu",
+      "Elemental Mastery +80 set",
+      "ATK +18% set"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thảo"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tinh Thông Nguyên Tố",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "valeriy": {
+   "name": "Valeriy",
+   "build": {
+    "weapons": [
+     "Kiếm Chước Phong",
+     "Phong Ưng Kiếm",
+     "Thiên Không Kiếm",
+     "Tai Họa Eshu",
+     "Bình Minh Của Người Dệt Trăng",
+     "Nhạc Khúc Biển Sâu",
+     "Ánh Sáng Đêm Sương Mù",
+     "Thương Diệu",
+     "Xương Cứng"
+    ],
+    "artifacts": [
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Trái Tim Lửa Nung"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ",
+      "Dòng Hồi Ức Bất Tận"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tấn Công%",
+     "Tấn Công",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "varesa": {
+   "name": "Varesa",
+   "build": {
+    "weapons": [
+     "Tâm Niệm Sắc Màu",
+     "Chân Ngôn Bí Hạp",
+     "Chân Ý Của Kagura",
+     "Điển Tích Tây Phong",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Thời Khắc Lướt Sóng",
+     "Quản Đốc Vàng Ròng",
+     "Hồi Ức Tulaytullah",
+     "Dư Âm Tiếng Hạc",
+     "Chương Nhạc Lang Thang",
+     "Quyển Thiên Không",
+     "Ngọc Bích Hiến Tế",
+     "Nhật Nguyệt Hạp",
+     "Hắc Nham Phỉ Ngọc",
+     "Sương Mai",
+     "Dòng Chảy Tinh Khiết"
+    ],
+    "artifacts": [
+     [
+      "Lời Thề Đêm Dài"
+     ],
+     [
+      "Bí Điển Obsidian"
+     ],
+     [
+      "Lời Thề Đêm Dài",
+      "Như Sấm Thịnh Nộ",
+      "ATK +18% set"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "varka": {
+   "name": "Varka",
+   "build": {
+    "weapons": [
+     "Chiến Hùng Ca Của Sói",
+     "Hải Đăng Bờ Biển Lau",
+     "Thiên Dương Rực Lửa",
+     "Xích Giác Phá Thạch Đao",
+     "Phán Quyết",
+     "Tiếng Gió Trong Rừng Thông",
+     "Kiếm Li Cốt",
+     "Đường Cùng Của Sói",
+     "Nanh Sơn Vương",
+     "Kiếm Vô Công",
+     "Bóng Tối Thủy Triều",
+     "Gậy Đàm Phán",
+     "Hắc Nham Trảm Đao",
+     "\"Bá Vương Tối Thượng Siêu Cấp Ma Kiếm\""
+    ],
+    "artifacts": [
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Leveling Varka to Level 90 is the next best investment after Skill Talent levels.",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "venti": {
+   "name": "Venti",
+   "build": {
+    "weapons": [
+     "Biên Niên Sử Bình Minh",
+     "Ngôi Sao Cực Đông",
+     "Xích Vũ Tinh Tựu",
+     "Con Đường Thợ Săn",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Nhược Thủy",
+     "Cánh Thiên Không",
+     "Sấm Sét Rung Động",
+     "Ánh Trăng Mouun",
+     "Khúc Ca Tĩnh Lặng",
+     "Tuyệt Huyền",
+     "Thợ Săn Hẻm Tối"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Phong",
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "vesna": {
+   "name": "Vesna",
+   "build": {
+    "weapons": [
+     "Cánh Bướm Biến Hóa",
+     "Bạch Hồ Đông Vũ",
+     "Thương Diệu",
+     "Ngọn Nguồn Dẫn Lửa",
+     "Lưỡi Kiếm Dung Luyện Dị Đoan",
+     "Xá Tội",
+     "Cành Mới"
+    ],
+    "artifacts": [
+     [
+      "Bằng Chứng Máu Đỏ"
+     ],
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Lễ Bế Mạc Của Giác Đấu Sĩ",
+      "Ngày Nổi Gió"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "ST Bạo Kích",
+     "Tỷ Lệ Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "vodyanitsa": {
+   "name": "Vodyanitsa",
+   "build": {
+    "weapons": [
+     "Thánh Ca Vòng Xoáy",
+     "Câu Chuyện Diệt Rồng",
+     "Ngọc Bích Huy Hoàng",
+     "Vầng Trăng Bất Diệt",
+     "Mẫu Kim Phách",
+     "Sừng Rượu Vân Xanh"
+    ],
+    "artifacts": [
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Thiên Nham Vững Chắc",
+      "Vầng Sáng Vourukasha"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "HP%",
+     "HP",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "wanderer": {
+   "name": "Kẻ Lang Thang",
+   "build": {
+    "weapons": [
+     "Hồi Ức Tulaytullah",
+     "Khóa Trần Thế",
+     "Quyển Thiên Không",
+     "Điển Tích Tây Phong",
+     "Chương Nhạc Lang Thang",
+     "Tuyển tập các câu chuyện về Dodoco",
+     "Chân Ý Của Kagura",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Nhật Nguyệt Hạp",
+     "Khúc Ca Xanh Bao La",
+     "Hắc Nham Phỉ Ngọc",
+     "Chiêu Tâm",
+     "Hải Đồ Vạn Quốc",
+     "Trái Chịu Lạnh"
+    ],
+    "artifacts": [
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Dư Âm Tế Lễ"
+     ],
+     [
+      "Anemo DMG Bonus +15% set",
+      "Anemo DMG Bonus +15% set",
+      "ATK +18% set",
+      "ATK +18% set"
+     ],
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ],
+     [
+      "Hiền Nhân Bốc Lửa"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Phong"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tấn Công",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "wriothesley": {
+   "name": "Wriothesley",
+   "build": {
+    "weapons": [
+     "Quản Đốc Vàng Ròng",
+     "Hồi Ức Tulaytullah",
+     "Cõi Mộng Ngàn Đêm",
+     "Điển Tích Tây Phong",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Quyển Thiên Không",
+     "Hải Đồ Vạn Quốc",
+     "Chương Nhạc Lang Thang",
+     "Khúc Ca Xanh Bao La",
+     "Dòng Chảy Tinh Khiết"
+    ],
+    "artifacts": [
+     [
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Dư Âm Tế Lễ"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Băng"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "Crit DMG",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "xiangling": {
+   "name": "Xiangling",
+   "build": {
+    "weapons": [
+     "Quyền Trượng Cát Đỏ",
+     "Bi Ca Lumidouce",
+     "Hào Quang Tách Rời",
+     "Trượng Hộ Ma",
+     "Đoạn Thảo Trường Đao",
+     "Hòa Phác Diên",
+     "Nhạc Sĩ Hương Thơm",
+     "Lao Xiên Cá",
+     "Thương Quyết Chiến",
+     "Khúc Ca Vịnh Hẹp",
+     "Giáo Nịnh Thần",
+     "Hủy Diệt",
+     "Hình Thái Xích Nguyệt",
+     "Vây Cá Chẻ Sóng",
+     "Tai Ương Của Rồng",
+     "Mũi Nhọn Của Gió",
+     "Giáo Thập Tự Kitain",
+     "Thương Thiên Nham",
+     "Thương Tây Phong"
+    ],
+    "artifacts": [
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "ATK +18% set",
+      "Elemental Mastery +80 set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "xianyun": {
+   "name": "Xianyun",
+   "build": {
+    "weapons": [
+     "Dư Âm Tiếng Hạc",
+     "Tây Phong Mật Điển",
+     "Con Ngươi Tuyên Thệ",
+     "Rượu Và Thơ Nơi Hẻm Tối",
+     "Khúc Ca Xanh Bao La",
+     "Vòng Bạch Thần",
+     "Mẫu Kim Phách"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Khúc Ca Ngày Cũ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "ATK +18% set",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tấn Công%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tấn Công"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "xiao": {
+   "name": "Xiao",
+   "build": {
+    "weapons": [
+     "Hào Quang Tách Rời",
+     "Trượng Hộ Ma",
+     "Hòa Phác Diên",
+     "Bi Ca Lumidouce",
+     "Nhạc Sĩ Hương Thơm",
+     "Quyền Trượng Cát Đỏ",
+     "Hủy Diệt",
+     "Thương Quyết Chiến",
+     "Hình Thái Xích Nguyệt",
+     "Giáo Nịnh Thần",
+     "Xương Sống Thiên Không",
+     "Thương Hắc Nham",
+     "Tamayuratei no Ohanashi",
+     "Thương Thiên Nham",
+     "Mũi Nhọn Của Gió",
+     "Mũi Khoan Thăm Dò",
+     "Vây Cá Chẻ Sóng",
+     "Thương Tây Phong",
+     "Thương Bạch Anh"
+    ],
+    "artifacts": [
+     [
+      "Thợ Săn Marechaussee"
+     ],
+     [
+      "Thần Sa Vãng Sinh Lục"
+     ],
+     [
+      "Lời Thề Đêm Dài"
+     ],
+     [
+      "Sử Ký Đình Đài Cát"
+     ],
+     [
+      "Lời Thề Đêm Dài",
+      "and_15_anemo_dmg_set",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Phong",
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "xilonen": {
+   "name": "Xilonen",
+   "build": {
+    "weapons": [
+     "Khúc Ca Núi Đá",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Tây Phong Kiếm",
+     "Sáo Ezpitzal",
+     "Kiếm Phi Thiên"
+    ],
+    "artifacts": [
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Phiến Đá Lâu Đời"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Giáo Quan"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Phòng Ngự%",
+      "Tăng Trị Liệu",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Phòng Ngự%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Phòng Ngự%",
+     "Phòng Ngự",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "xingqiu": {
+   "name": "Xingqiu",
+   "build": {
+    "weapons": [
+     "Tây Phong Kiếm",
+     "Thiên Không Kiếm",
+     "Đoản Đao Amenoma",
+     "Ống Đồng Fleuve Cendre",
+     "Kiếm Tế Lễ",
+     "Hắc Ám Xâm Thực",
+     "Bàn Nham Kết Lục",
+     "Lời Thề Tự Do Cổ Xưa"
+    ],
+    "artifacts": [
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Giấc Mộng Thủy Tiên"
+     ],
+     [
+      "Ngày Nổi Gió"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ",
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Dũng Sĩ Trong Băng Giá"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "xinyan": {
+   "name": "Xinyan",
+   "build": {
+    "weapons": [
+     "Xích Giác Phá Thạch Đao",
+     "Thiên Không Kiêu Ngạo",
+     "Kiếm Li Cốt",
+     "Kiếm Vô Công",
+     "Tiếng Gió Trong Rừng Thông",
+     "Đường Cùng Của Sói",
+     "Vua Biển Hàng Hiệu",
+     "Tuyết Vùi Tinh Ngân",
+     "Mẫu Cổ Hoa"
+    ],
+    "artifacts": [
+     [
+      "Lửa Trắng Xám",
+      "Kỵ Sĩ Đạo Nhuốm Máu"
+     ],
+     [
+      "Lửa Trắng Xám"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "Physical DMG +25% set"
+     ],
+     [
+      "Physical DMG +25% set",
+      "ATK +18% set",
+      "Nghi Thức Tông Thất Cổ",
+      "Giấc Mộng Phù Hoa"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng Sát Thương Vật Lý"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Phòng Ngự%"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "yae_miko": {
+   "name": "Yae Miko",
+   "build": {
+    "weapons": [
+     "Chân Ý Của Kagura",
+     "Quyển Thiên Không",
+     "Điển Tích Tây Phong",
+     "Khóa Trần Thế",
+     "Nhật Nguyệt Hạp",
+     "Cõi Mộng Ngàn Đêm",
+     "Con Ngươi Tuyên Thệ",
+     "Chương Nhạc Lang Thang",
+     "Vòng Bạch Thần",
+     "Hải Đồ Vạn Quốc"
+    ],
+    "artifacts": [
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "ATK +18% set",
+      "Như Sấm Thịnh Nộ",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Tôn Giả Trầm Lặng"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "yanfei": {
+   "name": "Yanfei",
+   "build": {
+    "weapons": [
+     "Chân Ngôn Bí Hạp",
+     "Nghi Thức Dòng Chảy Vĩnh Hằng",
+     "Quản Đốc Vàng Ròng",
+     "Tâm Niệm Sắc Màu",
+     "Thời Khắc Lướt Sóng",
+     "Cõi Mộng Ngàn Đêm",
+     "Ánh Nhìn Tư Tế",
+     "Dòng Chảy Tinh Khiết",
+     "Chương Nhạc Lang Thang",
+     "Sương Mai"
+    ],
+    "artifacts": [
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Đoàn Hát Lang Thang Đại Lục"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Burst",
+     "Skill"
+    ]
+   }
+  },
+  "yaoyao": {
+   "name": "Yaoyao",
+   "build": {
+    "weapons": [
+     "Thương Tây Phong",
+     "Đối Thoại Của Hiền Giả Sa Mạc",
+     "Hắc Anh Thương",
+     "Thù Lao Của Chính Nghĩa",
+     "Quán Nguyệt Thương",
+     "Giáo Thập Tự Kitain"
+    ],
+    "artifacts": [
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Xà Cừ Đại Dương"
+     ],
+     [
+      "Thiếu Nữ Đáng Yêu"
+     ],
+     [
+      "Tăng Trị Liệu",
+      "HP +20% set",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Đóa Hoa Trang Viên Thất Lạc"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Elemental Mastery +80 set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "HP"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "yelan": {
+   "name": "Yelan",
+   "build": {
+    "weapons": [
+     "Tiếng Thở Dài Vô Tận",
+     "Cung Tây Phong",
+     "Nhược Thủy",
+     "Cung Tế Lễ"
+    ],
+    "artifacts": [
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách",
+      "HP +20% set",
+      "Tăng ST Nguyên Tố Thủy +15% set",
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Thợ Săn Marechaussee"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "HP%"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy",
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "HP%",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "HP"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "yoimiya": {
+   "name": "Yoimiya",
+   "build": {
+    "weapons": [
+     "Sấm Sét Rung Động",
+     "Nhược Thủy",
+     "Màn Ảo Thuật Đầu Tiên",
+     "Ngôi Sao Cực Đông",
+     "Con Đường Thợ Săn",
+     "Cánh Thiên Không",
+     "Nỏ Kéo",
+     "Cung Amos",
+     "Cung Rỉ Sét"
+    ],
+    "artifacts": [
+     [
+      "Dòng Hồi Ức Bất Tận"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Dư Âm Tế Lễ"
+     ],
+     [
+      "Diệm Liệt Ma Nữ Cháy Rực",
+      "ATK +18% set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Normal Attack",
+     "Skill",
+     "Burst"
+    ]
+   }
+  },
+  "yumemizuki_mizuki": {
+   "name": "Yumemizuki Mizuki",
+   "build": {
+    "weapons": [
+     "Hòa Giấc Trong Nắng Mai",
+     "Ánh Nhìn Tư Tế",
+     "Cõi Mộng Ngàn Đêm",
+     "Mảnh Chương Tế Lễ",
+     "Tây Phong Mật Điển",
+     "Quả Mọng",
+     "Vòng Bạch Thần",
+     "Sao Đêm Rong Ruổi",
+     "Tóm Tắt Ma Pháp"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "yun_jin": {
+   "name": "Yun Jin",
+   "build": {
+    "weapons": [
+     "Thương Tây Phong",
+     "Đoạn Thảo Trường Đao",
+     "Lao Xiên Cá",
+     "Mẫu Tinh Liêm",
+     "Giáo Thập Tự Kitain"
+    ],
+    "artifacts": [
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "Giấc Mộng Phù Hoa",
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Phòng Ngự%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Phòng Ngự%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Phòng Ngự%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Phòng Ngự",
+     "Tỷ Lệ Bạo Kích"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "zhongli": {
+   "name": "Zhongli",
+   "build": {
+    "weapons": [
+     "Hắc Anh Thương",
+     "Thương Tây Phong"
+    ],
+    "artifacts": [
+     [
+      "Phiến Đá Lâu Đời"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Vầng Sáng Vourukasha",
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "HP%",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "HP%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "HP%"
+     ]
+    },
+    "sub_stats": [
+     "HP%",
+     "HP",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "zibai": {
+   "name": "Zibai",
+   "build": {
+    "weapons": [
+     "Mảnh Trăng Ánh Sáng",
+     "Uraku Misugiri",
+     "Ánh Lá Phán Quyết",
+     "Thần Kiếm Lê Minh",
+     "Khúc Ca Núi Đá",
+     "Sắc Nước Lộng Lẫy",
+     "Haran Geppaku Futsu",
+     "Hắc Ám Xâm Thực",
+     "Sáo Ezpitzal"
+    ],
+    "artifacts": [
+     [
+      "Đêm Trời Hé Lộ"
+     ],
+     [
+      "Giấc Mộng Phù Hoa"
+     ],
+     [
+      "30_def_set",
+      "Elemental Mastery +80 set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Phòng Ngự%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Phòng Ngự%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Phòng Ngự%",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "traveler_anemo": {
+   "name": "Nhà Lữ Hành (Phong)",
+   "build": {
+    "weapons": [
+     "Lời Thề Tự Do Cổ Xưa",
+     "Bàn Nham Kết Lục",
+     "Ánh Sáng Đêm Sương Mù",
+     "Kiếm Tế Lễ",
+     "Thiết Phong Kích",
+     "Kiếm Chước Phong",
+     "Thiên Không Kiếm",
+     "Răng Nanh Rỉ Sét",
+     "Phong Ưng Kiếm",
+     "Tiếng Hét Của Rồng",
+     "Đoản Đao Amenoma",
+     "Tây Phong Kiếm",
+     "Kiếm Sắt Đen"
+    ],
+    "artifacts": [
+     [
+      "Bóng Hình Màu Xanh"
+     ],
+     [
+      "Anemo DMG Bonus +15% set",
+      "Elemental Mastery +80 set",
+      "Nghi Thức Tông Thất Cổ",
+      "ATK +18% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tinh Thông Nguyên Tố",
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tinh Thông Nguyên Tố",
+      "Tăng ST Nguyên Tố Phong"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tinh Thông Nguyên Tố",
+      "Tấn Công%",
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Tinh Thông Nguyên Tố",
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "traveler_geo": {
+   "name": "Nhà Lữ Hành (Nham)",
+   "build": {
+    "weapons": [
+     "Uraku Misugiri",
+     "Bàn Nham Kết Lục",
+     "Ánh Sáng Đêm Sương Mù",
+     "Haran Geppaku Futsu",
+     "Xá Tội",
+     "Ánh Lá Phán Quyết",
+     "Sắc Nước Lộng Lẫy",
+     "Kiếm Chước Phong",
+     "Nanh Sói",
+     "Nhạc Khúc Biển Sâu",
+     "Răng Nanh Rỉ Sét",
+     "Đoản Đao Amenoma",
+     "Thiên Không Kiếm",
+     "Ống Đồng Fleuve Cendre",
+     "Khúc Ca Núi Đá",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Tây Phong Kiếm"
+    ],
+    "artifacts": [
+     [
+      "Tiếng Đêm Trong Rừng Vang"
+     ],
+     [
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Phiến Đá Lâu Đời",
+      "Nghi Thức Tông Thất Cổ",
+      "ATK +18% set",
+      "Dấu Ấn Ngăn Cách",
+      "Đoàn Kịch Hoàng Kim"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Phiến Đá Lâu Đời"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Nham"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "traveler_electro": {
+   "name": "Nhà Lữ Hành (Lôi)",
+   "build": {
+    "weapons": [
+     "Tây Phong Kiếm",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Kiếm Tế Lễ",
+     "Thiên Không Kiếm",
+     "Răng Nanh Rỉ Sét",
+     "Kiếm Phi Thiên"
+    ],
+    "artifacts": [
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Dấu Ấn Ngăn Cách"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Energy Recharge +20% set",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Lôi"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tấn Công%",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "traveler_dendro": {
+   "name": "Nhà Lữ Hành (Thảo)",
+   "build": {
+    "weapons": [
+     "Lời Thề Tự Do Cổ Xưa",
+     "Tây Phong Kiếm",
+     "Kiếm Tế Lễ",
+     "Kiếm Gỗ"
+    ],
+    "artifacts": [
+     [
+      "Ký Ức Rừng Sâu"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Giấc Mộng Hoàng Kim"
+     ],
+     [
+      "Kẻ Lưu Đày"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thảo",
+      "Tinh Thông Nguyên Tố"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%",
+      "Tinh Thông Nguyên Tố"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Tinh Thông Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Burst",
+     "Skill",
+     "Normal Attack"
+    ]
+   }
+  },
+  "traveler_hydro": {
+   "name": "Nhà Lữ Hành (Thủy)",
+   "build": {
+    "weapons": [
+     "Tây Phong Kiếm",
+     "Ống Đồng Fleuve Cendre",
+     "Thiên Không Kiếm",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Kiếm Tế Lễ",
+     "Đoản Đao Amenoma"
+    ],
+    "artifacts": [
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích",
+      "Tăng Trị Liệu"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Thủy"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "traveler_pyro": {
+   "name": "Nhà Lữ Hành (Hỏa)",
+   "build": {
+    "weapons": [
+     "Tây Phong Kiếm",
+     "Khúc Ca Núi Đá",
+     "Lời Thề Tự Do Cổ Xưa",
+     "Chìa Khóa Khaj-Nisut",
+     "Kiếm Tế Lễ"
+    ],
+    "artifacts": [
+     [
+      "Bức Tranh Dũng Sĩ Thành Tro Tàn"
+     ],
+     [
+      "Thiên Nham Vững Chắc"
+     ],
+     [
+      "Nghi Thức Tông Thất Cổ"
+     ],
+     [
+      "Giáo Quan"
+     ],
+     [
+      "Energy Recharge +20% set",
+      "Energy Recharge +20% set"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "Tỷ Lệ Bạo Kích",
+      "ST Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tăng ST Nguyên Tố Hỏa"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Hiệu Quả Nạp Nguyên Tố",
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "Hiệu Quả Nạp Nguyên Tố",
+     "Tỷ Lệ Bạo Kích",
+     "ST Bạo Kích",
+     "Tấn Công%",
+     "Phòng Ngự%"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  },
+  "traveler_cryo": {
+   "name": "Nhà Lữ Hành (Băng)",
+   "build": {
+    "weapons": [
+     "Thanh Kiếm Exaiphanes",
+     "Bàn Nham Kết Lục",
+     "Ánh Sáng Đêm Sương Mù",
+     "Ngọn Nguồn Dẫn Lửa",
+     "Nanh Sói",
+     "Thần Kiếm Lê Minh"
+    ],
+    "artifacts": [
+     [
+      "Ảo Tưởng Vụn Vỡ Trong Bóng Tối"
+     ],
+     [
+      "Bằng Chứng Máu Đỏ"
+     ],
+     [
+      "Trái Tim Lửa Nung"
+     ],
+     [
+      "Con Bạc"
+     ]
+    ],
+    "main_stats": {
+     "circlet": [
+      "ST Bạo Kích",
+      "Tỷ Lệ Bạo Kích"
+     ],
+     "flower": [
+      "HP"
+     ],
+     "goblet": [
+      "Tấn Công%"
+     ],
+     "plume": [
+      "Tấn Công"
+     ],
+     "sands": [
+      "Tấn Công%"
+     ]
+    },
+    "sub_stats": [
+     "ST Bạo Kích",
+     "Tỷ Lệ Bạo Kích",
+     "Tấn Công",
+     "Hiệu Quả Nạp Nguyên Tố"
+    ],
+    "talent_priority": [
+     "Skill",
+     "Burst",
+     "Normal Attack"
+    ]
+   }
+  }
+ }
+}

@@ -10,6 +10,9 @@ android {
         versionCode 1
         versionName '1.0'
     }
+    // offline pack from tools/build_offline.py; the app still works without it, just online-only
+    sourceSets.main.assets.srcDirs += 'offline-assets'
+    testOptions.unitTests.returnDefaultValues = true // Net's Handler touches android.os stubs at class load
 }
 
 dependencies {

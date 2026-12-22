@@ -15,7 +15,11 @@ Tự build: cần JDK 17+ và Android SDK (đặt `ANDROID_HOME` hoặc `android
 cd android && ./gradlew assembleDebug
 ```
 
-APK ra ở `android/build/outputs/apk/debug/`. App Android thuần (không WebView, không thư viện ngoài): bản đồ tự vẽ trong `MapView.java`, dữ liệu đọc trong `MapData.java`. Kéo để di chuyển, chụm 2 ngón hoặc chạm đúp để zoom, nút ☰ để ẩn/hiện danh mục.
+APK ra ở `android/build/outputs/apk/debug/`.
+
+**Gói offline (~100–300 MB, không lưu trong git):** `python3 tools/build_offline.py` tải toàn bộ ô bản đồ (mọi mức zoom, 7 bản đồ), dữ liệu điểm và ảnh biểu tượng vào `android/offline-assets/`, rồi build lại. Có gói này thì app xem bản đồ và ảnh không cần mạng; dữ liệu điểm vẫn ưu tiên lấy mới từ mạng, mất mạng thì dùng bản trong gói. Build không có gói thì app vẫn chạy, chỉ cần mạng.
+
+**Gợi ý build từng nhân vật** (thánh di vật, chỉ số chính/phụ, vũ khí, thiên phú): `cd tools && npm run builds` chụp lại dữ liệu từ API công khai của genshin-builds.com vào `tools/builds.json`, rồi `npm run wiki`. App Android thuần (không WebView, không thư viện ngoài): bản đồ tự vẽ trong `MapView.java`, dữ liệu đọc trong `MapData.java`. Kéo để di chuyển, chụm 2 ngón hoặc chạm đúp để zoom, nút ☰ để ẩn/hiện danh mục.
 
 App có 4 tab:
 - **Bản đồ**: 7 bản đồ (Teyvat, Enkanomiya, Vực Đá Sâu, Biển Kỷ Nguyên Cũ, Núi Thánh Viễn Cổ, Thần Điện Không Gian, Sương Nguyệt).

@@ -1,5 +1,11 @@
 {
   "private": true,
-  "scripts": { "wiki": "node build_wiki.js" },
-  "devDependencies": { "genshin-db": "^5.2.0" }
+  "scripts": {
+    "wiki": "node build_wiki.js",
+    "builds": "node fetch_builds.js",
+    "offline": "python3 build_offline.py"
+  },
+  "devDependencies": {
+    "genshin-db": "^5.2.0"
+  }
 }

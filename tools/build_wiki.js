@@ -7,6 +7,14 @@ const path = require('path');
 const o = { queryLanguages: ['English'], resultLanguage: 'Vietnamese' };
 const all = { ...o, resultLanguage: 'English', matchCategories: true }; // English names to query by
 const ICON = 'https://enka.network/ui/';
+// recommended builds snapshot from fetch_builds.js (optional)
+const builds = fs.existsSync(path.join(__dirname, 'builds.json')) ? require('./builds.json') : { source: '', characters: {} };
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+const pickBuild = b => b && {
+  a: b.artifacts || [], ms: b.main_stats || {}, ss: b.sub_stats || [],
+  w: (b.weapons || []).slice(0, 5), tp: b.talent_priority || [],
+};
+const TRAVELER_EL = { anemo: 'Phong', geo: 'Nham', electro: 'Lôi', dendro: 'Thảo', hydro: 'Thủy', pyro: 'Hỏa', cryo: 'Băng' };
 
 // [[name, count], ...] summed over every stage, e.g. ascend1..6
 function sumCosts(costs, times = 1) {
@@ -33,6 +41,10 @@ const characters = g.characters('names', all).map(name => {
     tm: t ? sumCosts(t.costs, 3) : [],
     sk: t ? ['combat1', 'combat2', 'combat3', 'passive1', 'passive2', 'passive3'].filter(x => t[x]).map(x => [t[x].name, t[x].description]) : [],
     cs: k ? ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].map(x => [k[x].name, k[x].description]) : [],
+    // Traveler: one build per element; everyone else: one build
+    bd: name === 'Aether' || name === 'Lumine'
+      ? Object.entries(TRAVELER_EL).filter(([e]) => builds.characters['traveler_' + e]).map(([e, vn]) => ['Nhà Lữ Hành ' + vn, pickBuild(builds.characters['traveler_' + e].build)])
+      : builds.characters[slug(name)] ? [['', pickBuild(builds.characters[slug(name)].build)]] : [],
   };
 });
 
@@ -74,9 +86,30 @@ const teams = meta.teams.map(([tier, name, members]) => ({
   }),
 }));
 
+// 2-piece "any set with X" entries arrive in English or as raw slugs; name them in Vietnamese
+const SET_VN = {
+  'ATK +18% set': 'Tấn Công +18%', 'Elemental Mastery +80 set': 'Tinh Thông Nguyên Tố +80',
+  'Energy Recharge +20% set': 'Hiệu Quả Nạp Nguyên Tố +20%', 'HP +20% set': 'HP +20%', 'Tăng Trị Liệu': 'Tăng Trị Liệu +15%',
+  'Anemo DMG Bonus +15% set': 'Tăng ST Nguyên Tố Phong +15%', 'and_15_anemo_dmg_set': 'Tăng ST Nguyên Tố Phong +15%',
+  'Tăng ST Nguyên Tố Thủy +15% set': 'Tăng ST Nguyên Tố Thủy +15%', '15_cryo_dmg_set': 'Tăng ST Nguyên Tố Băng +15%',
+  'Physical DMG +25% set': 'ST Vật Lý +25%', 'and5_physical_dmg_set': 'ST Vật Lý +25%', '30_def_set': 'Phòng Ngự +30%',
+};
+const setNames = new Set(artifacts.map(a => a.n));
+for (const c of characters) for (const [, b] of c.bd) b.a = b.a.map(opt => opt.map(n => {
+  if (setNames.has(n)) return n;
+  if (!SET_VN[n]) console.warn('build_wiki: unknown artifact option "' + n + '" (' + c.n + '), add it to SET_VN');
+  return 'bộ bất kỳ có ' + (SET_VN[n] || n);
+}));
+
+// artifact -> characters whose top recommendation uses it
+for (const c of characters) for (const [, b] of c.bd) for (const set of (b.a[0] || [])) {
+  const a = artifacts.find(x => x.n === set);
+  if (a && !(a.who ||= []).includes(c.n)) a.who.push(c.n);
+}
+
 console.assert(artifacts.length > 50 && artifacts.every(a => a.n && a.i), 'artifact data incomplete');
 console.assert(characters.length > 100 && weapons.length > 200, 'genshin-db returned too little data');
 console.assert(characters.every(c => c.n && c.e && c.r), 'character missing name/element/rarity');
 const out = path.join(__dirname, '../android/src/main/assets/wiki.json');
-fs.writeFileSync(out, JSON.stringify({ source: 'genshin-db ' + require('genshin-db/package.json').version, characters, weapons, artifacts, metaSource: meta.source, teams }));
+fs.writeFileSync(out, JSON.stringify({ source: 'genshin-db ' + require('genshin-db/package.json').version, characters, weapons, artifacts, metaSource: meta.source, teams, buildSource: builds.source }));
 console.log(`${characters.length} nhân vật, ${weapons.length} vũ khí, ${artifacts.length} thánh di vật, ${teams.length} đội -> ${out} (${(fs.statSync(out).size / 1024) | 0} KB)`);

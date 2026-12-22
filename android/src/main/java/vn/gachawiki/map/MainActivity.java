@@ -52,6 +52,7 @@ public class MainActivity extends Activity {
             return in.consumeSystemWindowInsets();
         });
 
+        Net.assets = getAssets();
         prefs = getSharedPreferences("map", MODE_PRIVATE);
         done.addAll(prefs.getStringSet("done", new HashSet<>()));
         float density = getResources().getDisplayMetrics().density;

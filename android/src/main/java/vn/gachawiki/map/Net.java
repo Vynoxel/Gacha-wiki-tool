@@ -1,5 +1,6 @@
 package vn.gachawiki.map;
 
+import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Handler;
@@ -12,6 +13,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.MessageDigest;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
@@ -21,7 +23,37 @@ final class Net {
     static final ExecutorService POOL = Executors.newFixedThreadPool(6);
     static final Handler MAIN = new Handler(Looper.getMainLooper());
 
+    static AssetManager assets; // offline pack (tools/build_offline.py); set by MainActivity
+
+    /** Tiles and icons come from the offline pack when it has them; map data tries the network first so it stays fresh. */
     static InputStream open(String url) throws Exception {
+        boolean live = url.startsWith(MapData.API);
+        InputStream a = live ? null : asset(url);
+        if (a != null) return a;
+        try {
+            return download(url);
+        } catch (Exception e) {
+            a = live ? asset(url) : null;
+            if (a != null) return a;
+            throw e;
+        }
+    }
+
+    static String assetKey(String url) throws Exception {
+        StringBuilder b = new StringBuilder("net/");
+        for (byte x : MessageDigest.getInstance("SHA-1").digest(url.getBytes("UTF-8"))) b.append(String.format("%02x", x));
+        return b.toString();
+    }
+
+    static InputStream asset(String url) {
+        try {
+            return assets == null ? null : assets.open(assetKey(url));
+        } catch (Exception e) {
+            return null; // not in the pack
+        }
+    }
+
+    static InputStream download(String url) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(20000);
         c.setReadTimeout(60000);
