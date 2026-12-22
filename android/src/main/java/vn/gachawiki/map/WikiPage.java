@@ -57,7 +57,7 @@ final class WikiPage {
     String kind = "", chip = "", query = ""; // chip: "" = all
     final List<JSONObject> shown = new ArrayList<>();
     final Set<String> owned = new HashSet<>(); // character ids marked "Tôi có"
-    Runnable onOwnedChanged = () -> { }, onLogout = () -> { };
+    Runnable onOwnedChanged = () -> { };
     JSONObject daily; // HoYoLAB's daily notes, when signed in
     long dailyAt;
     private JSONObject profile; // Enka.Network's answer for the player's UID
@@ -535,11 +535,6 @@ final class WikiPage {
         facts.add(fact(daily.optString("current_home_coin"), "Tiền Động Tiên"));
         Ui.grid(into, facts, 4, 8, 10);
         prose(into, left <= 0 ? "Nhựa đã đầy" : "Nhựa đầy sau " + left / 3600 + " giờ " + left % 3600 / 60 + " phút", 10);
-        TextView out = Ui.text(ctx, "Đăng xuất HoYoLAB", 14, Ui.MUTED, true);
-        out.setGravity(Gravity.CENTER_VERTICAL);
-        out.setMinHeight(Ui.dp(ctx, 44));
-        out.setOnClickListener(v -> onLogout.run());
-        into.addView(out);
     }
 
     void profileCard(LinearLayout into) {

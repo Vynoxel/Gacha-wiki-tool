@@ -9,7 +9,6 @@ import static org.robolectric.Shadows.shadowOf;
 
 import android.app.Activity;
 import android.os.Looper;
-import android.view.View;
 import android.webkit.CookieManager;
 
 import org.junit.Test;
@@ -82,8 +81,16 @@ public class AccountTest {
 
     @Test public void signedOutAppOffersLogin() {
         MainActivity app = Robolectric.buildActivity(MainActivity.class).setup().get();
-        assertEquals(View.VISIBLE, app.findViewById(R.id.loginGo).getVisibility());
+        android.widget.TextView go = app.findViewById(R.id.loginGo);
+        assertEquals("Đăng nhập HoYoLAB", go.getText().toString());
         app.findViewById(R.id.loginGo).performClick();
         assertEquals(LoginActivity.class.getName(), shadowOf(app).getNextStartedActivity().getComponent().getClassName());
+
+        CookieManager.getInstance().setCookie(Hoyolab.HOST, "ltoken_v2=x");
+        CookieManager.getInstance().setCookie(Hoyolab.HOST, "ltuid_v2=42");
+        app.paintLogin(true);
+        go.performClick(); // now it signs out, whatever HoYoLAB answered before
+        assertNull(Hoyolab.session());
+        assertEquals("Đăng nhập HoYoLAB", go.getText().toString());
     }
 }

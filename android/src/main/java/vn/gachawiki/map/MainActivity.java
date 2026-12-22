@@ -129,13 +129,13 @@ public class MainActivity extends Activity {
         uid.setText(prefs.getString("uid", ""));
         findViewById(R.id.uidGo).setOnClickListener(v -> analyzeUid(uid.getText().toString().trim()));
 
-        findViewById(R.id.loginGo).setOnClickListener(v -> startActivityForResult(new Intent(this, LoginActivity.class), 1));
-        wiki.onLogout = () -> {
+        findViewById(R.id.loginGo).setOnClickListener(v -> {
+            if (Hoyolab.session() == null) { startActivityForResult(new Intent(this, LoginActivity.class), 1); return; }
             Hoyolab.logout();
             wiki.daily = null;
             paintLogin(false);
             renderTeams("Đã đăng xuất.", Ui.MUTED);
-        };
+        });
         paintLogin(Hoyolab.session() != null);
 
         appTitle = findViewById(R.id.appTitle);
@@ -255,7 +255,7 @@ public class MainActivity extends Activity {
 
     long synced; // last time the account was asked for
 
-    void paintLogin(boolean in) { findViewById(R.id.loginGo).setVisibility(in ? View.GONE : View.VISIBLE); }
+    void paintLogin(boolean in) { ((TextView) findViewById(R.id.loginGo)).setText(in ? "Đăng xuất HoYoLAB" : "Đăng nhập HoYoLAB"); }
 
     @Override protected void onActivityResult(int request, int result, Intent intent) {
         if (request == 1 && result == RESULT_OK) sync();

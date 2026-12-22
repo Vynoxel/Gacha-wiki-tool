@@ -179,7 +179,7 @@ public class ShotTest {
         w.setProfile(new JSONObject(new String(Files.readAllBytes(Paths.get("src/test/resources/enka.json")), "UTF-8")));
         w.daily = new JSONObject(AccountTest.DAILY).getJSONObject("data");
         w.dailyAt = System.currentTimeMillis();
-        root.findViewById(R.id.loginGo).setVisibility(View.GONE);
+        ((TextView) root.findViewById(R.id.loginGo)).setText("Đăng xuất HoYoLAB");
         w.renderTeams(root.findViewById(R.id.teamsList), new HashMap<>(), "", 0);
         paparazzi.snapshot(root, "account", 0);
         View v = w.detailView(w.find("characters", "Ganyu"), "characters", WikiPage.MINE, () -> { });
