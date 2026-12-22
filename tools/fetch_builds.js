@@ -1,4 +1,4 @@
-// Snapshots recommended builds (artifacts, main/sub stats, weapons, talents) from the public
+// Snapshots recommended builds (artifacts, main/sub stats, weapons, talents) and teams from the public
 // genshin-builds.com JSON API into tools/builds.json, which build_wiki.js merges in.
 // Run: npm run builds   (slow on purpose: the API allows ~10-30 requests/minute)
 const g = require('genshin-db');
@@ -27,7 +27,7 @@ async function get(id) {
   const out = {};
   for (const id of [...names.filter(n => n !== 'Aether' && n !== 'Lumine').map(slug), ...travelers]) {
     const d = await get(id);
-    if (d && d.build) out[id] = { name: d.name, build: d.build };
+    if (d && d.build) out[id] = { name: d.name, build: d.build, teams: d.teams || [] };
     process.stdout.write((d ? '.' : 'x(' + id + ')') + ' ');
     await sleep(3000);
   }

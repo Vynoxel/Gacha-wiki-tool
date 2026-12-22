@@ -56,7 +56,36 @@
      "Skill",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Aino Vaporize Đội #1",
+     "characters": [
+      "Hu Tao",
+      "Aino",
+      "Furina",
+      "Citlali"
+     ]
+    },
+    {
+     "name": "Đội Bốc Hơi Aino #2",
+     "characters": [
+      "Yoimiya",
+      "Aino",
+      "Yelan",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Aino Vaporization 队伍 #3",
+     "characters": [
+      "Mavuika",
+      "Xilonen",
+      "Aino",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "albedo": {
    "name": "Albedo",
@@ -121,7 +150,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Anemo của Albedo",
+     "characters": [
+      "Venti",
+      "Faruzan",
+      "Albedo",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Klee Albedo Pyro Cộng hưởng Cốt lõi",
+     "characters": [
+      "Klee",
+      "Albedo",
+      "Durin",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Xoáy của Albedo #1",
+     "characters": [
+      "Yumemizuki Mizuki",
+      "Albedo",
+      "Durin",
+      "Venti"
+     ]
+    }
+   ]
   },
   "alhaitham": {
    "name": "Alhaitham",
@@ -191,7 +249,36 @@
      "Normal Attack",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Hyperbloom Alhaitham #1",
+     "characters": [
+      "Alhaitham",
+      "Lauma",
+      "Xingqiu",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Alhaitham Lunar Bloom Hyperbloom",
+     "characters": [
+      "Alhaitham",
+      "Lauma",
+      "Furina",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Nhóm Alhaitham Hyperbloom #3",
+     "characters": [
+      "Alhaitham",
+      "Nahida",
+      "Xingqiu",
+      "Kuki Shinobu"
+     ]
+    }
+   ]
   },
   "aloy": {
    "name": "Aloy",
@@ -264,7 +351,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội ngũ Aloy Melt",
+     "characters": [
+      "Aloy",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Diona"
+     ]
+    },
+    {
+     "name": "Aloy Melt Team #2",
+     "characters": [
+      "Aloy",
+      "Xiangling",
+      "Chongyun",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Băng Vĩnh Cửu Aloy #1",
+     "characters": [
+      "Kamisato Ayaka",
+      "Aloy",
+      "Sangonomiya Kokomi",
+      "Kaedehara Kazuha"
+     ]
+    }
+   ]
   },
   "alyosha": {
    "name": "Alyosha",
@@ -319,7 +435,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Động Lực Aether Tương Tác Tinh Tháp",
+     "characters": [
+      "Sandrone",
+      "Yae Miko",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Lõi Sandrone Stellar-Conduct của Alyosha",
+     "characters": [
+      "Sandrone",
+      "Qiqi",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Alyosha Stella-Conduct Đội #3",
+     "characters": [
+      "Sandrone",
+      "Nicole",
+      "Odette",
+      "Alyosha"
+     ]
+    }
+   ]
   },
   "amber": {
    "name": "Amber",
@@ -391,7 +536,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Amber Bốc Hơi",
+     "characters": [
+      "Amber",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội hình Amber Vaporize Hypercarry",
+     "characters": [
+      "Amber",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Melt của Amber",
+     "characters": [
+      "Kamisato Ayaka",
+      "Amber",
+      "Zhongli",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "anastasya": {
    "name": "Anastasya",
@@ -447,7 +621,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Mitya Gradient Detonation Stellar-Conduct",
+     "characters": [
+      "Mitya",
+      "Anastasya",
+      "Sucrose",
+      "Valeriy"
+     ]
+    },
+    {
+     "name": "Anastasya Stellar-Conduct Team #2",
+     "characters": [
+      "Sandrone",
+      "Anastasya",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Anastasya Stellar-Conduct Đội #3",
+     "characters": [
+      "Nhà Lữ Hành (Băng)",
+      "Anastasya",
+      "Odette",
+      "Alyosha"
+     ]
+    }
+   ]
   },
   "arataki_itto": {
    "name": "Arataki Itto",
@@ -507,7 +710,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Itto Thuần Geo Đội #1",
+     "characters": [
+      "Arataki Itto",
+      "Albedo",
+      "Gorou",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội hình thuần Geo Itto #2",
+     "characters": [
+      "Arataki Itto",
+      "Noelle",
+      "Gorou",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Itto Nham #3",
+     "characters": [
+      "Arataki Itto",
+      "Chiori",
+      "Zhongli",
+      "Gorou"
+     ]
+    }
+   ]
   },
   "arlecchino": {
    "name": "Arlecchino",
@@ -573,7 +805,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Arlecchino Melt #1",
+     "characters": [
+      "Arlecchino",
+      "Citlali",
+      "Xilonen",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Arlecchino Melt Team #2",
+     "characters": [
+      "Arlecchino",
+      "Citlali",
+      "Xilonen",
+      "Kaedehara Kazuha"
+     ]
+    },
+    {
+     "name": "Đội Melt Arlecchino #1",
+     "characters": [
+      "Arlecchino",
+      "Charlotte",
+      "Xilonen",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "baizhu": {
    "name": "Baizhu",
@@ -635,7 +896,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Baizhu Bloom 队伍 #1",
+     "characters": [
+      "Kamisato Ayato",
+      "Nilou",
+      "Nahida",
+      "Baizhu"
+     ]
+    },
+    {
+     "name": "Baizhu Bloom 队伍 #2",
+     "characters": [
+      "Kaveh",
+      "Xingqiu",
+      "Nilou",
+      "Baizhu"
+     ]
+    },
+    {
+     "name": "Đội Baizhu Spread #1",
+     "characters": [
+      "Alhaitham",
+      "Yae Miko",
+      "Nahida",
+      "Baizhu"
+     ]
+    }
+   ]
   },
   "barbara": {
    "name": "Barbara",
@@ -689,7 +979,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Barbara Vaporize #1",
+     "characters": [
+      "Hu Tao",
+      "Xiangling",
+      "Venti",
+      "Barbara"
+     ]
+    },
+    {
+     "name": "Barbara蒸发队#2",
+     "characters": [
+      "Klee",
+      "Xiangling",
+      "Sucrose",
+      "Barbara"
+     ]
+    },
+    {
+     "name": "Đội Barbara Kích Điện",
+     "characters": [
+      "Razor",
+      "Beidou",
+      "Sucrose",
+      "Barbara"
+     ]
+    }
+   ]
   },
   "beidou": {
    "name": "Beidou",
@@ -758,7 +1077,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Xe Thành Phổ — Raiden Shogun Ước Hoặc Hextendầctrọng",
+     "characters": [
+      "Raiden Shogun",
+      "Beidou",
+      "Kujou Sara",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Eula Siêu dẫn Vật lý Hypercarry — Beidou, Chongyun, Zhongli",
+     "characters": [
+      "Eula",
+      "Beidou",
+      "Chongyun",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Yoimiya Overload Discharge — Đội Beidou + Fischl",
+     "characters": [
+      "Yoimiya",
+      "Beidou",
+      "Fischl",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "bennett": {
    "name": "Bennett",
@@ -825,7 +1173,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Bennett Vaporize Team #1",
+     "characters": [
+      "Tartaglia",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Sấm Sét của Bennett",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Yoimiya Vaporize Fireworks với Bennett",
+     "characters": [
+      "Yoimiya",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "candace": {
    "name": "Candace",
@@ -889,7 +1266,18 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Thủy Thuần Candace",
+     "characters": [
+      "Zhongli",
+      "Candace",
+      "Yelan",
+      "Xingqiu"
+     ]
+    }
+   ]
   },
   "charlotte": {
    "name": "Charlotte",
@@ -961,7 +1349,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Neuvillette Thủy Hạt Nhân với Charlotte",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Kaedehara Kazuha",
+      "Charlotte"
+     ]
+    },
+    {
+     "name": "Neuvillette Furina Thủy Siêu Xe Tải",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Lynette",
+      "Charlotte"
+     ]
+    },
+    {
+     "name": "Charlotte Băng Vĩnh Cửu",
+     "characters": [
+      "Wriothesley",
+      "Furina",
+      "Kaedehara Kazuha",
+      "Charlotte"
+     ]
+    }
+   ]
   },
   "chasca": {
    "name": "Chasca",
@@ -1022,7 +1439,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "S Hạng Đội Chasca Vaporize #1",
+     "characters": [
+      "Chasca",
+      "Furina",
+      "Xilonen",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Chasca Bốc Hơi & Tan Chảy",
+     "characters": [
+      "Chasca",
+      "Furina",
+      "Layla",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Chasca Kích Điện Quá Tải",
+     "characters": [
+      "Chasca",
+      "Furina",
+      "Ororon",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "chevreuse": {
    "name": "Chevreuse",
@@ -1088,7 +1534,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Quá Tải Cyno Chevreuse",
+     "characters": [
+      "Cyno",
+      "Chevreuse",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Chevreuse Quá Tải Đội #2",
+     "characters": [
+      "Raiden Shogun",
+      "Chevreuse",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Quá Tải Chevreuse #5",
+     "characters": [
+      "Yoimiya",
+      "Chevreuse",
+      "Raiden Shogun",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "chiori": {
    "name": "Chiori",
@@ -1149,7 +1624,27 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội ngũ Bay hơi của Chiori #1",
+     "characters": [
+      "Yoimiya",
+      "Yelan",
+      "Chiori",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Chiori Geo Đội #3",
+     "characters": [
+      "Navia",
+      "Chiori",
+      "Furina",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "chongyun": {
    "name": "Chongyun",
@@ -1226,7 +1721,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Permafrost Chongyun",
+     "characters": [
+      "Kamisato Ayaka",
+      "Chongyun",
+      "Xingqiu",
+      "Jean"
+     ]
+    },
+    {
+     "name": "Đội Superconduct Chongyun",
+     "characters": [
+      "Keqing",
+      "Chongyun",
+      "Diona",
+      "Jean"
+     ]
+    },
+    {
+     "name": "Chongyun Xiao Swirl S-Tier Team",
+     "characters": [
+      "Xiao",
+      "Chongyun",
+      "Zhongli",
+      "Jean"
+     ]
+    }
+   ]
   },
   "citlali": {
    "name": "Citlali",
@@ -1279,7 +1803,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Citlali 永冻队 #1",
+     "characters": [
+      "Skirk",
+      "Citlali",
+      "Furina",
+      "Escoffier"
+     ]
+    },
+    {
+     "name": "Citlali融化队伍 #1",
+     "characters": [
+      "Arlecchino",
+      "Citlali",
+      "Xilonen",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Citlali Gaming Melt Đội",
+     "characters": [
+      "Gaming",
+      "Citlali",
+      "Xianyun",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "clorinde": {
    "name": "Clorinde",
@@ -1338,7 +1891,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Nhóm Clorinde Collapse + Hyperbloom",
+     "characters": [
+      "Clorinde",
+      "Furina",
+      "Nahida",
+      "Baizhu"
+     ]
+    },
+    {
+     "name": "Clorinde Đội Nhóm Điện Tử #1",
+     "characters": [
+      "Clorinde",
+      "Fischl",
+      "Xilonen",
+      "Chiori"
+     ]
+    },
+    {
+     "name": "Clorinde Aggravate Team",
+     "characters": [
+      "Clorinde",
+      "Fischl",
+      "Nahida",
+      "Kaedehara Kazuha"
+     ]
+    }
+   ]
   },
   "collei": {
    "name": "Collei",
@@ -1400,7 +1982,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Nở hoa Hyperbloom của Collei",
+     "characters": [
+      "Sangonomiya Kokomi",
+      "Collei",
+      "Raiden Shogun",
+      "Nhà Lữ Hành (Thảo)"
+     ]
+    },
+    {
+     "name": "Đội Collei Catalyze #1",
+     "characters": [
+      "Tighnari",
+      "Yae Miko",
+      "Collei",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Collei Catalyze #2",
+     "characters": [
+      "Keqing",
+      "Fischl",
+      "Collei",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "columbina": {
    "name": "Columbina",
@@ -1455,7 +2066,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Columbina Lunar Bloom Đội #1",
+     "characters": [
+      "Nefer",
+      "Lauma",
+      "Yaoyao",
+      "Columbina"
+     ]
+    },
+    {
+     "name": "Columbina Lunar Bloom đội",
+     "characters": [
+      "Nefer",
+      "Lauma",
+      "Nahida",
+      "Columbina"
+     ]
+    },
+    {
+     "name": "Columbina Lunar Bloom đội #4",
+     "characters": [
+      "Nilou",
+      "Columbina",
+      "Nahida",
+      "Lauma"
+     ]
+    }
+   ]
   },
   "cyno": {
    "name": "Cyno",
@@ -1530,7 +2170,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Cyno Lõi Hỗn Loạn: Tăng tốc, Nở rộ & Hyperbloom",
+     "characters": [
+      "Cyno",
+      "Xingqiu",
+      "Nahida",
+      "Thoma"
+     ]
+    },
+    {
+     "name": "Cyno Sát Thương Điện Cảm Taser Drive",
+     "characters": [
+      "Cyno",
+      "Beidou",
+      "Yelan",
+      "Xingqiu"
+     ]
+    },
+    {
+     "name": "Cyno Aggravate Hạng SS — Lõi Quicken Nahida",
+     "characters": [
+      "Cyno",
+      "Fischl",
+      "Nahida",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "dahlia": {
    "name": "Dahlia",
@@ -1584,7 +2253,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Dahlia Permafrost Đội #1",
+     "characters": [
+      "Skirk",
+      "Dahlia",
+      "Furina",
+      "Escoffier"
+     ]
+    },
+    {
+     "name": "Wanderer Phong Siêu Carry",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Dahlia",
+      "Faruzan",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Bốc Hơi Dahlia",
+     "characters": [
+      "Yoimiya",
+      "Yelan",
+      "Dahlia",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "danica": {
    "name": "Danica",
@@ -1632,7 +2330,36 @@
      "Normal Attack",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Danica Stellar-Conduct Đội #1",
+     "characters": [
+      "Anastasya",
+      "Odette",
+      "Alyosha",
+      "Danica"
+     ]
+    },
+    {
+     "name": "Danica Stellar-Conduct Team #2",
+     "characters": [
+      "Danica",
+      "Wriothesley",
+      "Odette",
+      "Anastasya"
+     ]
+    },
+    {
+     "name": "Danica Stellar‑Conduct Đội #3",
+     "characters": [
+      "Sandrone",
+      "Odette",
+      "Anastasya",
+      "Danica"
+     ]
+    }
+   ]
   },
   "dehya": {
    "name": "Dehya",
@@ -1706,7 +2433,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Dehya Melt #1",
+     "characters": [
+      "Ganyu",
+      "Dehya",
+      "Nahida",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Dehya Melt Ganyu",
+     "characters": [
+      "Ganyu",
+      "Dehya",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Dehya融化队#3",
+     "characters": [
+      "Kamisato Ayaka",
+      "Dehya",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "diluc": {
    "name": "Diluc",
@@ -1778,7 +2534,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Diluc Vaporize #1",
+     "characters": [
+      "Diluc",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Diluc Vaporize số 2",
+     "characters": [
+      "Diluc",
+      "Xingqiu",
+      "Venti",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Diluc Vaporize Team #3",
+     "characters": [
+      "Diluc",
+      "Xingqiu",
+      "Albedo",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "diona": {
    "name": "Diona",
@@ -1848,7 +2633,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Hu Tao Song Băng Kép Tan Chảy Bốc Hơi",
+     "characters": [
+      "Hu Tao",
+      "Xingqiu",
+      "Rosaria",
+      "Diona"
+     ]
+    },
+    {
+     "name": "Ayaka Vĩnh Cửu Đông Kết Đội (Diona)",
+     "characters": [
+      "Kamisato Ayaka",
+      "Diona",
+      "Kaedehara Kazuha",
+      "Sangonomiya Kokomi"
+     ]
+    },
+    {
+     "name": "Ayaka Băng Vĩnh Cửu Đội Đóng Băng với Mona & Venti",
+     "characters": [
+      "Kamisato Ayaka",
+      "Mona",
+      "Diona",
+      "Venti"
+     ]
+    }
+   ]
   },
   "dori": {
    "name": "Dori",
@@ -1906,7 +2720,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Dori Thunder Team",
+     "characters": [
+      "Raiden Shogun",
+      "Yae Miko",
+      "Kujou Sara",
+      "Dori"
+     ]
+    },
+    {
+     "name": "Đội Superconduct Dori",
+     "characters": [
+      "Eula",
+      "Raiden Shogun",
+      "Rosaria",
+      "Dori"
+     ]
+    },
+    {
+     "name": "Đội Overload Dori",
+     "characters": [
+      "Yoimiya",
+      "Raiden Shogun",
+      "Kaedehara Kazuha",
+      "Dori"
+     ]
+    }
+   ]
   },
   "durin": {
    "name": "Durin",
@@ -1982,7 +2825,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Anemo Durin",
+     "characters": [
+      "Venti",
+      "Faruzan",
+      "Durin",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Durin 燃烧队 #1",
+     "characters": [
+      "Kinich",
+      "Emilie",
+      "Durin",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Nightsoul Inferno",
+     "characters": [
+      "Kinich",
+      "Emilie",
+      "Durin",
+      "Iansan"
+     ]
+    }
+   ]
   },
   "emilie": {
    "name": "Emilie",
@@ -2050,7 +2922,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Burning của Emilie #1",
+     "characters": [
+      "Alhaitham",
+      "Emilie",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Emilie Burning Team #2",
+     "characters": [
+      "Arlecchino",
+      "Emilie",
+      "Zhongli",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Emilie Melt #1",
+     "characters": [
+      "Ganyu",
+      "Emilie",
+      "Xiangling",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "escoffier": {
    "name": "Escoffier",
@@ -2127,7 +3028,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Escoffier Ayaka Permafrost Freeze Đội",
+     "characters": [
+      "Kamisato Ayaka",
+      "Shenhe",
+      "Furina",
+      "Escoffier"
+     ]
+    },
+    {
+     "name": "Escoffier Thái băng Đông đông",
+     "characters": [
+      "Kamisato Ayaka",
+      "Citlali",
+      "Furina",
+      "Escoffier"
+     ]
+    },
+    {
+     "name": "Escoffier Permafrost Đội #3",
+     "characters": [
+      "Kamisato Ayaka",
+      "Charlotte",
+      "Furina",
+      "Escoffier"
+     ]
+    }
+   ]
   },
   "eula": {
    "name": "Eula",
@@ -2200,7 +3130,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Eula Vật lý siêu DPS (SS Tier)",
+     "characters": [
+      "Eula",
+      "Mika",
+      "Rosaria",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội bóng rấm Eula Superconduct BURST",
+     "characters": [
+      "Eula",
+      "Raiden Shogun",
+      "Rosaria",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Eula Superconduct Đội #3",
+     "characters": [
+      "Eula",
+      "Beidou",
+      "Chongyun",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "faruzan": {
    "name": "Faruzan",
@@ -2266,7 +3225,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Faruzan Phong hệ Hypercarry (Wanderer)",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Faruzan",
+      "Xingqiu",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Wanderer Faruzan Anemo Hypercarry",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Faruzan",
+      "Yelan",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Faruzan Phong Wanderer Hypercarry",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Faruzan",
+      "Rosaria",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "fischl": {
    "name": "Fischl",
@@ -2341,7 +3329,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Siêu Dẫn Fischl",
+     "characters": [
+      "Clorinde",
+      "Fischl",
+      "Mavuika",
+      "Chevreuse"
+     ]
+    },
+    {
+     "name": "Fischl感电队伍",
+     "characters": [
+      "Chasca",
+      "Furina",
+      "Fischl",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Lệnh Quá Tải: Arlecchino & Fischl",
+     "characters": [
+      "Arlecchino",
+      "Fischl",
+      "Chevreuse",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "flins": {
    "name": "Flins",
@@ -2409,7 +3426,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Flins Lunar-Charged #1",
+     "characters": [
+      "Flins",
+      "Aino",
+      "Xilonen",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Đội Lunar-Charged của Flins #2",
+     "characters": [
+      "Flins",
+      "Aino",
+      "Sucrose",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Flins 月充能反应队伍",
+     "characters": [
+      "Flins",
+      "Yelan",
+      "Xilonen",
+      "Ineffa"
+     ]
+    }
+   ]
   },
   "freminet": {
    "name": "Freminet",
@@ -2483,7 +3529,36 @@
      "Normal Attack",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Shatter小队",
+     "characters": [
+      "Freminet",
+      "Xingqiu",
+      "Fischl",
+      "Mika"
+     ]
+    },
+    {
+     "name": "Đội Shatterbloom",
+     "characters": [
+      "Freminet",
+      "Nahida",
+      "Xingqiu",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "物理超强主C队伍",
+     "characters": [
+      "Freminet",
+      "Fischl",
+      "Mika",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "furina": {
    "name": "Furina",
@@ -2550,7 +3625,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Furina Hyperbloom Aggravate đội",
+     "characters": [
+      "Clorinde",
+      "Furina",
+      "Nahida",
+      "Baizhu"
+     ]
+    },
+    {
+     "name": "Furina Bloom #1",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Kaedehara Kazuha",
+      "Baizhu"
+     ]
+    },
+    {
+     "name": "Furina Vaporize #1",
+     "characters": [
+      "Hu Tao",
+      "Yelan",
+      "Furina",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "gaming": {
    "name": "Gaming",
@@ -2618,7 +3722,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Gaming 融化队伍 #1",
+     "characters": [
+      "Gaming",
+      "Ganyu",
+      "Layla",
+      "Xianyun"
+     ]
+    },
+    {
+     "name": "Gaming Thuần Pyro Đội",
+     "characters": [
+      "Gaming",
+      "Xiangling",
+      "Xianyun",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Vaporize của Gaming",
+     "characters": [
+      "Gaming",
+      "Kaedehara Kazuha",
+      "Furina",
+      "Xianyun"
+     ]
+    }
+   ]
   },
   "ganyu": {
    "name": "Ganyu",
@@ -2686,7 +3819,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Permafrost Ganyu #1",
+     "characters": [
+      "Kamisato Ayaka",
+      "Ganyu",
+      "Kaedehara Kazuha",
+      "Xingqiu"
+     ]
+    },
+    {
+     "name": "Ganyu Băng Vĩnh Cửu Đội Đóng Băng",
+     "characters": [
+      "Ganyu",
+      "Mona",
+      "Diona",
+      "Venti"
+     ]
+    },
+    {
+     "name": "Ganyu Băng Vĩnh Cửu Đội #2",
+     "characters": [
+      "Ganyu",
+      "Mona",
+      "Diona",
+      "Kaedehara Kazuha"
+     ]
+    }
+   ]
   },
   "gorou": {
    "name": "Gorou",
@@ -2748,7 +3910,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Itto Mono Geo Hypercarry",
+     "characters": [
+      "Arataki Itto",
+      "Albedo",
+      "Gorou",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Gorou Đội Thuần Geo #2",
+     "characters": [
+      "Arataki Itto",
+      "Noelle",
+      "Gorou",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Gorou Geo Đội",
+     "characters": [
+      "Arataki Itto",
+      "Albedo",
+      "Gorou",
+      "Jean"
+     ]
+    }
+   ]
   },
   "hu_tao": {
    "name": "Hu Tao",
@@ -2818,7 +4009,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "胡桃蒸发队 #1",
+     "characters": [
+      "Hu Tao",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Vaporize Hu Tao #2",
+     "characters": [
+      "Hu Tao",
+      "Yelan",
+      "Xingqiu",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Bốc Hơi Hu Tao #3",
+     "characters": [
+      "Hu Tao",
+      "Xingqiu",
+      "Albedo",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "iansan": {
    "name": "Iansan",
@@ -2875,7 +4095,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Iansan Overload Team #1",
+     "characters": [
+      "Varesa",
+      "Mavuika",
+      "Chevreuse",
+      "Iansan"
+     ]
+    },
+    {
+     "name": "Iansan Overload Đội #2",
+     "characters": [
+      "Mavuika",
+      "Ororon",
+      "Chevreuse",
+      "Iansan"
+     ]
+    },
+    {
+     "name": "Iansan Burning đội",
+     "characters": [
+      "Kinich",
+      "Mavuika",
+      "Emilie",
+      "Iansan"
+     ]
+    }
+   ]
   },
   "ifa": {
    "name": "Ifa",
@@ -2931,7 +4180,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Ifa Electro-Charged Đội #1",
+     "characters": [
+      "Ifa",
+      "Ororon",
+      "Xingqiu",
+      "Sucrose"
+     ]
+    },
+    {
+     "name": "Ifa Electro-Charged Gọi Bão",
+     "characters": [
+      "Ifa",
+      "Fischl",
+      "Xingqiu",
+      "Sucrose"
+     ]
+    },
+    {
+     "name": "Ifa Electro-Charged Đội #3",
+     "characters": [
+      "Ifa",
+      "Beidou",
+      "Xingqiu",
+      "Sucrose"
+     ]
+    }
+   ]
   },
   "illuga": {
    "name": "Illuga",
@@ -2979,7 +4257,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Illuga Lunar-Crystallize 队伍 #1",
+     "characters": [
+      "Zibai",
+      "Illuga",
+      "Columbina",
+      "Gorou"
+     ]
+    },
+    {
+     "name": "Illuga Lunar-Crystallize 队伍 #3",
+     "characters": [
+      "Zibai",
+      "Illuga",
+      "Columbina",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Illuga Lunar-Crystallize Team #4",
+     "characters": [
+      "Arataki Itto",
+      "Illuga",
+      "Columbina",
+      "Gorou"
+     ]
+    }
+   ]
   },
   "ineffa": {
    "name": "Ineffa",
@@ -3053,7 +4360,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Ineffa Lunar-Charged #1",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Xilonen",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Ineffa Lunar-Charged Clorinde",
+     "characters": [
+      "Clorinde",
+      "Furina",
+      "Xilonen",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Đội Nạp Nguyệt Ineffa #3",
+     "characters": [
+      "Varesa",
+      "Furina",
+      "Xianyun",
+      "Ineffa"
+     ]
+    }
+   ]
   },
   "jahoda": {
    "name": "Jahoda",
@@ -3106,7 +4442,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Jahoda Lunar-Charged #1",
+     "characters": [
+      "Flins",
+      "Aino",
+      "Jahoda",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Đội Jahoda Lunar-Charged #2",
+     "characters": [
+      "Flins",
+      "Aino",
+      "Jahoda",
+      "Fischl"
+     ]
+    },
+    {
+     "name": "Đội Hình Jahoda Lunar-Bloom #3",
+     "characters": [
+      "Nefer",
+      "Lauma",
+      "Jahoda",
+      "Nilou"
+     ]
+    }
+   ]
   },
   "jean": {
    "name": "Jean",
@@ -3179,7 +4544,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Nhóm Jean Superconduct Đội #1",
+     "characters": [
+      "Keqing",
+      "Chongyun",
+      "Diona",
+      "Jean"
+     ]
+    },
+    {
+     "name": "Jean Superconduct Đội #2",
+     "characters": [
+      "Eula",
+      "Raiden Shogun",
+      "Rosaria",
+      "Jean"
+     ]
+    },
+    {
+     "name": "Jean Swirl Đội",
+     "characters": [
+      "Xiao",
+      "Chongyun",
+      "Zhongli",
+      "Jean"
+     ]
+    }
+   ]
   },
   "kachina": {
    "name": "Kachina",
@@ -3235,7 +4629,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Vapori Kachina #1",
+     "characters": [
+      "Mualani",
+      "Kachina",
+      "Xiangling",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Navia Turbo Twirly Crystallize",
+     "characters": [
+      "Navia",
+      "Kachina",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Kachina Chung_thủy Pyro",
+     "characters": [
+      "Arlecchino",
+      "Kaedehara Kazuha",
+      "Kachina",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "kaedehara_kazuha": {
    "name": "Kaedehara Kazuha",
@@ -3287,7 +4710,36 @@
      "Skill",
      "NA"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Kazuha Đội Hydro Thuần Khiết #1",
+     "characters": [
+      "Yelan",
+      "Furina",
+      "Kaedehara Kazuha",
+      "Sigewinne"
+     ]
+    },
+    {
+     "name": "Kazuha Aggravate Đội (Clorinde C6)",
+     "characters": [
+      "Clorinde",
+      "Fischl",
+      "Nahida",
+      "Kaedehara Kazuha"
+     ]
+    },
+    {
+     "name": "Đội nhóm Bay hơi của Kazuha #1",
+     "characters": [
+      "Tartaglia",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "kaeya": {
    "name": "Kaeya",
@@ -3354,7 +4806,36 @@
      "Normal Attack",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Kaeya Melt Vaporize",
+     "characters": [
+      "Hu Tao",
+      "Kaeya",
+      "Xingqiu",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Kaeya Melt",
+     "characters": [
+      "Kaeya",
+      "Chongyun",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Permafrost Rosaria #1",
+     "characters": [
+      "Kamisato Ayaka",
+      "Kaeya",
+      "Venti",
+      "Sangonomiya Kokomi"
+     ]
+    }
+   ]
   },
   "kamisato_ayaka": {
    "name": "Kamisato Ayaka",
@@ -3420,7 +4901,36 @@
      "Normal Attack",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Ayaka Vĩnh Cửu Đội #1",
+     "characters": [
+      "Kamisato Ayaka",
+      "Ganyu",
+      "Kamisato Ayato",
+      "Sangonomiya Kokomi"
+     ]
+    },
+    {
+     "name": "Ayaka 冻结队 #2",
+     "characters": [
+      "Kamisato Ayaka",
+      "Mona",
+      "Diona",
+      "Venti"
+     ]
+    },
+    {
+     "name": "Ayaka Băng Vĩnh Cửu Đội",
+     "characters": [
+      "Kamisato Ayaka",
+      "Mona",
+      "Diona",
+      "Kaedehara Kazuha"
+     ]
+    }
+   ]
   },
   "kamisato_ayato": {
    "name": "Kamisato Ayato",
@@ -3500,7 +5010,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Ayato Hyperbloom",
+     "characters": [
+      "Kamisato Ayato",
+      "Nahida",
+      "Kaedehara Kazuha",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Ayato Burgeon",
+     "characters": [
+      "Kamisato Ayato",
+      "Yelan",
+      "Nahida",
+      "Thoma"
+     ]
+    },
+    {
+     "name": "Đội hình Ayato Pure Hydro",
+     "characters": [
+      "Kamisato Ayato",
+      "Kaedehara Kazuha",
+      "Yun Jin",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "kaveh": {
    "name": "Kaveh",
@@ -3564,7 +5103,36 @@
      "Normal Attack",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Kaveh Bloom Phúcwort",
+     "characters": [
+      "Kaveh",
+      "Xingqiu",
+      "Nilou",
+      "Nahida"
+     ]
+    },
+    {
+     "name": "Kaveh Bloom Team #2",
+     "characters": [
+      "Kaveh",
+      "Xingqiu",
+      "Nilou",
+      "Baizhu"
+     ]
+    },
+    {
+     "name": "Kaveh Nilou Bountiful Bloom Core",
+     "characters": [
+      "Kaveh",
+      "Yelan",
+      "Nilou",
+      "Nahida"
+     ]
+    }
+   ]
   },
   "keqing": {
    "name": "Keqing",
@@ -3636,7 +5204,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Keqing Kích phát",
+     "characters": [
+      "Keqing",
+      "Fischl",
+      "Collei",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Keqing Catalyze #2",
+     "characters": [
+      "Keqing",
+      "Fischl",
+      "Kaedehara Kazuha",
+      "Yaoyao"
+     ]
+    },
+    {
+     "name": "Đội Keqing Catalyze",
+     "characters": [
+      "Keqing",
+      "Fischl",
+      "Kaedehara Kazuha",
+      "Nahida"
+     ]
+    }
+   ]
   },
   "kinich": {
    "name": "Kinich",
@@ -3700,7 +5297,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Burning Kinich Overload",
+     "characters": [
+      "Kinich",
+      "Emilie",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội hình Kinich Nilou Bloom",
+     "characters": [
+      "Kinich",
+      "Nilou",
+      "Yelan",
+      "Baizhu"
+     ]
+    },
+    {
+     "name": "Đội Quá Tải Kinich Đốt Cháy",
+     "characters": [
+      "Kinich",
+      "Lauma",
+      "Mavuika",
+      "Iansan"
+     ]
+    }
+   ]
   },
   "kirara": {
    "name": "Kirara",
@@ -3761,7 +5387,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Kirara Hyperbloom",
+     "characters": [
+      "Kamisato Ayato",
+      "Nahida",
+      "Kuki Shinobu",
+      "Kirara"
+     ]
+    },
+    {
+     "name": "Đội Hình Hạt Nở Rộ Bloom",
+     "characters": [
+      "Nahida",
+      "Barbara",
+      "Nilou",
+      "Kirara"
+     ]
+    },
+    {
+     "name": "Đội Kirara Spread #1 – Alhaitham Song Thảo",
+     "characters": [
+      "Alhaitham",
+      "Raiden Shogun",
+      "Nahida",
+      "Kirara"
+     ]
+    }
+   ]
   },
   "klee": {
    "name": "Klee",
@@ -3835,7 +5490,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "可莉蒸发队伍 #1",
+     "characters": [
+      "Klee",
+      "Xilonen",
+      "Furina",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội hình Klee Bốc Hơi Siêu Bạo Kích với Furina và Kazuha",
+     "characters": [
+      "Klee",
+      "Kaedehara Kazuha",
+      "Furina",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Klee Hexerei giảm kháng Pyro",
+     "characters": [
+      "Klee",
+      "Xilonen",
+      "Durin",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "kujou_sara": {
    "name": "Kujou Sara",
@@ -3902,7 +5586,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Kujou Sara Sấm Sét #1",
+     "characters": [
+      "Raiden Shogun",
+      "Beidou",
+      "Kujou Sara",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Raiden Hypercarry với Sara C6",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Overload Kujou Sara",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Xiangling",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "kuki_shinobu": {
    "name": "Kuki Shinobu",
@@ -3958,7 +5671,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Cyno Xúc Tác Siêu Nở Dẫn Dắt",
+     "characters": [
+      "Cyno",
+      "Nahida",
+      "Yelan",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Kuki Shinobu Hyperbloom Đội 2",
+     "characters": [
+      "Nahida",
+      "Xingqiu",
+      "Yelan",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Kuki Shinobu Đội Sấm",
+     "characters": [
+      "Raiden Shogun",
+      "Beidou",
+      "Kujou Sara",
+      "Kuki Shinobu"
+     ]
+    }
+   ]
   },
   "lan_yan": {
    "name": "Lan Yan",
@@ -4007,7 +5749,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Tấn công Lao xuống Lan Yan",
+     "characters": [
+      "Lan Yan",
+      "Faruzan",
+      "Furina",
+      "Xianyun"
+     ]
+    },
+    {
+     "name": "Đội Đông Lạnh Lan Yan #2",
+     "characters": [
+      "Lan Yan",
+      "Citlali",
+      "Furina",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Mualani Vaporize với Lan Yan và Xilonen",
+     "characters": [
+      "Mualani",
+      "Xilonen",
+      "Xiangling",
+      "Lan Yan"
+     ]
+    }
+   ]
   },
   "lauma": {
    "name": "Lauma",
@@ -4064,7 +5835,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Hyperbloom Lauma #1",
+     "characters": [
+      "Alhaitham",
+      "Lauma",
+      "Xingqiu",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Đội Hyperbloom Lauma #1",
+     "characters": [
+      "Lauma",
+      "Furina",
+      "Yelan",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Lauma Thủy Đội #1",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Lauma",
+      "Xilonen"
+     ]
+    }
+   ]
   },
   "layla": {
    "name": "Layla",
@@ -4122,7 +5922,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Đóng Băng Vĩnh Cửu Layla",
+     "characters": [
+      "Kamisato Ayaka",
+      "Shenhe",
+      "Xingqiu",
+      "Layla"
+     ]
+    },
+    {
+     "name": "Layla Đội Tan Chảy & Bốc Hơi #1",
+     "characters": [
+      "Yoimiya",
+      "Yelan",
+      "Xingqiu",
+      "Layla"
+     ]
+    },
+    {
+     "name": "Layla Đội Tan Chảy #1",
+     "characters": [
+      "Ganyu",
+      "Xiangling",
+      "Xingqiu",
+      "Layla"
+     ]
+    }
+   ]
   },
   "linnea": {
    "name": "Linnea",
@@ -4182,7 +6011,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Linnea Lunar-Crystallize 队伍",
+     "characters": [
+      "Zibai",
+      "Linnea",
+      "Columbina",
+      "Gorou"
+     ]
+    },
+    {
+     "name": "月晶凝晶岩核",
+     "characters": [
+      "Zibai",
+      "Illuga",
+      "Columbina",
+      "Linnea"
+     ]
+    },
+    {
+     "name": "月晶化岩队",
+     "characters": [
+      "Zibai",
+      "Illuga",
+      "Aino",
+      "Linnea"
+     ]
+    }
+   ]
   },
   "lisa": {
    "name": "Lisa",
@@ -4249,7 +6107,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Lisa Sấm&Quá tải",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Lisa",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Lisa Siêu Dẫn Đội",
+     "characters": [
+      "Eula",
+      "Lisa",
+      "Rosaria",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Lisa Quá Tải Đội",
+     "characters": [
+      "Diluc",
+      "Lisa",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "lohen": {
    "name": "Lohen",
@@ -4331,7 +6218,27 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Hexerei 融化",
+     "characters": [
+      "Lohen",
+      "Nicole",
+      "Durin",
+      "Citlali"
+     ]
+    },
+    {
+     "name": "Đóng băng",
+     "characters": [
+      "Lohen",
+      "Furina",
+      "Mona",
+      "Escoffier"
+     ]
+    }
+   ]
   },
   "lynette": {
    "name": "Lynette",
@@ -4391,7 +6298,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Vaporize Lynette #1",
+     "characters": [
+      "Tartaglia",
+      "Xiangling",
+      "Lynette",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Lynette Overload Raiden Shogun",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Lynette",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Lynette Đội Băng Vĩnh Cửu",
+     "characters": [
+      "Kamisato Ayaka",
+      "Shenhe",
+      "Sangonomiya Kokomi",
+      "Lynette"
+     ]
+    }
+   ]
   },
   "lyney": {
    "name": "Lyney",
@@ -4463,7 +6399,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Lyney Thuần Hỏa Đội",
+     "characters": [
+      "Lyney",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Lyney đội Hỏa Thuần Khiết 2",
+     "characters": [
+      "Lyney",
+      "Xiangling",
+      "Lynette",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Sự thống trị Pyro thuần khiết của Lyney",
+     "characters": [
+      "Lyney",
+      "Dehya",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "mavuika": {
    "name": "Mavuika",
@@ -4526,7 +6491,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Overload Mavuika #1",
+     "characters": [
+      "Mavuika",
+      "Ororon",
+      "Chevreuse",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Hô ứng Cuồng nổ của Mavuika",
+     "characters": [
+      "Mavuika",
+      "Furina",
+      "Xilonen",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Mavuika Huyền #1",
+     "characters": [
+      "Mavuika",
+      "Furina",
+      "Citlali",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "mika": {
    "name": "Mika",
@@ -4596,7 +6590,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Siêu Dẫn của Eula với Mika, Yae và Nahida",
+     "characters": [
+      "Eula",
+      "Yae Miko",
+      "Nahida",
+      "Mika"
+     ]
+    },
+    {
+     "name": "Đội Vật Lý Mika #1",
+     "characters": [
+      "Eula",
+      "Mika",
+      "Rosaria",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Mika siêu dẫn đội #2",
+     "characters": [
+      "Eula",
+      "Mika",
+      "Raiden Shogun",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "mitya": {
    "name": "Mitya",
@@ -4652,7 +6675,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "恒星传导反应队伍",
+     "characters": [
+      "Sandrone",
+      "Mitya",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Mitya Đội Stella-Conduct #2",
+     "characters": [
+      "Cyno",
+      "Mitya",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Mitya Stella-Conduct 队伍 #3",
+     "characters": [
+      "Cyno",
+      "Mitya",
+      "Odette",
+      "Valeriy"
+     ]
+    }
+   ]
   },
   "mona": {
    "name": "Mona",
@@ -4714,7 +6766,36 @@
      "Normal Attack",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Mona Lunar-Charged #1",
+     "characters": [
+      "Mona",
+      "Xingqiu",
+      "Jahoda",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Đội hình Mona Lunar-Charged #2",
+     "characters": [
+      "Mona",
+      "Furina",
+      "Jahoda",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Đội Mona Lunar-Charged #3",
+     "characters": [
+      "Mona",
+      "Fischl",
+      "Sucrose",
+      "Ineffa"
+     ]
+    }
+   ]
   },
   "mualani": {
    "name": "Mualani",
@@ -4780,7 +6861,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Mualani Bốc Hơi Đội #1",
+     "characters": [
+      "Mualani",
+      "Xilonen",
+      "Zhongli",
+      "Xiangling"
+     ]
+    },
+    {
+     "name": "Mualani Hỏa Bốc Hơi Lướt Sóng Đội Hình",
+     "characters": [
+      "Mualani",
+      "Xilonen",
+      "Sucrose",
+      "Mavuika"
+     ]
+    },
+    {
+     "name": "Đội Mualani Vaporize Melt",
+     "characters": [
+      "Mualani",
+      "Xilonen",
+      "Citlali",
+      "Mavuika"
+     ]
+    }
+   ]
   },
   "nahida": {
    "name": "Nahida",
@@ -4859,7 +6969,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Nahida Overload Catalyze",
+     "characters": [
+      "Nahida",
+      "Raiden Shogun",
+      "Kuki Shinobu",
+      "Thoma"
+     ]
+    },
+    {
+     "name": "Nahida Đội Xúc Tác #1",
+     "characters": [
+      "Nahida",
+      "Yae Miko",
+      "Fischl",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Nahida Hyperbloom Đội #1",
+     "characters": [
+      "Sangonomiya Kokomi",
+      "Nahida",
+      "Raiden Shogun",
+      "Kaedehara Kazuha"
+     ]
+    }
+   ]
   },
   "navia": {
    "name": "Navia",
@@ -4925,7 +7064,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Navia Phân hóa #1",
+     "characters": [
+      "Navia",
+      "Zhongli",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Navia Geo Hypercarry với Furina & Zhongli",
+     "characters": [
+      "Navia",
+      "Zhongli",
+      "Furina",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Navia Bắn",
+     "characters": [
+      "Navia",
+      "Xilonen",
+      "Mavuika",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "nefer": {
    "name": "Nefer",
@@ -4976,7 +7144,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Nefer Lunar Bloom 队伍 #1",
+     "characters": [
+      "Nefer",
+      "Lauma",
+      "Yaoyao",
+      "Aino"
+     ]
+    },
+    {
+     "name": "Nefer Lunar Bloom",
+     "characters": [
+      "Nefer",
+      "Lauma",
+      "Nilou",
+      "Diona"
+     ]
+    },
+    {
+     "name": "Nefer Lunar Bloom Đội #4",
+     "characters": [
+      "Nefer",
+      "Lauma",
+      "Nahida",
+      "Aino"
+     ]
+    }
+   ]
   },
   "neuvillette": {
    "name": "Neuvillette",
@@ -5048,7 +7245,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Neuvillette Hyperbloom",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Nahida",
+      "Raiden Shogun"
+     ]
+    },
+    {
+     "name": "Neuvillette Vaporize #1",
+     "characters": [
+      "Neuvillette",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Neuvillette Đội Điện nạp #1",
+     "characters": [
+      "Neuvillette",
+      "Yae Miko",
+      "Kaedehara Kazuha",
+      "Raiden Shogun"
+     ]
+    }
+   ]
   },
   "nicole": {
    "name": "Nicole",
@@ -5110,7 +7336,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Nicole Hỏa Đội #1",
+     "characters": [
+      "Varka",
+      "Prune",
+      "Nicole",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Nicole Pyro Đội #2",
+     "characters": [
+      "Varka",
+      "Prune",
+      "Nicole",
+      "Durin"
+     ]
+    },
+    {
+     "name": "Venti Stormeye Hexerei Hurricane",
+     "characters": [
+      "Venti",
+      "Prune",
+      "Durin",
+      "Nicole"
+     ]
+    }
+   ]
   },
   "nilou": {
    "name": "Nilou",
@@ -5160,7 +7415,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Nilou Bloom #1",
+     "characters": [
+      "Barbara",
+      "Nilou",
+      "Collei",
+      "Nhà Lữ Hành (Thảo)"
+     ]
+    },
+    {
+     "name": "Đội hình Nilou Bountiful Core Bloom",
+     "characters": [
+      "Sangonomiya Kokomi",
+      "Nilou",
+      "Nahida",
+      "Collei"
+     ]
+    },
+    {
+     "name": "Nilou Bloom Team #3",
+     "characters": [
+      "Nahida",
+      "Xingqiu",
+      "Nilou",
+      "Yaoyao"
+     ]
+    }
+   ]
   },
   "ningguang": {
    "name": "Ningguang",
@@ -5235,7 +7519,36 @@
      "Normal Attack",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội cốt lõi Ningguang Xiao",
+     "characters": [
+      "Xiao",
+      "Jean",
+      "Ningguang",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Vaporize của Ningguang",
+     "characters": [
+      "Hu Tao",
+      "Xingqiu",
+      "Ningguang",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội hình Ningguang Hệ Lôi",
+     "characters": [
+      "Ningguang",
+      "Beidou",
+      "Fischl",
+      "Jean"
+     ]
+    }
+   ]
   },
   "noelle": {
    "name": "Noelle",
@@ -5290,7 +7603,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội thuần Geo của Itto #1",
+     "characters": [
+      "Arataki Itto",
+      "Noelle",
+      "Gorou",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội hình nòng cốt Noelle Xiao",
+     "characters": [
+      "Xiao",
+      "Jean",
+      "Noelle",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Noelle Thuần Hệ Nham Hypercarry",
+     "characters": [
+      "Noelle",
+      "Albedo",
+      "Gorou",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "odette": {
    "name": "Odette",
@@ -5347,7 +7689,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Odette Stellar-Conduct Hypercarry",
+     "characters": [
+      "Sandrone",
+      "Yae Miko",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Đội Odette Stella-Conduct #2",
+     "characters": [
+      "Sandrone",
+      "Qiqi",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Đội hình Odette Stellar-Conduct",
+     "characters": [
+      "Sandrone",
+      "Nicole",
+      "Odette",
+      "Alyosha"
+     ]
+    }
+   ]
   },
   "ororon": {
    "name": "Ororon",
@@ -5409,7 +7780,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Ororon Đội đa phản ứng",
+     "characters": [
+      "Chasca",
+      "Furina",
+      "Ororon",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Ororon Electro-Charged Đội #1",
+     "characters": [
+      "Clorinde",
+      "Furina",
+      "Ororon",
+      "Xilonen"
+     ]
+    },
+    {
+     "name": "Ororon Electro-Charged Cyno Siêu carry",
+     "characters": [
+      "Cyno",
+      "Furina",
+      "Ororon",
+      "Xilonen"
+     ]
+    }
+   ]
   },
   "prune": {
    "name": "Prune",
@@ -5464,7 +7864,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Hexerei",
+     "characters": [
+      "Prune",
+      "Varka",
+      "Venti",
+      "Klee"
+     ]
+    },
+    {
+     "name": "通用副C队伍",
+     "characters": [
+      "Prune",
+      "Clorinde",
+      "Fischl",
+      "Kirara"
+     ]
+    },
+    {
+     "name": "Đội Hexerei",
+     "characters": [
+      "Prune",
+      "Varka",
+      "Venti",
+      "Nicole"
+     ]
+    }
+   ]
   },
   "qiqi": {
    "name": "Qiqi",
@@ -5528,7 +7957,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Razor Siêu Dẫn Đội Vật Lý — Qiqi, Sucrose & Zhongli",
+     "characters": [
+      "Razor",
+      "Sucrose",
+      "Qiqi",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Lõi Phóng Điện Siêu Dẫn Eula (Raiden + Beidou)",
+     "characters": [
+      "Eula",
+      "Raiden Shogun",
+      "Qiqi",
+      "Beidou"
+     ]
+    },
+    {
+     "name": "Đội hình Qiqi Siêu dẫn Hỗ trợ - Clam Harold & Oz",
+     "characters": [
+      "Qiqi",
+      "Fischl",
+      "Ningguang",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "raiden_shogun": {
    "name": "Raiden Shogun",
@@ -5575,7 +8033,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Raiden Shogun Electro Hypercarry",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội tuyển quốc gia Raiden Shogun",
+     "characters": [
+      "Raiden Shogun",
+      "Xingqiu",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Raiden Shogun Quá tải Siêu bão hòa",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Xiangling",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "razor": {
    "name": "Razor",
@@ -5654,7 +8141,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Quá Tải Razor #1",
+     "characters": [
+      "Razor",
+      "Durin",
+      "Chevreuse",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Razor Overload 队伍 #2",
+     "characters": [
+      "Razor",
+      "Fischl",
+      "Durin",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Razor Quá Tải Đội #3",
+     "characters": [
+      "Razor",
+      "Fischl",
+      "Albedo",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "rosaria": {
    "name": "Rosaria",
@@ -5718,7 +8234,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Rosaria Melt Vaporize",
+     "characters": [
+      "Hu Tao",
+      "Rosaria",
+      "Xingqiu",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Siêu Dẫn Eula",
+     "characters": [
+      "Eula",
+      "Raiden Shogun",
+      "Rosaria",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội hình Rosaria Melt",
+     "characters": [
+      "Rosaria",
+      "Chongyun",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "sandrone": {
    "name": "Sandrone",
@@ -5775,7 +8320,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Sandrone Stellar-Conduct Cryo-Electro Hướng dẫn đội hình",
+     "characters": [
+      "Sandrone",
+      "Yae Miko",
+      "Zhongli",
+      "Qiqi"
+     ]
+    },
+    {
+     "name": "Sandrone Stellar-Conduct Charged Attack Đội",
+     "characters": [
+      "Sandrone",
+      "Yae Miko",
+      "Zhongli",
+      "Beidou"
+     ]
+    },
+    {
+     "name": "Sandrone Stellar-Conduct Hypercarry — S+ Tier Hướng dẫn đội ngũ",
+     "characters": [
+      "Sandrone",
+      "Yae Miko",
+      "Xilonen",
+      "Diona"
+     ]
+    }
+   ]
   },
   "sangonomiya_kokomi": {
    "name": "Sangonomiya Kokomi",
@@ -5838,7 +8412,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Hyperbloom Kokomi",
+     "characters": [
+      "Sangonomiya Kokomi",
+      "Nahida",
+      "Raiden Shogun",
+      "Kaedehara Kazuha"
+     ]
+    },
+    {
+     "name": "Kokomi Vaporize Hu Tao Đội",
+     "characters": [
+      "Hu Tao",
+      "Sangonomiya Kokomi",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Hydro thuần túy Kokomi",
+     "characters": [
+      "Sangonomiya Kokomi",
+      "Yelan",
+      "Xingqiu",
+      "Kaedehara Kazuha"
+     ]
+    }
+   ]
   },
   "sayu": {
    "name": "Sayu",
@@ -5901,7 +8504,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Xiao Sayu Khuếch Tán",
+     "characters": [
+      "Xiao",
+      "Chongyun",
+      "Zhongli",
+      "Sayu"
+     ]
+    },
+    {
+     "name": "Sayu Pyro Khuếch Tán Đội",
+     "characters": [
+      "Sayu",
+      "Xiangling",
+      "Albedo",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Sayu Khuếch Tán Đội #3",
+     "characters": [
+      "Hu Tao",
+      "Zhongli",
+      "Xingqiu",
+      "Sayu"
+     ]
+    }
+   ]
   },
   "sethos": {
    "name": "Sethos",
@@ -5958,7 +8590,27 @@
      "Normal Attack",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Sethos Aggravate Équipe",
+     "characters": [
+      "Sethos",
+      "Kaedehara Kazuha",
+      "Fischl",
+      "Kirara"
+     ]
+    },
+    {
+     "name": "Sethos Hyperbloom đội",
+     "characters": [
+      "Sethos",
+      "Nahida",
+      "Yelan",
+      "Furina"
+     ]
+    }
+   ]
   },
   "shenhe": {
    "name": "Shenhe",
@@ -6020,7 +8672,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Permafrost Shenhe",
+     "characters": [
+      "Kamisato Ayaka",
+      "Shenhe",
+      "Kaedehara Kazuha",
+      "Sangonomiya Kokomi"
+     ]
+    },
+    {
+     "name": "Shenhe Permafrost Đội #2",
+     "characters": [
+      "Ganyu",
+      "Shenhe",
+      "Venti",
+      "Sangonomiya Kokomi"
+     ]
+    },
+    {
+     "name": "Shenhe Melt Team",
+     "characters": [
+      "Ganyu",
+      "Shenhe",
+      "Xiangling",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "shikanoin_heizou": {
    "name": "Shikanoin Heizou",
@@ -6093,7 +8774,36 @@
      "Normal Attack",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Heizou Anemo khuếch tán đội hình",
+     "characters": [
+      "Shikanoin Heizou",
+      "Faruzan",
+      "Yelan",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Shikanoin Heizou Bốc Hơi Đội #1",
+     "characters": [
+      "Shikanoin Heizou",
+      "Xingqiu",
+      "Xiangling",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Shikanoin Heizou Vaporize 队伍 #2",
+     "characters": [
+      "Shikanoin Heizou",
+      "Yelan",
+      "Xiangling",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "sigewinne": {
    "name": "Sigewinne",
@@ -6152,7 +8862,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Hydro thuần",
+     "characters": [
+      "Yelan",
+      "Kaedehara Kazuha",
+      "Furina",
+      "Sigewinne"
+     ]
+    },
+    {
+     "name": "cap-test2 Chơi vui",
+     "characters": [
+      "Sigewinne",
+      "Furina",
+      "Nhà Lữ Hành (Nham)",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Alhaitham Nilou Bountiful Bloom",
+     "characters": [
+      "Alhaitham",
+      "Furina",
+      "Nilou",
+      "Sigewinne"
+     ]
+    }
+   ]
   },
   "skirk": {
    "name": "Skirk",
@@ -6221,7 +8960,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "đội Permafrost Skirk #1",
+     "characters": [
+      "Skirk",
+      "Shenhe",
+      "Furina",
+      "Escoffier"
+     ]
+    },
+    {
+     "name": "Skirk Băng giá Đông đội",
+     "characters": [
+      "Skirk",
+      "Citlali",
+      "Furina",
+      "Escoffier"
+     ]
+    },
+    {
+     "name": "Skirk Permafrost Đội #3",
+     "characters": [
+      "Skirk",
+      "Charlotte",
+      "Furina",
+      "Escoffier"
+     ]
+    }
+   ]
   },
   "sucrose": {
    "name": "Sucrose",
@@ -6277,7 +9045,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Sucrose Lunar-Charged #1",
+     "characters": [
+      "Sucrose",
+      "Xingqiu",
+      "Fischl",
+      "Ineffa"
+     ]
+    },
+    {
+     "name": "Sucrose Bốc Hơi Đội",
+     "characters": [
+      "Klee",
+      "Sucrose",
+      "Furina",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Sucrose Lunar-Bloom Team",
+     "characters": [
+      "Nefer",
+      "Lauma",
+      "Sucrose",
+      "Aino"
+     ]
+    }
+   ]
   },
   "tartaglia": {
    "name": "Tartaglia",
@@ -6352,7 +9149,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Tartaglia Hyperbloom",
+     "characters": [
+      "Tartaglia",
+      "Nahida",
+      "Xingqiu",
+      "Kuki Shinobu"
+     ]
+    },
+    {
+     "name": "Đội hình Tartaglia Vaporize số 1",
+     "characters": [
+      "Tartaglia",
+      "Nahida",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Tartaglia Vaporize Đội #2",
+     "characters": [
+      "Tartaglia",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "thoma": {
    "name": "Thoma",
@@ -6411,7 +9237,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Thoma Burgeon Đội",
+     "characters": [
+      "Kamisato Ayato",
+      "Yelan",
+      "Nahida",
+      "Thoma"
+     ]
+    },
+    {
+     "name": "Thoma Burgeon Đội #1",
+     "characters": [
+      "Nahida",
+      "Xingqiu",
+      "Yelan",
+      "Thoma"
+     ]
+    },
+    {
+     "name": "Thoma Vaporize Hu Tao đội",
+     "characters": [
+      "Hu Tao",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Thoma"
+     ]
+    }
+   ]
   },
   "tighnari": {
    "name": "Tighnari",
@@ -6486,7 +9341,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Tighnari Catalyze Đội #1",
+     "characters": [
+      "Tighnari",
+      "Yae Miko",
+      "Nahida",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Tighnari Catalyze Team #2",
+     "characters": [
+      "Tighnari",
+      "Fischl",
+      "Yae Miko",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Burgeon của Tighnari",
+     "characters": [
+      "Tighnari",
+      "Nahida",
+      "Fischl",
+      "Kuki Shinobu"
+     ]
+    }
+   ]
   },
   "valeriy": {
    "name": "Valeriy",
@@ -6541,7 +9425,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Valeriy Stella-Conduct 队伍 #1",
+     "characters": [
+      "Cyno",
+      "Mitya",
+      "Odette",
+      "Valeriy"
+     ]
+    },
+    {
+     "name": "Đội Valeriy Stella-Conduct #2",
+     "characters": [
+      "Mitya",
+      "Odette",
+      "Sucrose",
+      "Valeriy"
+     ]
+    },
+    {
+     "name": "Đội Stellar-Conduct của Valeriy (Hạng SS)",
+     "characters": [
+      "Mitya",
+      "Odette",
+      "Yae Miko",
+      "Valeriy"
+     ]
+    }
+   ]
   },
   "varesa": {
    "name": "Varesa",
@@ -6609,7 +9522,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Varesa Overloaded Team #1",
+     "characters": [
+      "Varesa",
+      "Mavuika",
+      "Chevreuse",
+      "Iansan"
+     ]
+    },
+    {
+     "name": "Pyro Overload Apex Drive",
+     "characters": [
+      "Varesa",
+      "Bennett",
+      "Chevreuse",
+      "Iansan"
+     ]
+    },
+    {
+     "name": "Varesa Electro Plunge Overdrive",
+     "characters": [
+      "Varesa",
+      "Furina",
+      "Xianyun",
+      "Iansan"
+     ]
+    }
+   ]
   },
   "varka": {
    "name": "Varka",
@@ -6673,7 +9615,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Varka Pyro #1",
+     "characters": [
+      "Varka",
+      "Ifa",
+      "Durin",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Varka Pyro #2",
+     "characters": [
+      "Varka",
+      "Venti",
+      "Durin",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Varka Pyro đội #3",
+     "characters": [
+      "Varka",
+      "Faruzan",
+      "Durin",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "venti": {
    "name": "Venti",
@@ -6743,7 +9714,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Venti Electro-Charge Swirl Storm",
+     "characters": [
+      "Yumemizuki Mizuki",
+      "Furina",
+      "Ororon",
+      "Venti"
+     ]
+    },
+    {
+     "name": "Đội Venti Permafrost",
+     "characters": [
+      "Ganyu",
+      "Mona",
+      "Diona",
+      "Venti"
+     ]
+    },
+    {
+     "name": "Venti Thủy Hypercarry",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Venti",
+      "Xilonen"
+     ]
+    }
+   ]
   },
   "vesna": {
    "name": "Vesna",
@@ -6799,7 +9799,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Vesna Stellar Swirl Hypercarry đội",
+     "characters": [
+      "Vesna",
+      "Odette",
+      "Vodyanitsa",
+      "Nhà Lữ Hành (Băng)"
+     ]
+    },
+    {
+     "name": "Vesna Stellar Swirl Team - Hướng dẫn Tier S+",
+     "characters": [
+      "Vesna",
+      "Odette",
+      "Vodyanitsa",
+      "Qiqi"
+     ]
+    },
+    {
+     "name": "Vesna Stellar Swirl Superconduct Core — SS Tier Team #3",
+     "characters": [
+      "Vesna",
+      "Odette",
+      "Vodyanitsa",
+      "Faruzan"
+     ]
+    }
+   ]
   },
   "vodyanitsa": {
    "name": "Vodyanitsa",
@@ -6851,7 +9880,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Vesna Stellar Swirl SS Team — Vodyanitsa & Odette Core",
+     "characters": [
+      "Vesna",
+      "Odette",
+      "Vodyanitsa",
+      "Nhà Lữ Hành (Băng)"
+     ]
+    },
+    {
+     "name": "Vesna Stellar Swirl Đội — Vodyanitsa Cốt (S+ Tier)",
+     "characters": [
+      "Vesna",
+      "Odette",
+      "Vodyanitsa",
+      "Qiqi"
+     ]
+    },
+    {
+     "name": "Vesna Xoay sao SS-Tier — Vodyanitsa + Faruzan Core",
+     "characters": [
+      "Vesna",
+      "Odette",
+      "Vodyanitsa",
+      "Faruzan"
+     ]
+    }
+   ]
   },
   "wanderer": {
    "name": "Kẻ Lang Thang",
@@ -6929,7 +9987,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Bốc Hơi Wanderer",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Xiangling",
+      "Xingqiu",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Wanderer Phong Đội 1",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Faruzan",
+      "Xingqiu",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Wanderer Anemo 队伍 #2",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Faruzan",
+      "Yelan",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "wriothesley": {
    "name": "Wriothesley",
@@ -6995,7 +10082,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Wriothesley Băng Vĩnh Cửu Fanfare — Furina Freeze Lõi",
+     "characters": [
+      "Wriothesley",
+      "Furina",
+      "Xilonen",
+      "Charlotte"
+     ]
+    },
+    {
+     "name": "Wriothesley Song Nguyên Tố Nham C1 Chiori Đội Hình Tan Chảy",
+     "characters": [
+      "Wriothesley",
+      "Furina",
+      "Xilonen",
+      "Chiori"
+     ]
+    },
+    {
+     "name": "Wriothesley Melt Hypercarry — Mavuika · Xilonen · Bennett",
+     "characters": [
+      "Wriothesley",
+      "Xilonen",
+      "Mavuika",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "xiangling": {
    "name": "Xiangling",
@@ -7077,7 +10193,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Childe Xiangling Bốc Hơi",
+     "characters": [
+      "Tartaglia",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Vaporize Xiangling #2",
+     "characters": [
+      "Sangonomiya Kokomi",
+      "Xiangling",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Xiangling Đội Phản Ứng Bốc Hơi",
+     "characters": [
+      "Xiangling",
+      "Xingqiu",
+      "Sucrose",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "xianyun": {
    "name": "Xianyun",
@@ -7141,7 +10286,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Xianyun Anemo Đội #1",
+     "characters": [
+      "Xiao",
+      "Faruzan",
+      "Furina",
+      "Xianyun"
+     ]
+    },
+    {
+     "name": "Xianyun Anemo Đội #2",
+     "characters": [
+      "Xiao",
+      "Faruzan",
+      "Bennett",
+      "Xianyun"
+     ]
+    },
+    {
+     "name": "Xianyun Tan Team",
+     "characters": [
+      "Gaming",
+      "Ganyu",
+      "Layla",
+      "Xianyun"
+     ]
+    }
+   ]
   },
   "xiao": {
    "name": "Xiao",
@@ -7217,7 +10391,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Xiao sát thương chủ lực nguyên tố Phong",
+     "characters": [
+      "Xiao",
+      "Faruzan",
+      "Bennett",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Xiao hệ Phong siêu bạo phát với Faruzan, Yelan & Bennett",
+     "characters": [
+      "Xiao",
+      "Faruzan",
+      "Yelan",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Xiao SS Hạng Đội Hình Cốt Lõi",
+     "characters": [
+      "Xiao",
+      "Jean",
+      "Albedo",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "xilonen": {
    "name": "Xilonen",
@@ -7274,7 +10477,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Xilonen Tấn Công Khi Lao Xuống / Sát Thương Trực Tiếp",
+     "characters": [
+      "Xilonen",
+      "Gorou",
+      "Furina",
+      "Xianyun"
+     ]
+    },
+    {
+     "name": "Mualani Lướt Sóng (Đội Bốc Hơi)",
+     "characters": [
+      "Mualani",
+      "Xilonen",
+      "Zhongli",
+      "Xiangling"
+     ]
+    },
+    {
+     "name": "Mono Hydro với Neuvillette",
+     "characters": [
+      "Neuvillette",
+      "Furina",
+      "Kaedehara Kazuha",
+      "Xilonen"
+     ]
+    }
+   ]
   },
   "xingqiu": {
    "name": "Xingqiu",
@@ -7345,7 +10577,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Xiangling & Xingqiu Vaporize Team (SS Tier)",
+     "characters": [
+      "Xiangling",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Xingqiu Vaporize Team #2",
+     "characters": [
+      "Xiangling",
+      "Xingqiu",
+      "Sucrose",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Xingqiu Phản ứng Điện Cảm",
+     "characters": [
+      "Raiden Shogun",
+      "Kujou Sara",
+      "Xingqiu",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "xinyan": {
    "name": "Xinyan",
@@ -7411,7 +10672,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Xinyan Vật Lý Đội #1",
+     "characters": [
+      "Eula",
+      "Beidou",
+      "Xinyan",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Xinyan Vật Lý Đội #2",
+     "characters": [
+      "Razor",
+      "Xinyan",
+      "Qiqi",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Quá Tải Xinyan",
+     "characters": [
+      "Xinyan",
+      "Fischl",
+      "Kaedehara Kazuha",
+      "Bennett"
+     ]
+    }
+   ]
   },
   "yae_miko": {
    "name": "Yae Miko",
@@ -7478,7 +10768,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Yae Hyperbloom",
+     "characters": [
+      "Sangonomiya Kokomi",
+      "Yae Miko",
+      "Yelan",
+      "Nahida"
+     ]
+    },
+    {
+     "name": "Đội Yae Catalyze số 1",
+     "characters": [
+      "Nahida",
+      "Yae Miko",
+      "Fischl",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Yae Catalyze #2",
+     "characters": [
+      "Tighnari",
+      "Yae Miko",
+      "Nahida",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "yanfei": {
    "name": "Yanfei",
@@ -7545,7 +10864,36 @@
      "Burst",
      "Skill"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Yanfei Vaporize + Burgeon #1",
+     "characters": [
+      "Yanfei",
+      "Yelan",
+      "Nahida",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Yanfei Bốc Hơi Đội #1",
+     "characters": [
+      "Yanfei",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Yanfei Bốc Hơi Đội #2",
+     "characters": [
+      "Yanfei",
+      "Xingqiu",
+      "Venti",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "yaoyao": {
    "name": "Yaoyao",
@@ -7619,7 +10967,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Hyperbloom Yaoyao #1",
+     "characters": [
+      "Alhaitham",
+      "Xingqiu",
+      "Raiden Shogun",
+      "Yaoyao"
+     ]
+    },
+    {
+     "name": "刻晴瑶瑶激化队",
+     "characters": [
+      "Keqing",
+      "Fischl",
+      "Kaedehara Kazuha",
+      "Yaoyao"
+     ]
+    },
+    {
+     "name": "Nilou Bloom Hyperdrive",
+     "characters": [
+      "Kamisato Ayato",
+      "Nahida",
+      "Nilou",
+      "Yaoyao"
+     ]
+    }
+   ]
   },
   "yelan": {
    "name": "Yelan",
@@ -7677,7 +11054,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Arlecchino Yelan Vaporize",
+     "characters": [
+      "Arlecchino",
+      "Yelan",
+      "Zhongli",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Yelan Vaporization #2",
+     "characters": [
+      "Hu Tao",
+      "Yelan",
+      "Xingqiu",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Wanderer Yelan Pyro-Hydro Hypercarry",
+     "characters": [
+      "Kẻ Lang Thang",
+      "Yelan",
+      "Faruzan",
+      "Thoma"
+     ]
+    }
+   ]
   },
   "yoimiya": {
    "name": "Yoimiya",
@@ -7743,7 +11149,36 @@
      "Skill",
      "Burst"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Yoimiya Vaporize Double Geo",
+     "characters": [
+      "Yoimiya",
+      "Xingqiu",
+      "Yun Jin",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Yoimiya Vaporize Đội #2",
+     "characters": [
+      "Kamisato Ayato",
+      "Yoimiya",
+      "Yun Jin",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Yoimiya Vaporize SS",
+     "characters": [
+      "Yoimiya",
+      "Yelan",
+      "Yun Jin",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "yumemizuki_mizuki": {
    "name": "Yumemizuki Mizuki",
@@ -7792,7 +11227,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội hình Yumemizuki Mizuki Electro-Charged",
+     "characters": [
+      "Yumemizuki Mizuki",
+      "Furina",
+      "Ororon",
+      "Venti"
+     ]
+    },
+    {
+     "name": "Yumemizuki Mizuki Đội Vaporization",
+     "characters": [
+      "Yumemizuki Mizuki",
+      "Furina",
+      "Mavuika",
+      "Venti"
+     ]
+    },
+    {
+     "name": "Đội hình Yumemizuki Mizuki Melting",
+     "characters": [
+      "Yumemizuki Mizuki",
+      "Citlali",
+      "Mavuika",
+      "Venti"
+     ]
+    }
+   ]
   },
   "yun_jin": {
    "name": "Yun Jin",
@@ -7849,7 +11313,36 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Yun Jin Yoimiya Vaporize Cốt Lõi",
+     "characters": [
+      "Yoimiya",
+      "Yun Jin",
+      "Xingqiu",
+      "Bennett"
+     ]
+    },
+    {
+     "name": "Đội Yun Jin Vaporize #1",
+     "characters": [
+      "Kamisato Ayato",
+      "Hu Tao",
+      "Yun Jin",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Vaporize Yun Jin #2",
+     "characters": [
+      "Kamisato Ayato",
+      "Yoimiya",
+      "Yun Jin",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "zhongli": {
    "name": "Zhongli",
@@ -7907,7 +11400,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Đội Catalyze Zhongli",
+     "characters": [
+      "Keqing",
+      "Fischl",
+      "Nhà Lữ Hành (Thảo)",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Zhongli Xiao Đội Cốt Lõi",
+     "characters": [
+      "Xiao",
+      "Jean",
+      "Albedo",
+      "Zhongli"
+     ]
+    },
+    {
+     "name": "Đội Zhongli Vaporize",
+     "characters": [
+      "Hu Tao",
+      "Xingqiu",
+      "Kaedehara Kazuha",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "zibai": {
    "name": "Zibai",
@@ -7965,7 +11487,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Zibai Lunar-Crystallize 队伍 #1",
+     "characters": [
+      "Zibai",
+      "Illuga",
+      "Columbina",
+      "Gorou"
+     ]
+    },
+    {
+     "name": "Geo-Thủy Nguyệt Cộng Hưởng",
+     "characters": [
+      "Zibai",
+      "Illuga",
+      "Aino",
+      "Gorou"
+     ]
+    },
+    {
+     "name": "月晶结晶岩核心",
+     "characters": [
+      "Zibai",
+      "Illuga",
+      "Columbina",
+      "Zhongli"
+     ]
+    }
+   ]
   },
   "traveler_anemo": {
    "name": "Nhà Lữ Hành (Phong)",
@@ -8030,7 +11581,8 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": []
   },
   "traveler_geo": {
    "name": "Nhà Lữ Hành (Nham)",
@@ -8110,7 +11662,8 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": []
   },
   "traveler_electro": {
    "name": "Nhà Lữ Hành (Lôi)",
@@ -8170,7 +11723,8 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": []
   },
   "traveler_dendro": {
    "name": "Nhà Lữ Hành (Thảo)",
@@ -8232,7 +11786,8 @@
      "Skill",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": []
   },
   "traveler_hydro": {
    "name": "Nhà Lữ Hành (Thủy)",
@@ -8290,7 +11845,8 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": []
   },
   "traveler_pyro": {
    "name": "Nhà Lữ Hành (Hỏa)",
@@ -8351,7 +11907,8 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": []
   },
   "traveler_cryo": {
    "name": "Nhà Lữ Hành (Băng)",
@@ -8407,7 +11964,36 @@
      "Burst",
      "Normal Attack"
     ]
-   }
+   },
+   "teams": [
+    {
+     "name": "Traveler Cryo Stella-Swirl đội",
+     "characters": [
+      "Yumemizuki Mizuki",
+      "Nhà Lữ Hành (Băng)",
+      "Odette",
+      "Sucrose"
+     ]
+    },
+    {
+     "name": "Cryo Traveler Stellar-Conduct Superconduct Team",
+     "characters": [
+      "Nhà Lữ Hành (Băng)",
+      "Yae Miko",
+      "Odette",
+      "Alyosha"
+     ]
+    },
+    {
+     "name": "Đội hình Traveler Cryo Stella-Conduct #2",
+     "characters": [
+      "Nhà Lữ Hành (Băng)",
+      "Qiqi",
+      "Odette",
+      "Alyosha"
+     ]
+    }
+   ]
   }
  }
 }

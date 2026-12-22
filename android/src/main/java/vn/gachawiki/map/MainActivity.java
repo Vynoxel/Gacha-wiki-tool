@@ -113,12 +113,48 @@ public class MainActivity extends Activity {
 
         wiki = new WikiPage(this, findViewById(R.id.wikiSearch), findViewById(R.id.wikiInfo), findViewById(R.id.wikiChips), findViewById(R.id.wikiList),
                 new Net.Images(16 * 1024, Ui.dp(this, 56))); // ~150 list icons at 56dp
+        wiki.owned.addAll(prefs.getStringSet("owned", new HashSet<>()));
+        wiki.onOwnedChanged = this::saveOwned;
         teamsList = findViewById(R.id.teamsList);
+        TextView mineGo = findViewById(R.id.mineGo);
+        mineGo.setOnClickListener(v -> showBlocks(ownedBlocks(wiki.data(), ownedLevels(), null)));
+        mineGo.setText("Gợi ý theo nhân vật tôi có (" + wiki.owned.size() + ")");
         EditText uid = findViewById(R.id.uid);
         uid.setText(prefs.getString("uid", ""));
         findViewById(R.id.uidGo).setOnClickListener(v -> analyzeUid(uid.getText().toString().trim()));
         ((TextView) findViewById(R.id.guideText)).setText(Html.fromHtml(WikiPage.asset(this, "guide.html"), Html.FROM_HTML_MODE_COMPACT));
         buildNav(findViewById(R.id.nav));
+    }
+
+    void saveOwned() {
+        prefs.edit().putStringSet("owned", new HashSet<>(wiki.owned)).apply(); // must store a copy
+        ((TextView) findViewById(R.id.mineGo)).setText("Gợi ý theo nhân vật tôi có (" + wiki.owned.size() + ")");
+    }
+
+    /** Marked characters, with the levels Enka last reported (0 = unknown). */
+    Map<Integer, Integer> ownedLevels() {
+        Map<Integer, Integer> m = new java.util.HashMap<>();
+        for (String id : wiki.owned) m.put(Integer.parseInt(id), prefs.getInt("lv" + id, 0));
+        return m;
+    }
+
+    /** Suggestion cards for an owned roster. header: optional card shown first (the Enka profile). */
+    static List<Object[]> ownedBlocks(JSONObject w, Map<Integer, Integer> owned, Object[] header) {
+        List<Object[]> out = new ArrayList<>();
+        if (header != null) out.add(header);
+        if (owned.isEmpty()) {
+            out.add(new Object[]{"", 0, "Chưa đánh dấu nhân vật nào", Ui.append(new SpannableStringBuilder(),
+                    "Mở tab Nhân vật, chọn nhân vật bạn có và bấm \"Tôi có\". Hoặc nhập UID để tự đánh dấu các nhân vật đang trưng bày.", Ui.MUTED)});
+        } else {
+            List<String> sug = Teams.suggest(w, owned, 15);
+            if (sug.isEmpty()) out.add(new Object[]{"", 0, "Chưa ráp được đội nào",
+                    Ui.append(new SpannableStringBuilder(), "Mỗi đội cần có nhân vật chủ lực (người đầu tiên) và thiếu tối đa 2 người. Đánh dấu thêm nhân vật để có gợi ý.", Ui.MUTED)});
+            else out.add(new Object[]{"", 0, "Đội gợi ý cho " + owned.size() + " nhân vật", Ui.append(new SpannableStringBuilder(),
+                    "Xếp theo: đủ người trước, rồi đội meta (SS) trước đội gợi ý theo nhân vật (A).", Ui.MUTED)});
+            for (String s : sug) out.add(suggestionBlock(s));
+        }
+        out.addAll(metaBlocks(w));
+        return out;
     }
 
     String appName() { return prefs.getString("title", getString(R.string.app_name)); }
@@ -164,7 +200,7 @@ public class MainActivity extends Activity {
                 for (int j = 0; j < items.size(); j++) selectNav(items.get(j), j == tab);
                 pageTitle.setText(TAB_TITLES[tab]);
                 if (KINDS[tab] != null) wiki.show(KINDS[tab]);
-                if (tab == 4 && teamsList.getChildCount() == 0) showBlocks(metaBlocks(wiki.data()));
+                if (tab == 4 && teamsList.getChildCount() == 0) showBlocks(wiki.owned.isEmpty() ? metaBlocks(wiki.data()) : ownedBlocks(wiki.data(), ownedLevels(), null));
             });
             items.add(item);
             nav.addView(item, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1));
@@ -277,7 +313,7 @@ public class MainActivity extends Activity {
             try {
                 JSONObject body = new JSONObject(Net.text("https://enka.network/api/uid/" + uid + "/"));
                 JSONObject p = body.optJSONObject("playerInfo");
-                Map<Integer, Integer> owned = Teams.ownedFromEnka(body);
+                Map<Integer, Integer> shown = Teams.ownedFromEnka(body);
                 JSONObject w = wiki.data();
                 SpannableStringBuilder info = new SpannableStringBuilder();
                 Ui.append(info, "AR " + p.optInt("level") + "  ·  Cấp thế giới " + p.optInt("worldLevel") + "\n\n", Ui.GOLD);
@@ -285,18 +321,24 @@ public class MainActivity extends Activity {
                 int n = 0;
                 for (int i = 0; i < cs.length(); i++) {
                     JSONObject c = cs.optJSONObject(i);
-                    if (!owned.containsKey(c.optInt("id"))) continue;
+                    if (!shown.containsKey(c.optInt("id"))) continue;
                     if (n++ > 0) info.append("  ·  ");
                     Ui.append(info, c.optString("n"), Ui.elementColor(c.optString("e")));
-                    Ui.append(info, " " + owned.get(c.optInt("id")), Ui.MUTED);
+                    Ui.append(info, " " + shown.get(c.optInt("id")), Ui.MUTED);
                 }
-                Ui.append(info, "\n\nChỉ thấy được nhân vật trong mục Trưng Bày Nhân Vật của hồ sơ (tối đa 12). Đặt nhân vật mạnh nhất vào đó để gợi ý chính xác hơn.", Ui.MUTED);
-                out.add(new Object[]{"", 0, p.optString("nickname"), info});
-                List<String> sug = Teams.suggest(w, owned, 10);
-                if (sug.isEmpty()) out.add(new Object[]{"", 0, "Chưa ráp được đội meta nào",
-                        Ui.append(new SpannableStringBuilder(), "Mỗi đội cần có nhân vật chủ lực (người đầu tiên) và thiếu tối đa 2 người.", Ui.MUTED)});
-                for (String s : sug) out.add(suggestionBlock(s));
-                out.addAll(metaBlocks(w));
+                Ui.append(info, "\n\nCác nhân vật trưng bày (tối đa 12) đã được tự đánh dấu \"Tôi có\". Đánh dấu thêm ở tab Nhân vật để gợi ý theo toàn bộ tài khoản.", Ui.MUTED);
+                Object[] header = {"", 0, p.optString("nickname"), info};
+                runOnUiThread(() -> {
+                    SharedPreferences.Editor e = prefs.edit();
+                    for (Map.Entry<Integer, Integer> x : shown.entrySet()) {
+                        wiki.owned.add(String.valueOf(x.getKey()));
+                        e.putInt("lv" + x.getKey(), x.getValue());
+                    }
+                    e.apply();
+                    saveOwned();
+                    showBlocks(ownedBlocks(w, ownedLevels(), header));
+                });
+                return;
             } catch (Exception e) {
                 String m = String.valueOf(e.getMessage());
                 String msg = m.contains("400") ? "UID sai định dạng." : m.contains("404") ? "Không tìm thấy UID này."

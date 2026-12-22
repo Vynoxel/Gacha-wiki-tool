@@ -29,10 +29,13 @@ public class TeamsTest {
 
     @Test public void substitutesSameElementAndRanksCompleteTeamsFirst() throws Exception {
         JSONObject w = wiki();
-        List<String> s = Teams.suggest(w, own(w, "Xiangling", "Bennett", "Sucrose", "Barbara", "Kaeya", "Fischl"), 10);
-        assertTrue(s.get(0), s.get(0).contains("Đội Quốc Gia") && s.get(0).contains("Xingqiu → Barbara"));
-        s = Teams.suggest(w, own(w, "Xiangling", "Bennett", "Sucrose", "Xingqiu"), 10);
-        assertTrue(s.get(0), s.get(0).startsWith("✅") && s.get(0).contains("Đội Quốc Gia"));
+        List<String> s = Teams.suggest(w, own(w, "Xiangling", "Bennett", "Sucrose", "Barbara", "Kaeya", "Fischl"), 30);
+        assertTrue(String.join("\n", s), s.stream().anyMatch(x -> x.contains("Đội Quốc Gia") && x.contains("Xingqiu → Barbara")));
+        s = Teams.suggest(w, own(w, "Xiangling", "Bennett", "Sucrose", "Xingqiu"), 30);
+        assertTrue(s.get(0), s.get(0).startsWith("✅")); // complete teams rank first
+        assertTrue(String.join("\n", s), s.stream().anyMatch(x -> x.startsWith("✅") && x.contains("Đội Quốc Gia")));
+        for (int i = 1; i < s.size(); i++) // never a complete team after an incomplete one
+            assertTrue(s.get(i), !(s.get(i).startsWith("✅") && !s.get(i - 1).startsWith("✅")));
     }
 
     @Test public void skipsTeamsWithoutTheirCore() throws Exception {

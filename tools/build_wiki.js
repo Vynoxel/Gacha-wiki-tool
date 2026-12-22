@@ -86,6 +86,34 @@ const teams = meta.teams.map(([tier, name, members]) => ({
   }),
 }));
 
+// per-character teams (builds.json): listed on the character page and added to the optimizer as tier "A",
+// with that character moved first so Teams.suggest treats it as the core
+const TRAVELER = { n: 'Nhà Lữ Hành', ids: [10000005, 10000007] };
+const member = en => {
+  if (/^(Traveler|Nhà Lữ Hành)/.test(en)) return TRAVELER;
+  const c = byEn.get(en) || characters.find(x => x.n === en); // the API sometimes sends Vietnamese names
+  return c ? { n: characters.find(x => x.id === c.id).n, ids: [c.id] } : null;
+};
+const teamKey = m => m.map(x => x.ids[0]).sort().join();
+const seen = new Set(teams.map(t => teamKey(t.m)));
+let skipped = 0;
+for (const en of [...byEn.keys(), ...Object.keys(TRAVELER_EL).map(e => 'traveler_' + e)]) {
+  const entry = builds.characters[en.startsWith('traveler_') ? en : slug(en)];
+  if (!entry || !entry.teams) continue;
+  const core = en.startsWith('traveler_') ? TRAVELER : member(en);
+  const owners = core === TRAVELER ? characters.filter(c => TRAVELER.ids.includes(c.id)) : characters.filter(c => c.id === core.ids[0]);
+  for (const t of entry.teams) {
+    const m = t.characters.map(member);
+    const at = m.findIndex(x => x && x.ids[0] === core.ids[0]);
+    if (m.includes(null) || m.length !== 4 || at < 0) { skipped++; continue; }
+    m.unshift(m.splice(at, 1)[0]);
+    if (/[\u3040-\u30ff\u3400-\u9fff]/.test(t.name)) t.name = 'Đội ' + m[0].n + ' · ' + m.slice(1).map(x => x.n).join(', '); // API left some names in Chinese/Japanese
+    for (const o of owners) (o.tt ||= []).push([t.name, m.map(x => x.n)]);
+    if (!seen.has(teamKey(m))) { seen.add(teamKey(m)); teams.push({ tier: 'A', name: t.name, m }); }
+  }
+}
+if (skipped) console.warn('build_wiki: skipped ' + skipped + ' builds.json teams (unknown member or core not in team)');
+
 // 2-piece "any set with X" entries arrive in English or as raw slugs; name them in Vietnamese
 const SET_VN = {
   'ATK +18% set': 'Tấn Công +18%', 'Elemental Mastery +80 set': 'Tinh Thông Nguyên Tố +80',

@@ -80,7 +80,7 @@ final class Teams {
 
     static String level(Map<Integer, Integer> owned, int id) {
         Integer lv = owned.get(id);
-        return lv == null ? "" : " Lv" + lv;
+        return lv == null || lv == 0 ? "" : " Lv" + lv; // 0: marked "Tôi có", level unknown
     }
 
     static int tierRank(String tier) { return "SS".equals(tier) ? 0 : "S".equals(tier) ? 1 : "A".equals(tier) ? 2 : 3; }

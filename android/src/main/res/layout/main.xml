@@ -79,6 +79,11 @@
                     android:paddingHorizontal="18dp" android:text="Phân tích" android:textColor="@color/bg"
                     android:fontFamily="sans-serif-medium" android:textSize="15sp" />
             </LinearLayout>
+            <TextView android:id="@+id/mineGo" android:layout_width="match_parent" android:layout_height="44dp"
+                android:layout_marginTop="8dp" android:background="@drawable/btn_ghost" android:gravity="center"
+                android:drawableStart="@drawable/ic_team" android:drawableTint="@color/gold" android:drawablePadding="8dp"
+                android:paddingHorizontal="14dp" android:textColor="@color/text" android:fontFamily="sans-serif-medium"
+                android:text="Gợi ý theo nhân vật tôi có" />
             <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none">
                 <LinearLayout android:id="@+id/teamsList" android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:paddingTop="4dp" android:paddingBottom="16dp" />

@@ -37,6 +37,9 @@ final class WikiPage {
     String kind = "", chipField = "", chip = ""; // field filtered on, and its selected value ("" = all)
     final List<JSONObject> shown = new ArrayList<>();
     String query = "";
+    static final String OWNED = "\u0001owned"; // chip value for "Đã có"
+    java.util.Set<String> owned = new java.util.HashSet<>(); // character ids marked "Tôi có"
+    Runnable onOwnedChanged = () -> { };
     final BaseAdapter adapter = new BaseAdapter() {
         public int getCount() { return shown.size(); }
         public Object getItem(int i) { return shown.get(i); }
@@ -120,10 +123,12 @@ final class WikiPage {
             if (!v.isEmpty() && !v.equals("Không") && !values.contains(v)) values.add(v); // "Không": Traveler/Manekin, no element
         }
         values.sort((x, y) -> Integer.compare(ORDER.indexOf(x), ORDER.indexOf(y))); // game order; unknown values last
+        if (kind.equals("characters")) values.add(1, OWNED);
 
         for (String v : values) {
             int accent = chipField.equals("e") && !v.isEmpty() ? Ui.elementColor(v) : 0;
-            TextView p = Ui.pill(ctx, v.isEmpty() ? "Tất cả" : v, v.equals(chip), accent);
+            String text = v.isEmpty() ? "Tất cả" : v.equals(OWNED) ? "✓ Đã có " + owned.size() : v;
+            TextView p = Ui.pill(ctx, text, v.equals(chip), v.equals(OWNED) ? Ui.GREEN : accent);
             p.setOnClickListener(x -> { chip = v; filter(); });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = Ui.dp(ctx, 8);
@@ -137,7 +142,8 @@ final class WikiPage {
         for (int i = 0; i < items.length(); i++) {
             JSONObject o = items.optJSONObject(i);
             String key = MainActivity.fold(o.optString("n") + " " + summary(o) + " " + o.optInt("r") + " sao " + o.optString("t"));
-            if (key.contains(query) && (chip.isEmpty() || chip.equals(o.optString(chipField)))) shown.add(o);
+            boolean chipOk = chip.isEmpty() || (chip.equals(OWNED) ? isOwned(o) : chip.equals(o.optString(chipField)));
+            if (key.contains(query) && chipOk) shown.add(o);
         }
         // rarity first, then name: 5★ on top
         java.text.Collator vi = java.text.Collator.getInstance(new Locale("vi")); // "Bàn" before "Bi", unlike compareTo
@@ -146,6 +152,8 @@ final class WikiPage {
         info.setText(String.format(Locale.ROOT, "%d %s  ·  dữ liệu %s", shown.size(), noun, data().optString("source")));
         adapter.notifyDataSetChanged();
     }
+
+    boolean isOwned(JSONObject o) { return kind.equals("characters") && owned.contains(String.valueOf(o.optInt("id"))); }
 
     /** Icon on its rarity frame. */
     FrameLayout tile(JSONObject o, int sizeDp, Net.Images cache) {
@@ -179,7 +187,9 @@ final class WikiPage {
         r.removeViewAt(0);
         r.addView(tile(o, 56, icons), 0);
         LinearLayout col = (LinearLayout) r.getChildAt(1);
-        ((TextView) col.getChildAt(0)).setText(o.optString("n"));
+        SpannableStringBuilder name = new SpannableStringBuilder(o.optString("n"));
+        if (isOwned(o)) Ui.append(name, "  ✓", Ui.GREEN);
+        ((TextView) col.getChildAt(0)).setText(name);
         ((TextView) col.getChildAt(1)).setText(summaryStyled(o));
         return r;
     }
@@ -215,10 +225,34 @@ final class WikiPage {
         col.addView(sum);
         hero.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         page.addView(hero, Ui.gap(ctx, 4));
+        if (kind.equals("characters") && o.has("id")) {
+            String id = String.valueOf(o.optInt("id"));
+            TextView mine = new TextView(ctx);
+            Runnable paint = () -> {
+                boolean on = owned.contains(id);
+                mine.setText(on ? "✓  Đã có trong tài khoản" : "＋  Tôi có nhân vật này");
+                mine.setTextColor(on ? Ui.BG : Ui.TEXT);
+                mine.setBackground(on ? Ui.round(ctx, Ui.GREEN, 14, 0) : Ui.round(ctx, Ui.SURFACE2, 14, Ui.STROKE));
+            };
+            mine.setTextSize(15);
+            mine.setTypeface(Ui.MEDIUM);
+            mine.setGravity(Gravity.CENTER);
+            mine.setPadding(0, Ui.dp(ctx, 12), 0, Ui.dp(ctx, 12));
+            mine.setOnClickListener(v -> {
+                if (!owned.remove(id)) owned.add(id);
+                paint.run();
+                onOwnedChanged.run();
+                adapter.notifyDataSetChanged();
+            });
+            paint.run();
+            page.addView(mine, Ui.gap(ctx, 14));
+        }
 
         List<CharSequence[]> sec = new ArrayList<>();
         JSONArray bd = o.optJSONArray("bd");
         for (int i = 0; bd != null && i < bd.length(); i++) sec.add(build(bd.optJSONArray(i).optString(0), bd.optJSONArray(i).optJSONObject(1)));
+        JSONArray tt = o.optJSONArray("tt");
+        if (tt != null && tt.length() > 0) sec.add(new CharSequence[]{"Đội hình đề xuất", teamsText(tt)});
         add(sec, "Chỉ số", o.optString("st"));
         if (!o.optString("ef1").isEmpty()) add(sec, "Hiệu ứng 1 món", o.optString("ef1"));
         if (!o.optString("ef2").isEmpty()) add(sec, "Hiệu ứng 2 món", o.optString("ef2"));
@@ -293,6 +327,25 @@ final class WikiPage {
         }
         Ui.append(t, "\n\nNguồn: " + data().optString("buildSource"), Ui.MUTED);
         return new CharSequence[]{"Gợi ý build" + (label.isEmpty() ? "" : " · " + label), t};
+    }
+
+    /** [[team name, [member names]], ...]; members you marked "Tôi có" in green. */
+    CharSequence teamsText(JSONArray tt) {
+        java.util.Map<String, Boolean> mine = new java.util.HashMap<>();
+        JSONArray cs = data().optJSONArray("characters");
+        for (int i = 0; i < cs.length(); i++) mine.put(cs.optJSONObject(i).optString("n"), owned.contains(String.valueOf(cs.optJSONObject(i).optInt("id"))));
+        SpannableStringBuilder b = new SpannableStringBuilder();
+        for (int i = 0; i < tt.length(); i++) {
+            JSONArray t = tt.optJSONArray(i), m = t.optJSONArray(1);
+            Ui.append(b, (i > 0 ? "\n\n" : "") + t.optString(0) + "\n", Ui.GOLD);
+            for (int j = 0; j < m.length(); j++) {
+                String n = m.optString(j);
+                boolean have = Boolean.TRUE.equals(mine.get(n)) || n.equals("Nhà Lữ Hành");
+                Ui.append(b, (j > 0 ? "  ·  " : "") + n, have ? Ui.GREEN : Ui.TEXT);
+            }
+        }
+        Ui.append(b, "\n\nTên xanh: nhân vật bạn đã đánh dấu \"Tôi có\".", Ui.MUTED);
+        return b;
     }
 
     static String join(JSONArray a, String sep) {

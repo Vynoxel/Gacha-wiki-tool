@@ -92,6 +92,8 @@ public class ShotTest {
         WikiPage w = wikiPage(root, "characters");
         JSONObject x = null;
         for (int i = 0; i < w.items.length(); i++) if (w.items.getJSONObject(i).getString("n").equals("Xiangling")) x = w.items.getJSONObject(i);
+        w.owned.add(String.valueOf(x.getInt("id")));
+        for (int i = 0; i < w.items.length(); i++) if (w.items.getJSONObject(i).getString("n").equals("Bennett")) w.owned.add(String.valueOf(w.items.getJSONObject(i).getInt("id")));
         paparazzi.snapshot(w.detailView(x, () -> { }), "detail", 0);
     }
 
@@ -111,11 +113,8 @@ public class ShotTest {
             if (List.of("Xiangling", "Bennett", "Sucrose", "Barbara", "Kaeya", "Fischl", "Xingqiu").contains(cs.getJSONObject(i).getString("n")))
                 owned.put(cs.getJSONObject(i).getInt("id"), 80);
         LinearLayout list = root.findViewById(R.id.teamsList);
-        for (String s : Teams.suggest(w, owned, 3)) {
-            Object[] b = MainActivity.suggestionBlock(s);
-            list.addView(MainActivity.teamCard(c, (String) b[0], (Integer) b[1], (CharSequence) b[2], (CharSequence) b[3]), Ui.gap(c, 12));
-        }
-        for (Object[] b : MainActivity.metaBlocks(w).subList(0, 3))
+        ((TextView) root.findViewById(R.id.mineGo)).setText("Gợi ý theo nhân vật tôi có (" + owned.size() + ")");
+        for (Object[] b : MainActivity.ownedBlocks(w, owned, null).subList(0, 5))
             list.addView(MainActivity.teamCard(c, (String) b[0], (Integer) b[1], (CharSequence) b[2], (CharSequence) b[3]), Ui.gap(c, 12));
         paparazzi.snapshot(root, "teams", 0);
     }
