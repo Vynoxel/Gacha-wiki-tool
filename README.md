@@ -30,7 +30,7 @@ App có 5 tab (Vũ khí và Thánh di vật nằm chung trong Kho đồ):
 
 **Bản đồ nổi trên game:** tab Bản đồ → *Nổi lên game* (`FloatService.java`). Lần đầu cần bật quyền "Hiển thị trên ứng dụng khác". Nút ◎ hiện vị trí nhân vật: app xin quyền đọc màn hình, so minimap với bản đồ Teyvat (`Locator.java`, kiểm tra trên ảnh game thật trong `LocatorTest`). Ảnh chỉ nằm trong bộ nhớ, không lưu, không gửi đi. Cần để minimap cố định hướng bắc; không dùng được trong hang, dưới nước, trong nhà.
 
-**Tài khoản:** nhập UID ở tab Đội hình, đọc qua Enka.Network (công khai, không cần đăng nhập).
+**Tài khoản:** nhập UID ở tab Đội hình, đọc qua Enka.Network (công khai, không cần đăng nhập). Hoặc **Đăng nhập HoYoLAB** (`LoginActivity`, `Hoyolab.java`): mở đúng trang HoYoLAB, app dùng phiên đăng nhập để đọc toàn bộ nhân vật, nhựa, ủy thác. API không chính thức, chỉ dùng cá nhân; phiên chỉ nằm trong máy, không sao lưu, chỉ gửi tới hoyolab.com.
 
 **Tên app:** sửa `android/app_name.txt` rồi build lại (tên dưới biểu tượng ở màn hình chính). Tên hiện ở đầu app đổi được ngay trong app: tab Cẩm nang, nút góc trên phải.
 

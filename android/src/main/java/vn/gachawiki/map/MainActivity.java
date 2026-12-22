@@ -129,6 +129,15 @@ public class MainActivity extends Activity {
         uid.setText(prefs.getString("uid", ""));
         findViewById(R.id.uidGo).setOnClickListener(v -> analyzeUid(uid.getText().toString().trim()));
 
+        findViewById(R.id.loginGo).setOnClickListener(v -> startActivityForResult(new Intent(this, LoginActivity.class), 1));
+        wiki.onLogout = () -> {
+            Hoyolab.logout();
+            wiki.daily = null;
+            paintLogin(false);
+            renderTeams("Đã đăng xuất.", Ui.MUTED);
+        };
+        paintLogin(Hoyolab.session() != null);
+
         appTitle = findViewById(R.id.appTitle);
         appTitle.setText(appName());
         findViewById(R.id.settings).setOnClickListener(v -> settings());
@@ -202,6 +211,7 @@ public class MainActivity extends Activity {
                 if (tab == 1) wiki.show("characters");
                 if (tab == 3) wiki.show("weapons");
                 if (tab == 2 && teamsList.getChildCount() == 0) renderTeams("", 0);
+                if (tab == 2 && System.currentTimeMillis() - synced > 5 * 60000) sync(); // rarely: HoYoLAB counts requests
                 LinearLayout guide = findViewById(R.id.guide);
                 if (tab == 4 && guide.getChildCount() == 0) wiki.guide(guide, WikiPage.asset(this, "guide.txt"));
             });
@@ -243,6 +253,56 @@ public class MainActivity extends Activity {
         wiki.renderTeams(teamsList, roster, note, color);
     }
 
+    long synced; // last time the account was asked for
+
+    void paintLogin(boolean in) { findViewById(R.id.loginGo).setVisibility(in ? View.GONE : View.VISIBLE); }
+
+    @Override protected void onActivityResult(int request, int result, Intent intent) {
+        if (request == 1 && result == RESULT_OK) sync();
+    }
+
+    /** The signed-in account: whole roster, resin, UID (whose Enka profile then gives the gear). */
+    void sync() {
+        String cookie = Hoyolab.session();
+        paintLogin(cookie != null);
+        if (cookie == null) return;
+        synced = System.currentTimeMillis();
+        renderTeams("Đang đọc tài khoản…", Ui.MUTED);
+        Net.POOL.execute(() -> {
+            try {
+                Hoyolab.Account a = Hoyolab.load(Hoyolab.http(cookie), Hoyolab.user(cookie));
+                runOnUiThread(() -> {
+                    if (Hoyolab.session() == null) return; // signed out meanwhile
+                    wiki.daily = a.daily;
+                    wiki.dailyAt = System.currentTimeMillis();
+                    if (!a.characters.isEmpty()) {
+                        wiki.owned.clear(); // the real roster replaces hand-made ticks
+                        SharedPreferences.Editor e = prefs.edit();
+                        for (Map.Entry<Integer, Integer> x : a.characters.entrySet()) {
+                            wiki.owned.add(String.valueOf(x.getKey()));
+                            e.putInt("lv" + x.getKey(), x.getValue());
+                        }
+                        e.apply();
+                        saveOwned();
+                    }
+                    ((EditText) findViewById(R.id.uid)).setText(a.uid);
+                    warning = a.warning;
+                    analyzeUid(a.uid);
+                });
+            } catch (Exception e) {
+                String msg = e instanceof Hoyolab.ApiError ? ((Hoyolab.ApiError) e).advice()
+                        : e instanceof java.io.IOException ? "Không kết nối được HoYoLAB." : String.valueOf(e.getMessage());
+                boolean expired = e instanceof Hoyolab.ApiError && (((Hoyolab.ApiError) e).code == 10001 || ((Hoyolab.ApiError) e).code == -100);
+                runOnUiThread(() -> {
+                    if (expired) { Hoyolab.logout(); paintLogin(false); }
+                    renderTeams(msg, Ui.RED);
+                });
+            }
+        });
+    }
+
+    String warning = ""; // from the account, shown until the next sync
+
     void analyzeUid(String uid) {
         if (!uid.matches("[0-9]{9,10}")) { renderTeams("UID gồm 9 hoặc 10 chữ số.", Ui.RED); return; }
         prefs.edit().putString("uid", uid).apply();
@@ -261,8 +321,7 @@ public class MainActivity extends Activity {
                     }
                     e.apply();
                     saveOwned();
-                    renderTeams(shown.isEmpty() ? who + " chưa trưng bày nhân vật nào"
-                            : "", Ui.BODY);
+                    renderTeams(!warning.isEmpty() ? warning : shown.isEmpty() ? who + " chưa trưng bày nhân vật nào" : "", Ui.BODY);
                 });
             } catch (Exception e) {
                 String m = String.valueOf(e.getMessage());

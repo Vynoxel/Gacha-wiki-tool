@@ -177,6 +177,9 @@ public class ShotTest {
         View root = screen(2);
         WikiPage w = wikiPage(root);
         w.setProfile(new JSONObject(new String(Files.readAllBytes(Paths.get("src/test/resources/enka.json")), "UTF-8")));
+        w.daily = new JSONObject(AccountTest.DAILY).getJSONObject("data");
+        w.dailyAt = System.currentTimeMillis();
+        root.findViewById(R.id.loginGo).setVisibility(View.GONE);
         w.renderTeams(root.findViewById(R.id.teamsList), new HashMap<>(), "", 0);
         paparazzi.snapshot(root, "account", 0);
         View v = w.detailView(w.find("characters", "Ganyu"), "characters", WikiPage.MINE, () -> { });

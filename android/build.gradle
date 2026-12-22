@@ -10,8 +10,8 @@ android {
         applicationId 'vn.gachawiki.map'
         minSdk 26  // adaptive icon only, no PNG icons needed
         targetSdk 35
-        versionCode 5
-        versionName '3.2'
+        versionCode 6
+        versionName '3.3'
         // home-screen name: edit app_name.txt (UTF-8), or build with -PappName="..." from a UTF-8 terminal
         def nameFile = file('app_name.txt')
         resValue 'string', 'app_name', (project.findProperty('appName') ?: (nameFile.exists() ? nameFile.getText('UTF-8').trim() : 'Cẩm Nang Teyvat'))
@@ -19,6 +19,7 @@ android {
     }
     // offline pack from tools/build_offline.py; the app still works without it, just online-only
     sourceSets.main.assets.srcDirs += 'offline-assets'
+    buildTypes.debug.debuggable = false // no adb access to the HoYoLAB session, and faster scrolling
     testOptions.unitTests.includeAndroidResources = true
     testOptions.unitTests.all { forkEvery = 1; maxParallelForks = 2 } // Paparazzi and Robolectric cannot share a JVM
     testOptions.unitTests.all { testLogging.showStandardStreams = project.hasProperty("verbose") }

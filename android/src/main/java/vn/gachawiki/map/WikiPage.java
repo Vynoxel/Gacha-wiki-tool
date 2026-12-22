@@ -57,7 +57,9 @@ final class WikiPage {
     String kind = "", chip = "", query = ""; // chip: "" = all
     final List<JSONObject> shown = new ArrayList<>();
     final Set<String> owned = new HashSet<>(); // character ids marked "Tôi có"
-    Runnable onOwnedChanged = () -> { };
+    Runnable onOwnedChanged = () -> { }, onLogout = () -> { };
+    JSONObject daily; // HoYoLAB's daily notes, when signed in
+    long dailyAt;
     private JSONObject profile; // Enka.Network's answer for the player's UID
     private final Map<Integer, JSONObject> mine = new HashMap<>(); // showcased characters: id -> build
 
@@ -494,8 +496,9 @@ final class WikiPage {
     void renderTeams(LinearLayout into, Map<Integer, Integer> roster, String note, int noteColor) {
         into.removeAllViews();
         if (!note.isEmpty()) into.addView(Ui.text(ctx, note, 14, noteColor, false), Ui.gap(ctx, 14));
+        if (daily != null) dailyCard(into);
         if (profile != null) profileCard(into);
-        else if (roster.isEmpty()) prose(into, "Nhập UID để xem nhân vật và đội của bạn", 4);
+        else if (roster.isEmpty()) prose(into, "Nhập UID hoặc đăng nhập để xem đội của bạn", 4);
         String title = "";
         for (Teams.Team t : Teams.suggest(data(), roster, 12)) {
             String s = t.missing > 0 ? "Thiếu 1 người" : t.subs > 0 ? "Thay người" : "Đủ đội";
@@ -517,6 +520,26 @@ final class WikiPage {
         mine.clear();
         JSONArray a = p.optJSONArray("avatarInfoList"); // missing when the player hides character details
         for (int i = 0; a != null && i < a.length(); i++) mine.put(a.optJSONObject(i).optInt("avatarId"), a.optJSONObject(i));
+    }
+
+    void dailyCard(LinearLayout into) {
+        section(into, "Hôm nay");
+        long left = Long.parseLong(daily.optString("resin_recovery_time", "0")) - (System.currentTimeMillis() - dailyAt) / 1000;
+        int back = 0;
+        JSONArray ex = daily.optJSONArray("expeditions");
+        for (int i = 0; ex != null && i < ex.length(); i++) if ("Finished".equals(ex.optJSONObject(i).optString("status"))) back++;
+        List<View> facts = new ArrayList<>();
+        facts.add(fact(daily.optString("current_resin"), "Nhựa / " + daily.optString("max_resin")));
+        facts.add(fact(daily.optString("finished_task_num") + "/" + daily.optString("total_task_num"), "Ủy thác"));
+        facts.add(fact(back + "/" + (ex == null ? 0 : ex.length()), "Thám hiểm về"));
+        facts.add(fact(daily.optString("current_home_coin"), "Tiền Động Tiên"));
+        Ui.grid(into, facts, 4, 8, 10);
+        prose(into, left <= 0 ? "Nhựa đã đầy" : "Nhựa đầy sau " + left / 3600 + " giờ " + left % 3600 / 60 + " phút", 10);
+        TextView out = Ui.text(ctx, "Đăng xuất HoYoLAB", 14, Ui.MUTED, true);
+        out.setGravity(Gravity.CENTER_VERTICAL);
+        out.setMinHeight(Ui.dp(ctx, 44));
+        out.setOnClickListener(v -> onLogout.run());
+        into.addView(out);
     }
 
     void profileCard(LinearLayout into) {
